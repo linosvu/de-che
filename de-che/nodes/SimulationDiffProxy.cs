@@ -16,6 +16,9 @@ public partial class SimulationDiffProxy : RefCounted
     public int tick { get; private set; }
     public float game_speed_multiplier { get; private set; }
     public GArray updated_units { get; private set; } = new();
+    public int[] moved_unit_ids { get; private set; } = Array.Empty<int>();
+    public Vector3[] moved_positions { get; private set; } = Array.Empty<Vector3>();
+    public float[] moved_facings { get; private set; } = Array.Empty<float>();
     public GArray removed_unit_ids { get; private set; } = new();
     public GArray updated_buildings { get; private set; } = new();
     public GArray removed_building_ids { get; private set; } = new();
@@ -42,6 +45,21 @@ public partial class SimulationDiffProxy : RefCounted
         };
 
         foreach (var u in diff.UpdatedUnits) proxy.updated_units.Add(UnitToDict(u));
+
+        int movedCount = diff.MovedUnits.Count;
+        var movedIds = new int[movedCount];
+        var movedPositions = new Vector3[movedCount];
+        var movedFacings = new float[movedCount];
+        for (int i = 0; i < movedCount; i++)
+        {
+            var m = diff.MovedUnits[i];
+            movedIds[i] = m.UnitId;
+            movedPositions[i] = ToVector3(m.Position);
+            movedFacings[i] = m.FacingY;
+        }
+        proxy.moved_unit_ids = movedIds;
+        proxy.moved_positions = movedPositions;
+        proxy.moved_facings = movedFacings;
         foreach (var b in diff.UpdatedBuildings) proxy.updated_buildings.Add(BuildingToDict(b));
         foreach (var r in diff.UpdatedResources) proxy.updated_resources.Add(ResourceToDict(r));
         foreach (var s in diff.UpdatedStockpiles)

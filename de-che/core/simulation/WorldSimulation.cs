@@ -12,6 +12,7 @@ public class WorldSimulation
 
     private readonly IPathService _paths;
     private readonly SortedSet<int> _dirtyUnits = new();
+    private readonly SortedSet<int> _movedUnits = new();
     private readonly List<AlertEvent> _pendingAlerts = new();
     private int _nextEntityId = 1;
 
@@ -65,9 +66,14 @@ public class WorldSimulation
             Tick = CurrentTick,
             GameSpeedMultiplier = gameSpeedMultiplier,
             UpdatedUnits = _dirtyUnits.Where(Units.ContainsKey).Select(id => Units[id]).ToList(),
+            MovedUnits = _movedUnits
+                .Where(id => !_dirtyUnits.Contains(id) && Units.ContainsKey(id))
+                .Select(id => new UnitMotion(id, Units[id].Position, Units[id].FacingY))
+                .ToList(),
             Alerts = new List<AlertEvent>(_pendingAlerts),
         };
         _dirtyUnits.Clear();
+        _movedUnits.Clear();
         _pendingAlerts.Clear();
         return diff;
     }
@@ -159,7 +165,15 @@ public class WorldSimulation
             pos = pos with { Y = _paths.SampleHeight(pos.X, pos.Z) };
             bool arrived = index >= unit.Waypoints.Length;
             var moved = unit with { Position = pos, FacingY = facing, WaypointIndex = index };
-            SetUnit(arrived ? ClearPath(moved) with { Behavior = UnitBehavior.Idle } : moved);
+            if (arrived)
+            {
+                SetUnit(ClearPath(moved) with { Behavior = UnitBehavior.Idle });
+            }
+            else
+            {
+                Units[unit.UnitId] = moved;
+                _movedUnits.Add(unit.UnitId);
+            }
         }
     }
 

@@ -53,6 +53,17 @@ func _on_tick_completed(diff) -> void:
 		if anim.current_animation != clip:
 			anim.play(clip)
 
+	var moved_ids: PackedInt32Array = diff.moved_unit_ids
+	var moved_positions: PackedVector3Array = diff.moved_positions
+	var moved_facings: PackedFloat32Array = diff.moved_facings
+	for i in moved_ids.size():
+		var id := moved_ids[i]
+		var node: Node3D = _units.get(id)
+		if node == null:
+			continue
+		_next_pos[id] = moved_positions[i]
+		node.rotation.y = moved_facings[i]
+
 	for id in diff.removed_unit_ids:
 		if _units.has(id):
 			_units[id].queue_free()

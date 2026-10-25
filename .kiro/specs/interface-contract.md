@@ -120,7 +120,10 @@ Signal `tick_completed` truyền `SimulationDiffProxy` (kế thừa `GodotObject
 |---|---|---|
 | `tick` | int | |
 | `game_speed_multiplier` | float | |
-| `updated_units` | Array[Dictionary] | Unit đổi trong tick |
+| `updated_units` | Array[Dictionary] | Unit mới xuất hiện hoặc đổi state khác vị trí/hướng (HP, behavior, carry…) |
+| `moved_unit_ids` | PackedInt32Array | Unit chỉ đổi vị trí/hướng trong tick. Không trùng với `updated_units` |
+| `moved_positions` | PackedVector3Array | Cùng chỉ số với `moved_unit_ids` |
+| `moved_facings` | PackedFloat32Array | Góc Y (radian), cùng chỉ số với `moved_unit_ids` |
 | `removed_unit_ids` | Array[int] | |
 | `updated_buildings` | Array[Dictionary] | |
 | `removed_building_ids` | Array[int] | |
@@ -137,6 +140,8 @@ Không có `diff.player_age`, `diff.age_advance_available`, `diff.production_pro
 - Kho của người chơi: `diff.updated_stockpiles[SimulationManager.local_player_id]`.
 - Age: phần tử trong `player_age_updates` có `player_id` trùng local player.
 - Tiến độ sản xuất: trường `production_progress` (0–1) **trên dictionary của building**, cùng `construction_queue` (tối đa 10) và `status`.
+
+Lý do tách `moved_*`: benchmark M1 (`docs/performance-baseline.md`) đo 9,8 ms/tick khi dựng Dictionary cho 500 unit đang đi. Renderer phải xử lý cả hai nguồn: Dictionary đầy đủ trong `updated_units` và ba mảng packed.
 
 Dictionary unit tối thiểu: `unit_id`, `player_id`, `unit_type`, `position`, `current_hp`, `max_hp`, `behavior`, `damage`, `armor`, `attack_range`, `cooldown`, `carried_amount`, `carried_resource_type`.
 

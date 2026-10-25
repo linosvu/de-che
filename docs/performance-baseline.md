@@ -57,3 +57,18 @@ Godot_v4.7.2-stable_mono_win64_console.exe --path de-che --resolution 1920x1080 
    - Tách phần đổi mỗi tick (id, vị trí, hướng) thành `PackedInt32Array` + `PackedVector3Array` + `PackedFloat32Array`. Dictionary đầy đủ chỉ gửi khi unit được tạo hoặc đổi state khác vị trí.
    - Cần sửa interface-contract mục 5 cho hai field mới trước khi code.
 4. **Tick max 22 ms** chỉ xảy ra vài lần, nhiều khả năng do JIT/GC. Theo dõi lại khi có combat và gathering.
+
+## Lần đo 2 — sau khi tách `moved_*` (M2, bước 1)
+
+Unit chỉ đổi vị trí/hướng được gửi bằng `moved_unit_ids` / `moved_positions` / `moved_facings` (packed array). Dictionary đầy đủ chỉ gửi khi unit mới xuất hiện hoặc đổi state khác. Cùng máy, cùng kịch bản.
+
+| Chỉ số | Lần 1 | Lần 2 |
+|---|---|---|
+| FPS trung bình / 1% low | 536 / 120 | 665 / 330 |
+| Frame time p99 / max | 8,3 / 45,0 ms | 3,0 / 15,0 ms |
+| Frame > 33 ms | 9 | 0 |
+| Emit diff trung bình / max | 9,8 / 35,7 ms | 0,50 / 9,8 ms |
+| Simulation tick trung bình / max | 0,44 / 22,3 ms | 0,27 / 10,4 ms |
+| Path: tìm được / frame lớn nhất | 100 / 3,3 ms | 100 / 3,2 ms |
+
+Quyết định 3 ở trên đã xong. Chi phí cầu nối không còn là nút thắt.
