@@ -108,7 +108,7 @@ Gate M1 vẫn đạt (FPS ≥ 30, tick < 20 / < 50 ms, path frame < 50 ms). Tick
 
 ### Kịch bản nghiệm thu M2 (navmesh thật)
 
-`godot --headless --path . res://scenes/m2/MovementScenarios.tscn` — 6/6 đạt.
+`godot --headless --path . res://scenes/m2/MovementScenarios.tscn` — 7/7 đạt.
 
 | Kịch bản | Kết quả | Path request / unit |
 |---|---|---|
@@ -118,5 +118,12 @@ Gate M1 vẫn đạt (FPS ≥ 30, tick < 20 / < 50 ms, path frame < 50 ms). Tick
 | 4. Hai nhóm 50 ngược chiều | tất cả tới nơi, 0 alert kẹt | 100 / 100 |
 | 5. Lệnh mới giữa đường | đích mới áp ngay tick nhận lệnh | — |
 | 6. Đích không tới được | 2 alert, unit dừng ở điểm gần nhất | — |
+| 7. 10 unit vòng tường khi ngoài tường còn rộng | qua 10/10, độ rộng 3,32 wu, chênh 59 tick; không xếp hàng một lối | ≤ 1 path / unit |
 
 Độ lệch lớn nhất giữa hình nội suy và vị trí authoritative: 0,875 wu (gate ≤ 2 wu).
+
+### Đo lại sau sửa path song song của nhóm
+
+500 unit: FPS trung bình / 1% low = **482 / 300**; frame p99 / max = **3,33 / 15,54 ms**;
+0 frame > 33 ms; tick trung bình / max = **1,73 / 12,32 ms**; path frame max = **3,31 ms**.
+Toàn bộ gate M1/M2 vẫn đạt và không tái hiện frame spike 100–150 ms của lần 4.

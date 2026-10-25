@@ -74,6 +74,7 @@ func _run_all() -> void:
 	await _scenario_4_opposing_groups()
 	await _scenario_5_retarget_same_tick()
 	await _scenario_6_unreachable()
+	await _scenario_7_open_space()
 	Engine.time_scale = 1.0
 
 	for line in _results:
@@ -165,6 +166,42 @@ func _scenario_5_retarget_same_tick() -> void:
 			target = unit["target_position"]
 	var gap := _xz_distance(target, second) if target.is_finite() else INF
 	_report("5 lệnh mới thay path trong cùng tick", gap < 0.1, "lệch_đích_mới=%.3f" % gap)
+
+
+# Nhóm đứng trước một tường dài, khoảng trống phía trên rộng. Họ phải tỏa ra và qua cùng lúc.
+func _scenario_7_open_space() -> void:
+	var ids := await _start(_grid(1, 10, Vector3(-16, 0, -114), 2, 1.2))
+	var target := Vector3(16, 0, -112)
+	_move(1, ids, target)
+	var crossed := {}
+	var zs: Array[float] = []
+	var inside := 0
+	for i in 700:
+		await SimulationManager.tick_completed
+		for id in ids:
+			var p: Vector3 = SimulationManager.get_unit_position(id)
+			if p.x > -0.7 and p.x < 0.7 and p.z > -118.2 and p.z < -101.8:
+				inside += 1
+			if p.x > 2.0 and not crossed.has(id):
+				crossed[id] = SimulationManager.current_tick
+				zs.append(p.z)
+		if crossed.size() == ids.size() and _all_idle(ids):
+			break
+	var spread := 0.0
+	if zs.size() >= 2:
+		zs.sort()
+		spread = zs[zs.size() - 1] - zs[0]
+	var wait := 9999
+	if crossed.size() == ids.size():
+		var ticks: Array = crossed.values()
+		ticks.sort()
+		wait = int(ticks[ticks.size() - 1]) - int(ticks[0])
+	var far := _count_far(ids, target, SLOT_RADIUS + 0.5)
+	var ok := inside == 0 and crossed.size() == ids.size() and spread >= 2.4 and wait <= 80 \
+		and _all_idle(ids) and far == 0 and _count_alerts("path_blocked") == 0
+	_report("7 nhóm không xếp hàng khi còn khoảng trống", ok,
+		"spread=%.2f wait=%d inside=%d qua=%d/%d far=%d" % [spread, wait, inside, crossed.size(), ids.size(), far])
+	_check_path_budget(ids)
 
 
 func _scenario_6_unreachable() -> void:
@@ -276,6 +313,7 @@ func _build_world() -> void:
 	ground.collision_layer = 4   # Terrain
 
 	_wall("WallS2", Vector3(0, 0, -50), Vector3(2, WALL_HEIGHT, 16))
+	_wall("WallS7", Vector3(0, 0, -110), Vector3(2, WALL_HEIGHT, 18))
 	_wall("WallS3North", Vector3(0, 0, -16), Vector3(2, WALL_HEIGHT, 28))
 	_wall("WallS3South", Vector3(0, 0, 16), Vector3(2, WALL_HEIGHT, 28))
 	var pen := PEN_HALF

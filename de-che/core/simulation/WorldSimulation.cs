@@ -18,6 +18,7 @@ public class WorldSimulation
     private const float AvoidLookahead = 0.6f;
     private const float SidestepWeight = 0.8f;
     private const float MaxPushPerTick = 0.25f;
+    private const float ParallelPathSpread = 1.5f;
     private const float WaypointAcceptRadius = 0.3f;   // chỉ cho waypoint trung gian; đích cuối vẫn phải tới đúng
     private const float CollinearSine = 0.02f;          // ~1°: bỏ điểm gãy mà navmesh chèn khi cắt cạnh polygon
 
@@ -149,16 +150,58 @@ public class WorldSimulation
                 slot => _paths.IsWalkable(slot) && !OccupiedByOthers(slot, spacing * 0.5f, group));
         }
 
+        // Một path cho cả nhóm, rồi giữ khoảng cách đội khi vòng vật cản.
+        // Path riêng từng unit đều chui qua cùng một đỉnh góc nên nhóm xếp hàng dù hai bên còn trống.
+        SimVec3[]? basePath = null;
+        var centroid = SimVec3.Zero;
+        if (units.Count >= 2 && _paths.IsWalkable(destination))
+        {
+            float cx = 0f, cz = 0f;
+            foreach (var unit in units)
+            {
+                cx += unit.Position.X;
+                cz += unit.Position.Z;
+            }
+            centroid = new SimVec3(cx / units.Count, units[0].Position.Y, cz / units.Count);
+            PathRequests++;
+            basePath = ComputePath(centroid, destination, units.Max(u => u.AgentRadius));
+        }
+
         int firstFailed = -1;
         bool noPath = false;
         for (int i = 0; i < units.Count; i++)
         {
-            var result = IssueMove(units[i], targets[i]);
+            var unit = units[i];
+            MoveResult result;
+            var offset = new SimVec3(unit.Position.X - centroid.X, 0f, unit.Position.Z - centroid.Z);
+            var parallel = basePath is null ? null : ParallelPath(unit.Position, centroid, basePath, offset, targets[i]);
+            if (parallel is null)
+            {
+                result = IssueMove(unit, targets[i]);
+            }
+            else
+            {
+                var end = parallel[^1];
+                SetUnit(unit with
+                {
+                    Waypoints = parallel,
+                    WaypointIndex = 0,
+                    TargetPosition = end,
+                    Behavior = UnitBehavior.Moving,
+                    StuckTicks = 0,
+                    ProgressMark = float.MaxValue,
+                });
+                float fromSlot = SimVec3.DistanceXZ(end, targets[i]);
+                float fromClick = SimVec3.DistanceXZ(end, destination);
+                result = fromSlot <= FallbackTolerance || fromClick <= DestinationPlanner.MaxRadius + FallbackTolerance
+                    ? MoveResult.Ok
+                    : MoveResult.FellBack;
+            }
             if (result == MoveResult.Ok)
                 continue;
             noPath |= result == MoveResult.NoPath;
             if (firstFailed < 0)
-                firstFailed = units[i].UnitId;
+                firstFailed = unit.UnitId;
         }
 
         // Một alert cho cả lệnh, không phải một alert cho mỗi unit.
@@ -201,14 +244,110 @@ public class WorldSimulation
         return SimVec3.DistanceXZ(end, target) <= FallbackTolerance ? MoveResult.Ok : MoveResult.FellBack;
     }
 
+    // Waypoint trung gian giữ offset trong hệ trục của path, nên đội hình xoay theo khúc cua.
+    // Nếu offset phía trong cua rơi vào tường, tiến thêm sau góc rồi mới bung ra.
+    private SimVec3[]? ParallelPath(
+        SimVec3 start, SimVec3 baseStart, SimVec3[] basePath, SimVec3 offset, SimVec3 slot)
+    {
+        var result = new List<SimVec3>(basePath.Length);
+        var prev = start;
+        var firstDelta = basePath[0] - baseStart;
+        float firstLength = firstDelta.LengthXZ();
+        if (firstLength < 1e-3f)
+            return null;
+        float firstX = firstDelta.X / firstLength, firstZ = firstDelta.Z / firstLength;
+        float firstRightX = firstZ, firstRightZ = -firstX;
+        float longitudinal = offset.X * firstX + offset.Z * firstZ;
+        float lateral = (offset.X * firstRightX + offset.Z * firstRightZ) * ParallelPathSpread;
+
+        for (int i = 0; i < basePath.Length; i++)
+        {
+            var anchor = basePath[i];
+            SimVec3 desired;
+            float tangentX = firstX, tangentZ = firstZ;
+            if (i == basePath.Length - 1)
+            {
+                desired = slot;
+            }
+            else
+            {
+                var nextDelta = basePath[i + 1] - anchor;
+                float nextLength = nextDelta.LengthXZ();
+                if (nextLength > 1e-3f)
+                {
+                    tangentX = nextDelta.X / nextLength;
+                    tangentZ = nextDelta.Z / nextLength;
+                }
+                float rightX = tangentZ, rightZ = -tangentX;
+                desired = new SimVec3(
+                    anchor.X + tangentX * longitudinal + rightX * lateral,
+                    anchor.Y,
+                    anchor.Z + tangentZ * longitudinal + rightZ * lateral);
+
+                if (!_paths.IsWalkable(desired))
+                {
+                    // Đi qua đầu vật cản trước khi bung offset phía trong cua.
+                    float clearance = MathF.Abs(lateral) + 0.75f;
+                    desired = new SimVec3(
+                        desired.X + tangentX * clearance,
+                        anchor.Y,
+                        desired.Z + tangentZ * clearance);
+                }
+            }
+            var placed = Fit(anchor, desired);
+            if (!SegmentClear(prev, placed))
+            {
+                if (SimVec3.DistanceXZ(prev, anchor) >= 0.05f && SegmentClear(prev, anchor))
+                {
+                    result.Add(anchor);
+                    prev = anchor;
+                    placed = Fit(anchor, desired);
+                }
+                if (!SegmentClear(prev, placed))
+                    return null;
+            }
+            if (SimVec3.DistanceXZ(prev, placed) < 0.05f)
+                continue;
+            result.Add(placed);
+            prev = placed;
+        }
+        return result.Count > 0 ? result.ToArray() : null;
+    }
+
+    private SimVec3 Fit(SimVec3 anchor, SimVec3 desired)
+    {
+        if (_paths.IsWalkable(desired))
+            return desired with { Y = anchor.Y };
+        var nearest = _paths.FindNearestReachable(desired) with { Y = anchor.Y };
+        if (_paths.IsWalkable(nearest)
+            && SimVec3.DistanceXZ(nearest, anchor) <= SimVec3.DistanceXZ(desired, anchor) + 0.1f)
+            return nearest;
+        return anchor;
+    }
+
+    private bool SegmentClear(SimVec3 a, SimVec3 b)
+    {
+        float dist = SimVec3.DistanceXZ(a, b);
+        int steps = Math.Max(1, (int)MathF.Ceiling(dist / 0.5f));
+        for (int i = 1; i <= steps; i++)
+        {
+            float t = i / (float)steps;
+            var p = new SimVec3(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t, a.Z + (b.Z - a.Z) * t);
+            if (!_paths.IsWalkable(p))
+                return false;
+        }
+        return true;
+    }
+
     private SimVec3[]? ComputePath(SimVec3 start, SimVec3 goal, float agentRadius)
     {
         var raw = _paths.ComputePath(start, goal, agentRadius);
-        return raw is { Length: > 0 } ? SimplifyPath(start, raw) : null;
+        return raw is { Length: > 0 } ? SimplifyPath(start, raw, SegmentClear) : null;
     }
 
     // Bỏ điểm trùng và điểm gần thẳng hàng (kể cả điểm trùng vị trí xuất phát); luôn giữ điểm cuối.
-    public static SimVec3[] SimplifyPath(SimVec3 start, SimVec3[] path)
+    // Không bỏ điểm nếu đoạn cắt qua nó đi vào tường.
+    public static SimVec3[] SimplifyPath(SimVec3 start, SimVec3[] path, Func<SimVec3, SimVec3, bool>? segmentClear = null)
     {
         var kept = new List<SimVec3>(path.Length);
         var prev = start;
@@ -223,7 +362,7 @@ public class WorldSimulation
                 continue;
             float sine = MathF.Abs(ax * bz - az * bx) / (la * lb);
             bool forward = ax * bx + az * bz > 0f;
-            if (forward && sine < CollinearSine)
+            if (forward && sine < CollinearSine && (segmentClear is null || segmentClear(prev, next)))
                 continue;
             kept.Add(p);
             prev = p;
@@ -290,19 +429,7 @@ public class WorldSimulation
             {
                 float dirX = delta.X / dist, dirZ = delta.Z / dist;
                 var (sideX, sideZ) = Sidestep(unit, dirX, dirZ);
-                if (sideX != 0f || sideZ != 0f)
-                {
-                    float sx = dirX + sideX, sz = dirZ + sideZ;
-                    float len = MathF.Sqrt(sx * sx + sz * sz);
-                    float step = MathF.Min(budget, dist);
-                    var candidate = new SimVec3(pos.X + sx / len * step, pos.Y, pos.Z + sz / len * step);
-                    if (len > 1e-5f && _paths.IsWalkable(candidate))
-                    {
-                        pos = candidate;
-                        facing = MathF.Atan2(sx, sz);
-                        budget = 0f;
-                    }
-                }
+                TrySteer(ref pos, ref facing, ref budget, dirX, dirZ, sideX, sideZ, dist);
             }
         }
 
@@ -315,6 +442,12 @@ public class WorldSimulation
                 facing = MathF.Atan2(delta.X, delta.Z);
 
             bool intermediate = index < unit.Waypoints.Length - 1;
+            // Đã vào khoảng trống cạnh góc: không quay lại chạm đúng đỉnh nếu nhìn thấy waypoint sau.
+            if (intermediate && dist <= 1.2f && SegmentClear(pos, unit.Waypoints[index + 1]))
+            {
+                index++;
+                continue;
+            }
             if (intermediate && dist <= WaypointAcceptRadius)
             {
                 index++;
@@ -322,14 +455,33 @@ public class WorldSimulation
             }
             if (dist <= budget + ArrivalEpsilon)
             {
-                pos = waypoint;
+                if (!TryProject(ref pos, waypoint))
+                    break;
                 budget -= dist;
                 index++;
             }
             else
             {
                 float t = budget / dist;
-                pos = new SimVec3(pos.X + delta.X * t, pos.Y, pos.Z + delta.Z * t);
+                var step = new SimVec3(pos.X + delta.X * t, pos.Y, pos.Z + delta.Z * t);
+                var saved = pos;
+                bool advanced = TryProject(ref pos, step) && SimVec3.DistanceXZ(pos, waypoint) < dist - 1e-3f;
+                if (!advanced)
+                {
+                    pos = saved;
+                    var next = intermediate ? unit.Waypoints[index + 1] : waypoint;
+                    if (TryEscape(ref pos, waypoint) || (intermediate && TryEscape(ref pos, next)))
+                    {
+                        budget = 0f;
+                        break;
+                    }
+                    if (intermediate && dist <= 1.25f && SegmentClear(pos, next))
+                    {
+                        index++;
+                        continue;
+                    }
+                    break;
+                }
                 budget = 0f;
             }
         }
@@ -349,6 +501,7 @@ public class WorldSimulation
 
     // Né unit đứng chắn phía trước sang phía trống hơn; thẳng hàng thì né phải.
     // Hai unit đi ngược chiều cùng né về bên phải của mình nên luôn tách ra, không khóa nhau.
+    // Unit cùng chiều không né ở đây: nhóm đã được tách thành path song song lúc nhận lệnh.
     private (float X, float Z) Sidestep(UnitState unit, float dirX, float dirZ)
     {
         float rightX = dirZ, rightZ = -dirX;
@@ -370,7 +523,6 @@ public class WorldSimulation
             float lateral = ox * rightX + oz * rightZ;
             if (MathF.Abs(lateral) >= unit.AgentRadius + other.AgentRadius)
                 continue;
-            // Đi cùng chiều thì xếp hàng theo sau, không né.
             if (other.Behavior == UnitBehavior.Moving
                 && MathF.Sin(other.FacingY) * dirX + MathF.Cos(other.FacingY) * dirZ > 0.5f)
                 continue;
@@ -381,6 +533,64 @@ public class WorldSimulation
             sz += rightZ * sign * w;
         }
         return (sx, sz);
+    }
+
+    // Khi bước thẳng bị góc tường chặn, thử 8 hướng ngắn và lấy hướng lại gần đích hơn.
+    private bool TryEscape(ref SimVec3 pos, SimVec3 goal)
+    {
+        var best = pos;
+        float bestDist = SimVec3.DistanceXZ(pos, goal);
+        bool found = false;
+        foreach (float radius in new[] { 0.5f, 1.1f })
+        for (int k = 0; k < 8; k++)
+        {
+            float angle = k * MathF.PI / 4f;
+            var candidate = new SimVec3(pos.X + MathF.Cos(angle) * radius, pos.Y, pos.Z + MathF.Sin(angle) * radius);
+            if (!_paths.IsWalkable(candidate))
+                continue;
+            float d = SimVec3.DistanceXZ(candidate, goal);
+            if (d >= bestDist - 0.02f)
+                continue;
+            bestDist = d;
+            best = candidate;
+            found = true;
+        }
+        if (!found)
+            return false;
+        pos = best;
+        return true;
+    }
+
+    // Bước lệch khỏi mép navmesh thì kéo lại. Lệch quá 0,35 wu là đang cắt tường, bỏ bước đó.
+    private bool TryProject(ref SimVec3 pos, SimVec3 candidate)
+    {
+        if (_paths.IsWalkable(candidate))
+        {
+            pos = candidate;
+            return true;
+        }
+        var snapped = _paths.FindNearestReachable(candidate);
+        if (SimVec3.DistanceXZ(snapped, candidate) > 0.35f || !_paths.IsWalkable(snapped))
+            return false;
+        pos = snapped;
+        return true;
+    }
+
+    private bool TrySteer(ref SimVec3 pos, ref float facing, ref float budget, float dirX, float dirZ, float sideX, float sideZ, float dist)
+    {
+        if ((sideX == 0f && sideZ == 0f) || budget <= 0f)
+            return false;
+        float sx = dirX + sideX, sz = dirZ + sideZ;
+        float len = MathF.Sqrt(sx * sx + sz * sz);
+        if (len < 1e-5f)
+            return false;
+        float step = MathF.Min(budget, dist);
+        var candidate = new SimVec3(pos.X + sx / len * step, pos.Y, pos.Z + sz / len * step);
+        if (!TryProject(ref pos, candidate))
+            return false;
+        facing = MathF.Atan2(sx, sz);
+        budget = 0f;
+        return true;
     }
 
     // Tách các cặp unit chồng nhau. Hold position không bị đẩy; unit đứng yên nhường nhiều hơn unit đang đi.
