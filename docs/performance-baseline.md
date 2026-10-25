@@ -72,3 +72,19 @@ Unit chỉ đổi vị trí/hướng được gửi bằng `moved_unit_ids` / `m
 | Path: tìm được / frame lớn nhất | 100 / 3,3 ms | 100 / 3,2 ms |
 
 Quyết định 3 ở trên đã xong. Chi phí cầu nối không còn là nút thắt.
+
+## Lần đo 3 — thêm PickArea và vòng chọn (M2, bước 2)
+
+Mỗi unit có thêm `Area3D` (layer Units) để pick và một torus `SelectionIndicator` (ẩn khi không chọn). Cùng máy, cùng kịch bản.
+
+| Chỉ số | Lần 2 | Lần 3 |
+|---|---|---|
+| FPS trung bình / 1% low | 665 / 330 | 388 / 216 |
+| Frame time p50 / p99 / max | – / 3,0 / 15,0 ms | 2,4 / 4,6 / 15,4 ms |
+| Frame > 33 ms | 0 | 0 |
+| Emit diff trung bình / max | 0,50 / 9,8 ms | 0,82 / 9,8 ms |
+| Simulation tick trung bình / max | 0,27 / 10,4 ms | 0,28 / 11,8 ms |
+| Path: tìm được / frame lớn nhất | 100 / 3,2 ms | 100 / 2,6 ms |
+| Node tối đa | – | 3614 |
+
+Gate M1 vẫn đạt. FPS giảm chủ yếu do 500 `Area3D` trong physics server. Nếu sau này cần tiết kiệm, có thể chuyển sang pick bằng spatial hash của simulation thay cho Area3D.

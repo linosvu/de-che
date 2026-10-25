@@ -1,0 +1,60 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scenes/m2/Playground.gd" id="1_play"]
+[ext_resource type="Script" path="res://nodes/WorldRenderer.gd" id="2_rend"]
+[ext_resource type="Script" path="res://nodes/camera/CameraController.gd" id="3_cam"]
+[ext_resource type="Script" path="res://nodes/input/GameInputHandler.gd" id="4_input"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(512, 512)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.42, 0.55, 0.32, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(512, 1, 512)
+
+[sub_resource type="Environment" id="Env_main"]
+background_mode = 1
+background_color = Color(0.55, 0.7, 0.85, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.6, 0.65, 1)
+ambient_light_energy = 0.6
+
+[node name="Playground" type="Node3D"]
+script = ExtResource("1_play")
+
+[node name="WorldRenderer" type="Node3D" parent="."]
+script = ExtResource("2_rend")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("Mat_ground")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("Shape_ground")
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("3_cam")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+current = true
+fov = 50.0
+far = 1000.0
+
+[node name="GameInputHandler" type="Node" parent="."]
+script = ExtResource("4_input")
+renderer_path = NodePath("../WorldRenderer")
+camera_rig_path = NodePath("../CameraRig")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.469846, -0.32899, 0, 0.573576, 0.819152, 0.573576, -0.67101, 0.469846, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_main")

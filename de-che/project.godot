@@ -18,7 +18,9 @@ config/icon="res://icon.svg"
 [autoload]
 
 MCPRuntimeProbe="*res://addons/godot_mcp/mcp_runtime_probe.gd"
+InputDefaults="*res://autoloads/InputDefaults.gd"
 SimulationManager="*uid://nlqmo8c1ovkj"
+SelectionManager="*res://autoloads/SelectionManager.gd"
 
 [display]
 
@@ -32,6 +34,12 @@ project/assembly_name="DeChe"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")
+
+[layer_names]
+
+3d_physics/layer_1="Units"
+3d_physics/layer_2="Buildings"
+3d_physics/layer_3="Terrain"
 
 [physics]
 
