@@ -1,27 +1,34 @@
 extends Node3D
 ## Áp SimulationDiffProxy vào scene. Chỉ đọc state, không bao giờ ghi vị trí gameplay.
-## M0: mỗi unit là một capsule; nội suy giữa hai tick để hình chạy mượt ở 20 Hz.
+## Placeholder unit: Node3D -> Mesh (MeshInstance3D) + Anim (AnimationPlayer), anim walk tại chỗ.
+## Nội suy vị trí giữa hai tick để hình chạy mượt ở 20 Hz.
 
 const TEAM_COLORS := {1: Color(0.2, 0.45, 0.95), 2: Color(0.9, 0.25, 0.2)}
 const BASE_TICK_SECONDS := 0.05
+const CAPSULE_RADIUS := 0.4
+const CAPSULE_HEIGHT := 1.75
 
-var _unit_nodes: Dictionary = {}   # unit_id -> MeshInstance3D
-var _prev_pos: Dictionary = {}     # unit_id -> Vector3
-var _next_pos: Dictionary = {}     # unit_id -> Vector3
+var _units: Dictionary = {}      # unit_id -> Node3D
+var _anims: Dictionary = {}      # unit_id -> AnimationPlayer
+var _prev_pos: Dictionary = {}   # unit_id -> Vector3
+var _next_pos: Dictionary = {}   # unit_id -> Vector3
 var _since_tick := 0.0
 var _tick_interval := BASE_TICK_SECONDS
 var _materials: Dictionary = {}
 var _capsule := CapsuleMesh.new()
+var _anim_library := _build_anim_library()
 
 
 func _ready() -> void:
-	_capsule.radius = 0.4
-	_capsule.height = 1.75
+	_capsule.radius = CAPSULE_RADIUS
+	_capsule.height = CAPSULE_HEIGHT
+	_capsule.radial_segments = 12
+	_capsule.rings = 4
 	SimulationManager.tick_completed.connect(_on_tick_completed)
 
 
 func unit_count() -> int:
-	return _unit_nodes.size()
+	return _units.size()
 
 
 func _on_tick_completed(diff) -> void:
@@ -35,17 +42,22 @@ func _on_tick_completed(diff) -> void:
 	for unit in diff.updated_units:
 		var id: int = unit["unit_id"]
 		var pos: Vector3 = unit["position"]
-		var node: MeshInstance3D = _unit_nodes.get(id)
+		var node: Node3D = _units.get(id)
 		if node == null:
 			node = _spawn_unit_node(unit)
 			_prev_pos[id] = pos
 		_next_pos[id] = pos
 		node.rotation.y = unit["facing_y"]
+		var clip := &"walk" if unit["behavior"] == "moving" else &"idle"
+		var anim: AnimationPlayer = _anims[id]
+		if anim.current_animation != clip:
+			anim.play(clip)
 
 	for id in diff.removed_unit_ids:
-		if _unit_nodes.has(id):
-			_unit_nodes[id].queue_free()
-			_unit_nodes.erase(id)
+		if _units.has(id):
+			_units[id].queue_free()
+			_units.erase(id)
+			_anims.erase(id)
 			_prev_pos.erase(id)
 			_next_pos.erase(id)
 
@@ -53,20 +65,33 @@ func _on_tick_completed(diff) -> void:
 func _process(delta: float) -> void:
 	_since_tick += delta
 	var t := clampf(_since_tick / _tick_interval, 0.0, 1.0)
-	for id in _unit_nodes:
-		var node: MeshInstance3D = _unit_nodes[id]
-		var target: Vector3 = _prev_pos[id].lerp(_next_pos[id], t)
-		node.position = target + Vector3(0, _capsule.height * 0.5, 0)
+	for id in _units:
+		_units[id].position = _prev_pos[id].lerp(_next_pos[id], t)
 
 
-func _spawn_unit_node(unit: Dictionary) -> MeshInstance3D:
-	var node := MeshInstance3D.new()
-	node.name = "Unit_%d" % unit["unit_id"]
-	node.mesh = _capsule
-	node.material_override = _team_material(unit["player_id"])
-	add_child(node)
-	_unit_nodes[unit["unit_id"]] = node
-	return node
+func _spawn_unit_node(unit: Dictionary) -> Node3D:
+	var id: int = unit["unit_id"]
+	var root := Node3D.new()
+	root.name = "Unit_%d" % id
+
+	var mesh := MeshInstance3D.new()
+	mesh.name = "Mesh"
+	mesh.mesh = _capsule
+	mesh.position.y = CAPSULE_HEIGHT * 0.5
+	mesh.material_override = _team_material(unit["player_id"])
+	root.add_child(mesh)
+
+	var anim := AnimationPlayer.new()
+	anim.name = "Anim"
+	anim.add_animation_library(&"", _anim_library)
+	root.add_child(anim)
+
+	add_child(root)
+	_units[id] = root
+	_anims[id] = anim
+	anim.play(&"idle")
+	anim.seek(randf() * 0.5)
+	return root
 
 
 func _team_material(player_id: int) -> StandardMaterial3D:
@@ -75,3 +100,23 @@ func _team_material(player_id: int) -> StandardMaterial3D:
 		mat.albedo_color = TEAM_COLORS.get(player_id, Color.GRAY)
 		_materials[player_id] = mat
 	return _materials[player_id]
+
+
+static func _build_anim_library() -> AnimationLibrary:
+	var library := AnimationLibrary.new()
+	library.add_animation(&"idle", _bob_animation(1.6, 0.03))
+	library.add_animation(&"walk", _bob_animation(0.5, 0.15))
+	return library
+
+
+static func _bob_animation(length: float, height: float) -> Animation:
+	var anim := Animation.new()
+	anim.length = length
+	anim.loop_mode = Animation.LOOP_LINEAR
+	var track := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(track, NodePath("Mesh:position:y"))
+	var base := CAPSULE_HEIGHT * 0.5
+	anim.track_insert_key(track, 0.0, base)
+	anim.track_insert_key(track, length * 0.5, base + height)
+	anim.track_insert_key(track, length, base)
+	return anim

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cg7gjvp32bd8a"]
+
+[ext_resource type="Script" uid="uid://dbdkrdeocmxqb" path="res://scenes/benchmark/Benchmark.gd" id="1_j4342"]
+[ext_resource type="Script" uid="uid://cj2l02mnmjkle" path="res://nodes/WorldRenderer.gd" id="2_c4tqo"]
+
+[sub_resource type="Environment" id="Environment_r8xen"]
+background_mode = 1
+background_color = Color(0.55, 0.7, 0.85, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.6, 0.65, 1)
+ambient_light_energy = 0.6
+
+[node name="Benchmark" type="Node3D" unique_id=11603424]
+script = ExtResource("1_j4342")
+
+[node name="WorldRenderer" type="Node3D" parent="." unique_id=1753245895]
+script = ExtResource("2_c4tqo")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=46726290]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=844525283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 40)
+current = true
+fov = 50.0
+far = 3000.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1450268562]
+environment = SubResource("Environment_r8xen")

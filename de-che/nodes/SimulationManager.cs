@@ -28,9 +28,22 @@ public partial class SimulationManager : Node
     public int current_tick => _ticks?.CurrentTick ?? 0;
     public float game_speed_multiplier => _ticks?.GameSpeedMultiplier ?? 1f;
 
-    // Thời gian xử lý tick gần nhất (ms) cho spike hiệu năng M1.
+    // Số đo cho spike hiệu năng M1. tick = WorldSimulation; emit = dựng proxy + mọi handler GDScript.
     public double last_tick_ms { get; private set; }
     public double max_tick_ms { get; private set; }
+    public double max_emit_ms { get; private set; }
+    public double avg_tick_ms => _tickSamples == 0 ? 0 : _totalTickMs / _tickSamples;
+    public double avg_emit_ms => _tickSamples == 0 ? 0 : _totalEmitMs / _tickSamples;
+    public int tick_samples => _tickSamples;
+    private double _totalTickMs;
+    private double _totalEmitMs;
+    private int _tickSamples;
+
+    public void reset_tick_stats()
+    {
+        max_tick_ms = max_emit_ms = _totalTickMs = _totalEmitMs = 0;
+        _tickSamples = 0;
+    }
 
     public DataRegistry Registry { get; private set; } = new();
     public WorldSimulation? World => _world;
@@ -44,11 +57,14 @@ public partial class SimulationManager : Node
         local_player_id = startParams.TryGetValue("local_player_id", out var lp) ? lp.AsInt32() : 1;
         _world = new WorldSimulation(new StraightLinePathService());
         _ticks = new TickSystem(_world);
-        max_tick_ms = 0;
+        reset_tick_stats();
 
         int perPlayer = startParams.TryGetValue("debug_units_per_player", out var n) ? n.AsInt32() : 3;
-        SpawnDebugUnits(perPlayer);
+        float spacing = startParams.TryGetValue("debug_unit_spacing", out var s) ? s.AsSingle() : 1.5f;
+        SpawnDebugUnits(perPlayer, spacing);
     }
+
+    public int unit_count => _world?.Units.Count ?? 0;
 
     public void submit_command(string commandType, GDict args)
     {
@@ -92,24 +108,31 @@ public partial class SimulationManager : Node
             ulong start = Time.GetTicksUsec();
             if (!_ticks.TryAdvance(step, out var diff))
                 break;
-            last_tick_ms = (Time.GetTicksUsec() - start) / 1000.0;
-            max_tick_ms = Math.Max(max_tick_ms, last_tick_ms);
+            ulong simulated = Time.GetTicksUsec();
             EmitSignal(SignalName.tick_completed, SimulationDiffProxy.FromDiff(diff));
+            double emitMs = (Time.GetTicksUsec() - simulated) / 1000.0;
+
+            last_tick_ms = (simulated - start) / 1000.0;
+            max_tick_ms = Math.Max(max_tick_ms, last_tick_ms);
+            max_emit_ms = Math.Max(max_emit_ms, emitMs);
+            _totalTickMs += last_tick_ms;
+            _totalEmitMs += emitMs;
+            _tickSamples++;
             step = 0;
         }
     }
 
-    private void SpawnDebugUnits(int perPlayer)
+    private void SpawnDebugUnits(int perPlayer, float spacing)
     {
         if (_world is null || !Registry.TryGetUnit("villager", out _))
             return;
         int columns = Math.Max(1, (int)MathF.Ceiling(MathF.Sqrt(perPlayer)));
         for (int player = 1; player <= 2; player++)
         {
-            float originX = player == 1 ? -20f : 20f;
+            float originX = player == 1 ? -20f - (columns - 1) * spacing : 20f;
             for (int i = 0; i < perPlayer; i++)
             {
-                var pos = new SimVec3(originX + (i % columns) * 1.5f, 0f, (i / columns) * 1.5f);
+                var pos = new SimVec3(originX + (i % columns) * spacing, 0f, (i / columns) * spacing);
                 _world.SpawnUnit(Registry.CreateUnitState("villager", player, pos));
             }
         }
