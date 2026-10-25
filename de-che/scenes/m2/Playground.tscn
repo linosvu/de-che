@@ -1,9 +1,17 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scenes/m2/Playground.gd" id="1_play"]
 [ext_resource type="Script" path="res://nodes/WorldRenderer.gd" id="2_rend"]
 [ext_resource type="Script" path="res://nodes/camera/CameraController.gd" id="3_cam"]
 [ext_resource type="Script" path="res://nodes/input/GameInputHandler.gd" id="4_input"]
+
+[sub_resource type="NavigationMesh" id="NavMesh_play"]
+geometry_parsed_geometry_type = 1
+cell_size = 0.25
+cell_height = 0.25
+agent_height = 1.75
+agent_radius = 0.5
+filter_baking_aabb = AABB(-64, -5, -64, 128, 20, 128)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 size = Vector2(512, 512)
@@ -13,6 +21,21 @@ albedo_color = Color(0.42, 0.55, 0.32, 1)
 
 [sub_resource type="BoxShape3D" id="Shape_ground"]
 size = Vector3(512, 1, 512)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.55, 0.5, 0.45, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_wall"]
+size = Vector3(2, 3, 20)
+
+[sub_resource type="BoxShape3D" id="Shape_wall"]
+size = Vector3(2, 3, 20)
+
+[sub_resource type="BoxMesh" id="Mesh_block"]
+size = Vector3(4, 2, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_block"]
+size = Vector3(4, 2, 4)
 
 [sub_resource type="Environment" id="Env_main"]
 background_mode = 1
@@ -27,17 +50,68 @@ script = ExtResource("1_play")
 [node name="WorldRenderer" type="Node3D" parent="."]
 script = ExtResource("2_rend")
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="NavRegion" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavMesh_play")
+
+[node name="Ground" type="StaticBody3D" parent="NavRegion"]
 collision_layer = 4
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+[node name="Mesh" type="MeshInstance3D" parent="NavRegion/Ground"]
 mesh = SubResource("PlaneMesh_ground")
 surface_material_override/0 = SubResource("Mat_ground")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavRegion/Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("Shape_ground")
+
+[node name="WallNorth" type="StaticBody3D" parent="NavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -12)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="NavRegion/WallNorth"]
+mesh = SubResource("Mesh_wall")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavRegion/WallNorth"]
+shape = SubResource("Shape_wall")
+
+[node name="WallSouth" type="StaticBody3D" parent="NavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 14)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="NavRegion/WallSouth"]
+mesh = SubResource("Mesh_wall")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavRegion/WallSouth"]
+shape = SubResource("Shape_wall")
+
+[node name="BlockWest" type="StaticBody3D" parent="NavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 12)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="NavRegion/BlockWest"]
+mesh = SubResource("Mesh_block")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavRegion/BlockWest"]
+shape = SubResource("Shape_block")
+
+[node name="BlockEast" type="StaticBody3D" parent="NavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, -6)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="NavRegion/BlockEast"]
+mesh = SubResource("Mesh_block")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavRegion/BlockEast"]
+shape = SubResource("Shape_block")
 
 [node name="CameraRig" type="Node3D" parent="."]
 script = ExtResource("3_cam")

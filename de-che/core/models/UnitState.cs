@@ -14,6 +14,10 @@ public record UnitState
     public SimVec3[] Waypoints { get; init; } = Array.Empty<SimVec3>();
     public int WaypointIndex { get; init; }
 
+    // Phát hiện kẹt: số tick chưa rút ngắn quãng còn lại thêm được một ngưỡng so với ProgressMark.
+    public int StuckTicks { get; init; }
+    public float ProgressMark { get; init; } = float.MaxValue;
+
     public int MaxHp { get; init; }
     public int CurrentHp { get; init; }
     public int Damage { get; init; }

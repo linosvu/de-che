@@ -39,6 +39,8 @@ func _on_tick(diff) -> void:
 func _check_arrived() -> bool:
 	for id in [1, 2, 3]:
 		var node: Node3D = _renderer.get_node_or_null("Unit_%d" % id)
-		if node == null or Vector2(node.position.x, node.position.z).distance_to(Vector2(DESTINATION.x, DESTINATION.z)) > 0.5:
+		# Lệnh nhóm chia mỗi unit một slot trong bán kính 4 wu quanh đích (game-core Req 3.5).
+		if node == null or _renderer.get_unit_info(id).get("behavior", "") != "idle" \
+				or Vector2(node.position.x, node.position.z).distance_to(Vector2(DESTINATION.x, DESTINATION.z)) > 4.0:
 			return false
 	return true

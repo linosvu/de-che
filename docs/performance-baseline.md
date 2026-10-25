@@ -88,3 +88,35 @@ Mỗi unit có thêm `Area3D` (layer Units) để pick và một torus `Selectio
 | Node tối đa | – | 3614 |
 
 Gate M1 vẫn đạt. FPS giảm chủ yếu do 500 `Area3D` trong physics server. Nếu sau này cần tiết kiệm, có thể chuyển sang pick bằng spatial hash của simulation thay cho Area3D.
+
+## Lần đo 4 — spatial hash, né nhau, chia slot đích (M2, bước 3)
+
+Mỗi tick dựng lại lưới băm 2 wu cho 500 unit, mỗi unit đang đi truy vấn lân cận để né, rồi một lượt tách cặp chồng nhau. Benchmark vẫn dùng `StraightLinePathService` cho simulation (path query navmesh đo riêng như cũ). Chạy hai lần liền nhau.
+
+| Chỉ số | Lần 3 | Lần 4a | Lần 4b |
+|---|---|---|---|
+| FPS trung bình / 1% low | 388 / 216 | 441 / 240 | 430 / 65 |
+| Frame time p50 / p99 / max | 2,4 / 4,6 / 15,4 ms | 2,1 / 4,2 / 149,6 ms | 2,1 / 15,3 / 127,0 ms |
+| Frame > 33 ms / > 50 ms | 0 / 0 | 8 / 4 | 3 / 2 |
+| Simulation tick trung bình / max | 0,28 / 11,8 ms | 1,68 / 12,0 ms | 1,68 / 11,1 ms |
+| Emit diff trung bình / max | 0,82 / 9,8 ms | 0,72 / 14,5 ms | 0,73 / 13,0 ms |
+| Path: tìm được / frame lớn nhất | 100 / 2,6 ms | 100 / 3,2 ms | 100 / — |
+
+Gate M1 vẫn đạt (FPS ≥ 30, tick < 20 / < 50 ms, path frame < 50 ms). Tick trung bình tăng ~6 lần nhưng còn xa ngưỡng.
+
+**Việc theo dõi:** vài frame 100–150 ms mới xuất hiện. Frame chậm nhất (giây 56,3 ở lần 4b) không trùng lúc ra lệnh nhóm (mỗi 5 s), và tick/emit đều < 15 ms, nên nghi do GC .NET hoặc máy bận (editor Godot mở song song) hơn là do simulation. Cần profile bằng `dotnet-counters`/Godot profiler trước M3; nếu là GC thì bỏ cấp phát mỗi tick trong `Separate`/LINQ của `WorldSimulation`.
+
+### Kịch bản nghiệm thu M2 (navmesh thật)
+
+`godot --headless --path . res://scenes/m2/MovementScenarios.tscn` — 6/6 đạt.
+
+| Kịch bản | Kết quả | Path request / unit |
+|---|---|---|
+| 1. Một unit | tới đúng đích, lệch 0 | 1 / 1 |
+| 2. 10 unit vòng vật cản | không xuyên tường, tất cả trong 4 wu | 11 / 10 |
+| 3. 50 unit qua khe 4 wu | tất cả qua, 0 alert kẹt | 52 / 50 |
+| 4. Hai nhóm 50 ngược chiều | tất cả tới nơi, 0 alert kẹt | 100 / 100 |
+| 5. Lệnh mới giữa đường | đích mới áp ngay tick nhận lệnh | — |
+| 6. Đích không tới được | 2 alert, unit dừng ở điểm gần nhất | — |
+
+Độ lệch lớn nhất giữa hình nội suy và vị trí authoritative: 0,875 wu (gate ≤ 2 wu).

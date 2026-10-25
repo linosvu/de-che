@@ -40,6 +40,7 @@ func _ready() -> void:
 	_ring_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_ring_material.albedo_color = Color(0.3, 1.0, 0.4)
 	SimulationManager.tick_completed.connect(_on_tick_completed)
+	SimulationManager.game_initialized.connect(_on_game_initialized)
 	SelectionManager.selection_changed.connect(_on_selection_changed)
 
 
@@ -59,6 +60,17 @@ func get_unit_info(unit_id: int) -> Dictionary:
 func get_visual_position(unit_id: int) -> Vector3:
 	var node: Node3D = _units.get(unit_id)
 	return node.global_position if node else Vector3.INF
+
+
+func _on_game_initialized() -> void:
+	for id in _units:
+		_units[id].queue_free()
+	_units.clear()
+	_anims.clear()
+	_rings.clear()
+	_info.clear()
+	_prev_pos.clear()
+	_next_pos.clear()
 
 
 func _on_selection_changed(ids: PackedInt32Array) -> void:
@@ -122,6 +134,7 @@ func _spawn_unit_node(unit: Dictionary) -> Node3D:
 	var id: int = unit["unit_id"]
 	var root := Node3D.new()
 	root.name = "Unit_%d" % id
+	root.position = unit["position"]
 
 	var mesh := MeshInstance3D.new()
 	mesh.name = "Mesh"

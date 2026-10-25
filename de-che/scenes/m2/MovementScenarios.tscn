@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/m2/MovementScenarios.gd" id="1_scen"]
+[ext_resource type="Script" path="res://nodes/WorldRenderer.gd" id="2_rend"]
+
+[node name="MovementScenarios" type="Node3D"]
+script = ExtResource("1_scen")
+
+[node name="WorldRenderer" type="Node3D" parent="."]
+script = ExtResource("2_rend")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 160, 92)
+fov = 60.0
+far = 1000.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 20, 0)

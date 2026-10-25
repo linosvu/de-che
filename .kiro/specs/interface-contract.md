@@ -66,6 +66,7 @@ public partial class SimulationManager : Node
 
     [Signal] public delegate void TickCompletedEventHandler(SimulationDiffProxy diff);
     [Signal] public delegate void AutosaveRequestedEventHandler();
+    [Signal] public delegate void GameInitializedEventHandler(); // sau mỗi InitializeGame; renderer/selection xóa trận cũ
 
     public void InitializeGame(Godot.Collections.Dictionary startParams);
     public void SubmitCommand(string commandType, Godot.Collections.Dictionary args);
@@ -81,7 +82,11 @@ public partial class SimulationManager : Node
 
 **Tên thật trong code.** Godot không đổi tên C# khi GDScript gọi sang, nên mọi thành viên GDScript dùng được viết snake_case ngay trong C#: `local_player_id`, `initialize_game`, `submit_command`, `set_game_speed`, signal `tick_completed`, `autosave_requested`. Bảng trên giữ tên PascalCase cho dễ đọc. `SubmitCommand(IGameCommand)` giữ PascalCase vì chỉ C# gọi. `SimulationManager` là autoload (`res://nodes/SimulationManager.cs`). `SimulationDiffProxy` kế thừa `RefCounted` để tự giải phóng mỗi tick. Project target .NET 10.
 
-`InitializeGame` nhận: `map_size` (512/1024/1536/2048), `map_seed` (int), `ai_difficulty` (`easy|normal|hard`), `civilization_id` (string), `opponent_civilization_id`, `win_mode` (`annihilation|wonder|relics`), `relic_count` (1–9), `wonder_hold_seconds` (mặc định 600).
+`InitializeGame` nhận: `map_size` (512/1024/1536/2048), `map_seed` (int), `ai_difficulty` (`easy|normal|hard`), `civilization_id` (string), `opponent_civilization_id`, `win_mode` (`annihilation|wonder|relics`), `relic_count` (1–9), `wonder_hold_seconds` (mặc định 600), `path_service` (`navigation|straight`, mặc định `straight` cho tới khi có terrain thật). Với `navigation`, scene phải bake navmesh và chờ `NavigationServer3D.map_changed` **trước** khi gọi.
+
+Thành viên chỉ dành cho debug/test (không dùng trong UI chính): `debug_units_per_player`, `debug_unit_spacing` trong `startParams`; `debug_spawn_unit(unit_type, player_id, position) -> int`; `get_unit_position(unit_id) -> Vector3` (vị trí authoritative); `debug_unit_state(unit_id) -> Dictionary` (waypoint, stuck_ticks); `path_requests`; số đo tick `avg/max_tick_ms`, `avg/max_emit_ms`.
+
+**Di chuyển nhóm (M2).** Lệnh `move` nhiều unit chia mỗi unit một slot trên lưới tam giác bán kính 4 wu (khoảng cách slot = 2 × bán kính va chạm lớn nhất + 0,05). Slot phải đi được và không có unit đứng yên của nhóm khác. Mỗi lệnh phát tối đa **một** alert `PathBlocked` khi có unit không tới được đích. Unit né nhau bằng spatial hash (ô 2 wu); unit `HoldPosition` không bị đẩy. Unit không tiến được 0,25 wu trong 2 s thì tính lại path (tối đa mỗi 2 s); quá 5 s thì dừng và phát `PathBlocked`.
 
 `IsPlacementValid` chỉ xét địa hình (`Đất_Bằng` hoặc `Đồi`), độ dốc ≤ 15°, và không chồng entity. **Không** nhận stockpile. UI tô đỏ khi `IsPlacementValid` sai **hoặc** `CanAfford` sai.
 
@@ -114,7 +119,7 @@ Trebuchet không có lệnh riêng. `attack` vào công trình khiến nó mất
 
 ## 5. SimulationDiffProxy
 
-Signal `tick_completed` truyền `SimulationDiffProxy` (kế thừa `GodotObject`), không truyền record C#. GDScript thấy tên snake_case.
+Signal `tick_completed` truyền `SimulationDiffProxy` (kế thừa `RefCounted`), không truyền record C#. GDScript thấy tên snake_case.
 
 | Field GDScript | Kiểu | Ý nghĩa |
 |---|---|---|

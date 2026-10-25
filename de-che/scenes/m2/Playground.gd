@@ -7,10 +7,26 @@ const UNITS_PER_PLAYER := 20
 @onready var _renderer = $WorldRenderer
 @onready var _input: GameInputHandler = $GameInputHandler
 @onready var _rig: CameraController = $CameraRig
+@onready var _nav_region: NavigationRegion3D = $NavRegion
 
 
+# Navmesh bake lúc chạy từ collider tĩnh (tường, khối); map chỉ đồng bộ ở map_changed kế tiếp.
 func _ready() -> void:
+	if _is_self_test():
+		get_tree().create_timer(60.0).timeout.connect(func():
+			printerr("SELFTEST FAIL: quá 60 giây")
+			get_tree().quit(2))
+	var map := get_world_3d().navigation_map
+	NavigationServer3D.map_set_cell_size(map, _nav_region.navigation_mesh.cell_size)
+	NavigationServer3D.map_set_cell_height(map, _nav_region.navigation_mesh.cell_height)
+	_nav_region.bake_finished.connect(func():
+		NavigationServer3D.map_changed.connect(func(_m): _start_game(), CONNECT_ONE_SHOT), CONNECT_ONE_SHOT)
+	_nav_region.bake_navigation_mesh(true)
+
+
+func _start_game() -> void:
 	SimulationManager.initialize_game({
+		"path_service": "navigation",
 		"map_size": 512,
 		"map_seed": 7,
 		"civilization_id": "default",
@@ -19,11 +35,12 @@ func _ready() -> void:
 		"debug_units_per_player": UNITS_PER_PLAYER,
 		"debug_unit_spacing": 2.0,
 	})
-	if "--self-test" in OS.get_cmdline_user_args():
-		get_tree().create_timer(60.0).timeout.connect(func():
-			printerr("SELFTEST FAIL: quá 60 giây")
-			get_tree().quit(2))
+	if _is_self_test():
 		_self_test.call_deferred()
+
+
+func _is_self_test() -> bool:
+	return "--self-test" in OS.get_cmdline_user_args()
 
 
 func _self_test() -> void:

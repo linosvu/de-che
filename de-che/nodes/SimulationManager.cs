@@ -17,6 +17,8 @@ public partial class SimulationManager : Node
 {
     [Signal] public delegate void tick_completedEventHandler(SimulationDiffProxy diff);
     [Signal] public delegate void autosave_requestedEventHandler();
+    // Phát sau mỗi initialize_game; renderer xóa unit của trận cũ khi nhận.
+    [Signal] public delegate void game_initializedEventHandler();
 
     private const string DataRoot = "res://data";
 
@@ -55,16 +57,60 @@ public partial class SimulationManager : Node
             GD.PrintErr($"[DataRegistry] {error}");
 
         local_player_id = startParams.TryGetValue("local_player_id", out var lp) ? lp.AsInt32() : 1;
-        _world = new WorldSimulation(new StraightLinePathService());
+        _world = new WorldSimulation(CreatePathService(startParams));
         _ticks = new TickSystem(_world);
         reset_tick_stats();
 
         int perPlayer = startParams.TryGetValue("debug_units_per_player", out var n) ? n.AsInt32() : 3;
         float spacing = startParams.TryGetValue("debug_unit_spacing", out var s) ? s.AsSingle() : 1.5f;
         SpawnDebugUnits(perPlayer, spacing);
+        EmitSignal(SignalName.game_initialized);
+    }
+
+    // "path_service": "navigation" dùng navmesh của World3D mặc định; scene phải bake xong và chờ map_changed trước.
+    private IPathService CreatePathService(GDict startParams)
+    {
+        string kind = startParams.TryGetValue("path_service", out var ps) ? ps.AsString() : "straight";
+        if (kind == "navigation")
+            return new GodotNavigationPathService(GetViewport().World3D.NavigationMap);
+        if (kind != "straight")
+            GD.PrintErr($"path_service '{kind}' không hợp lệ, dùng 'straight'");
+        return new StraightLinePathService();
     }
 
     public int unit_count => _world?.Units.Count ?? 0;
+    public int path_requests => _world?.PathRequests ?? 0;
+
+    // Dành cho scene test/debug. Trả -1 nếu không spawn được.
+    public int debug_spawn_unit(string unitType, int playerId, Vector3 position)
+    {
+        if (_world is null || !Registry.TryGetUnit(unitType, out _))
+            return -1;
+        return _world.SpawnUnit(Registry.CreateUnitState(unitType, playerId, new SimVec3(position.X, position.Y, position.Z)));
+    }
+
+    // Trạng thái di chuyển nội bộ cho debug overlay/test; rỗng nếu không có unit.
+    public GDict debug_unit_state(int unitId)
+    {
+        if (_world is null || !_world.Units.TryGetValue(unitId, out var u))
+            return new GDict();
+        var waypoints = new Godot.Collections.Array<Vector3>(u.Waypoints.Select(w => new Vector3(w.X, w.Y, w.Z)));
+        return new GDict
+        {
+            ["behavior"] = u.Behavior.ToString(),
+            ["waypoints"] = waypoints,
+            ["waypoint_index"] = u.WaypointIndex,
+            ["stuck_ticks"] = u.StuckTicks,
+            ["progress_mark"] = u.ProgressMark,
+            ["target_position"] = new Vector3(u.TargetPosition.X, u.TargetPosition.Y, u.TargetPosition.Z),
+        };
+    }
+
+    // Vị trí authoritative, dùng để đo độ lệch của hình nội suy. Vector3.Inf nếu không có unit.
+    public Vector3 get_unit_position(int unitId) =>
+        _world is not null && _world.Units.TryGetValue(unitId, out var u)
+            ? new Vector3(u.Position.X, u.Position.Y, u.Position.Z)
+            : Vector3.Inf;
 
     public void submit_command(string commandType, GDict args)
     {

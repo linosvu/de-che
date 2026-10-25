@@ -11,6 +11,7 @@ var selected_unit_ids := PackedInt32Array()
 
 func _ready() -> void:
 	SimulationManager.tick_completed.connect(_on_tick_completed)
+	SimulationManager.game_initialized.connect(clear)
 
 
 func has_selection() -> bool:
