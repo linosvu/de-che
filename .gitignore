@@ -1,0 +1,15 @@
+# Godot
+.godot/
+/android/
+*.translation
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# OS
+Thumbs.db
+.DS_Store
