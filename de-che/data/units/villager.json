@@ -1,0 +1,37 @@
+{
+  "unit_type": "villager",
+  "display_name": "Dân Làng",
+  "age": "bronze",
+  "armor_class": "infantry",
+  "max_hp": 25,
+  "damage": 3,
+  "armor": 0,
+  "attack_range": 1.0,
+  "speed": 3.5,
+  "cooldown": 2.0,
+  "line_of_sight": 6.0,
+  "damage_bonus": { "siege": 2 },
+  "cost": { "food": 50, "wood": 0, "gold": 0, "stone": 0 },
+  "train_time": 25,
+  "population": 1,
+  "carry_capacity": 10,
+  "can_attack": true,
+  "is_gatherer": true,
+  "collision_radius": 0.4,
+  "collision_height": 1.75,
+  "icon": "res://assets/ui/icons/villager.png",
+  "glb_paths": {
+    "lod0": "res://assets/units/villager/villager_lod0.glb",
+    "lod1": "res://assets/units/villager/villager_lod1.glb",
+    "lod2": "res://assets/units/villager/villager_lod2.glb"
+  },
+  "scene_path": "res://scenes/units/villager.tscn",
+  "animations": {
+    "anim_idle": { "fps": 24, "loop": true },
+    "anim_walk": { "fps": 24, "loop": true },
+    "anim_attack": { "fps": 24, "loop": false, "impact_frame": 12 },
+    "anim_gather": { "fps": 24, "loop": true },
+    "anim_build": { "fps": 24, "loop": true },
+    "anim_death": { "fps": 24, "loop": false }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "civilization_id": "default",
+  "display_name": "Mặc Định",
+  "gather_multiplier": 1.0,
+  "research_cost_multiplier": 1.0,
+  "building_cost_multiplier": 1.0,
+  "unit_modifiers": []
+}

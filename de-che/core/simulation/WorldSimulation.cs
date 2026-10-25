@@ -49,6 +49,8 @@ public class WorldSimulation
         return id;
     }
 
+    public void ReportAlert(AlertEvent alert) => _pendingAlerts.Add(alert);
+
     public SimulationDiff ProcessTick(IReadOnlyList<IGameCommand> commands, float gameSpeedMultiplier)
     {
         CurrentTick++;

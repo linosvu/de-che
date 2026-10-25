@@ -79,6 +79,8 @@ public partial class SimulationManager : Node
 }
 ```
 
+**Tên thật trong code.** Godot không đổi tên C# khi GDScript gọi sang, nên mọi thành viên GDScript dùng được viết snake_case ngay trong C#: `local_player_id`, `initialize_game`, `submit_command`, `set_game_speed`, signal `tick_completed`, `autosave_requested`. Bảng trên giữ tên PascalCase cho dễ đọc. `SubmitCommand(IGameCommand)` giữ PascalCase vì chỉ C# gọi. `SimulationManager` là autoload (`res://nodes/SimulationManager.cs`). `SimulationDiffProxy` kế thừa `RefCounted` để tự giải phóng mỗi tick. Project target .NET 10.
+
 `InitializeGame` nhận: `map_size` (512/1024/1536/2048), `map_seed` (int), `ai_difficulty` (`easy|normal|hard`), `civilization_id` (string), `opponent_civilization_id`, `win_mode` (`annihilation|wonder|relics`), `relic_count` (1–9), `wonder_hold_seconds` (mặc định 600).
 
 `IsPlacementValid` chỉ xét địa hình (`Đất_Bằng` hoặc `Đồi`), độ dốc ≤ 15°, và không chồng entity. **Không** nhận stockpile. UI tô đỏ khi `IsPlacementValid` sai **hoặc** `CanAfford` sai.

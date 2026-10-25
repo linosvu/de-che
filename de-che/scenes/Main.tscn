@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dg21lhavhe2e0"]
+
+[ext_resource type="Script" uid="uid://dswu68xputncs" path="res://scenes/Main.gd" id="1_rvslj"]
+[ext_resource type="Script" uid="uid://cj2l02mnmjkle" path="res://nodes/WorldRenderer.gd" id="2_0bbpv"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rarhs"]
+size = Vector2(80, 80)
+
+[sub_resource type="Environment" id="Environment_vcsgt"]
+background_mode = 1
+background_color = Color(0.55, 0.7, 0.85, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.6, 0.65, 1)
+ambient_light_energy = 0.6
+
+[node name="Main" type="Node3D" unique_id=1365985953]
+script = ExtResource("1_rvslj")
+
+[node name="WorldRenderer" type="Node3D" parent="." unique_id=1736386482]
+script = ExtResource("2_0bbpv")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1148969859]
+mesh = SubResource("PlaneMesh_rarhs")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=6219059]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1432663164]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, -5, 28, 28)
+current = true
+fov = 50.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1591839495]
+environment = SubResource("Environment_vcsgt")

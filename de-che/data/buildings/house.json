@@ -1,0 +1,22 @@
+{
+  "building_type": "house",
+  "display_name": "Nhà Dân",
+  "age": "bronze",
+  "max_hp": 550,
+  "armor": 0,
+  "line_of_sight": 4.0,
+  "cost": { "food": 0, "wood": 25, "gold": 0, "stone": 0 },
+  "build_time": 20,
+  "size_class": "small",
+  "footprint": { "x": 4.0, "z": 4.0 },
+  "collision_size": { "x": 4.0, "y": 4.0, "z": 4.0 },
+  "interaction_radius": 2.0,
+  "population_cap": 5,
+  "drop_off": [],
+  "trains": [],
+  "researches": [],
+  "icon": "res://assets/ui/icons/house.png",
+  "glb_path": "res://assets/buildings/house/house.glb",
+  "scene_path": "res://scenes/buildings/house.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 3.0 }
+}
