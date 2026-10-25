@@ -613,7 +613,9 @@ func _recalculate() -> void:
 #   game_tech_tree     → T
 #   game_group_[1-9]   → 1..9
 #   game_assign_group_[1-9] → Ctrl+1..9
-#   camera_pan_*       → WASD / Arrow keys
+#   camera_pan_*       → Arrow keys (không WASD; xem interface-contract mục 7)
+#   game_stop          → S
+#   game_hold          → H
 
 class_name InputRemapper extends Node
 

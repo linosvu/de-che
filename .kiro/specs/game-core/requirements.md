@@ -293,8 +293,8 @@ Ranh giới với `ux-ui` và `art-pipeline` nằm ở `../interface-contract.md
 
 #### Acceptance Criteria
 
-1. THE Camera_Controller SHALL hỗ trợ di chuyển bằng 4 cách: phím mũi tên (WASD/arrow keys), di chuột đến rìa màn hình, kéo chuột giữa (middle-click drag), và nhấp vào minimap.
-2. THE Camera_Controller SHALL duy trì góc pitch cố định từ 45° đến 60° so với mặt phẳng XZ, hỗ trợ xoay ngang (yaw) toàn bộ 360° bằng cách giữ chuột giữa và kéo ngang.
+1. THE Camera_Controller SHALL hỗ trợ di chuyển bằng 4 cách: phím mũi tên (không dùng WASD vì Q/W/E là đội hình, S là Stop), di chuột đến rìa màn hình, kéo chuột giữa (middle-click drag), và nhấp vào minimap.
+2. THE Camera_Controller SHALL duy trì góc pitch cố định từ 45° đến 60° so với mặt phẳng XZ, hỗ trợ xoay ngang (yaw) toàn bộ 360° bằng cách giữ Alt + chuột giữa và kéo ngang (kéo chuột giữa không có Alt là pan).
 3. THE Camera_Controller SHALL giới hạn focal point của camera trong phạm vi Map (0 đến chiều rộng Map trên X, 0 đến chiều sâu Map trên Z), không cho phép cuộn ra ngoài biên bản đồ.
 4. THE Camera_Controller SHALL hỗ trợ zoom bằng scroll chuột bằng cách thay đổi khoảng cách từ camera đến focal point trong khoảng từ 10.0 đến 80.0 world units với bước nhảy 5.0 world units mỗi lần scroll.
 5. WHEN người chơi nhấp trái vào một Unit hoặc Building của mình, THE Camera_Controller SHALL chọn thực thể đó và hiển thị panel thông tin (HP, trạng thái, hành động khả dụng).

@@ -140,7 +140,7 @@ Không sang M2 cho đến khi ghi kết quả benchmark vào `docs/performance-b
 
 ### Công việc
 
-- Camera WASD/edge scroll/middle drag, zoom.
+- Camera phím mũi tên/edge scroll/middle drag (Alt + middle drag xoay), zoom.
 - Click, Shift-click, drag-box; tối đa 40 unit.
 - Chuột phải xuống terrain gửi `move`.
 - `GodotNavigationPathService`.

@@ -212,6 +212,17 @@ Triển khai nằm ở `ux-ui`. `game-core` requirement 13 chỉ còn là mô t�
 | `1`–`9` | Chọn lại nhóm, **không** kéo camera |
 | `1`–`9` nhấn đúp trong 0.3 giây | Kéo camera tới vị trí trung bình của nhóm |
 | `Ctrl+1`–`9` | Ghi nhóm đang chọn |
+| Phím mũi tên (`camera_pan_*`) | Pan camera. **Không** dùng WASD để pan |
+| Rìa màn hình | Pan camera |
+| Kéo chuột giữa | Pan camera |
+| `Alt` + kéo chuột giữa | Xoay yaw 360° |
+| Lăn chuột | Zoom 10–80 wu, bước 5 |
+| `Q` / `W` / `E` | Đội hình Line / Box / Scatter |
+| `S` (`game_stop`) | Lệnh `stop` cho unit đang chọn |
+| `H` (`game_hold`) | Lệnh `hold_position` cho unit đang chọn |
+| Chuột trái / kéo | Chọn / chọn bằng khung, tối đa 40 unit (HP cao nhất) |
+| `Shift` + chuột trái | Thêm/bớt khỏi lựa chọn |
+| Chuột phải | Lệnh theo ngữ cảnh; xuống đất là `move` |
 
 ## 8. Hệ thống gameplay bổ sung (v1, thuộc game-core)
 
