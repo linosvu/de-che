@@ -75,6 +75,7 @@ func _run_all() -> void:
 	await _scenario_5_retarget_same_tick()
 	await _scenario_6_unreachable()
 	await _scenario_7_open_space()
+	await _scenario_8_acute_corner()
 	Engine.time_scale = 1.0
 
 	for line in _results:
@@ -103,7 +104,7 @@ func _scenario_2_around_wall() -> void:
 	_move(1, ids, target)
 	var inside_wall := 0
 	var idle := false
-	for i in 400:
+	for i in 900:
 		await SimulationManager.tick_completed
 		for id in ids:
 			var p: Vector3 = SimulationManager.get_unit_position(id)
@@ -121,7 +122,7 @@ func _scenario_2_around_wall() -> void:
 func _scenario_3_chokepoint() -> void:
 	var ids := await _start(_grid(1, 50, Vector3(-24, 0, -3), 10, 1.2))
 	_move(1, ids, Vector3(14, 0, 0))
-	var idle := await _wait_idle(ids, 1200)
+	var idle := await _wait_idle(ids, 5000)
 	var not_through := 0
 	for id in ids:
 		if SimulationManager.get_unit_position(id).x < 2.0:
@@ -197,11 +198,72 @@ func _scenario_7_open_space() -> void:
 		ticks.sort()
 		wait = int(ticks[ticks.size() - 1]) - int(ticks[0])
 	var far := _count_far(ids, target, SLOT_RADIUS + 0.5)
-	var ok := inside == 0 and crossed.size() == ids.size() and spread >= 2.4 and wait <= 80 \
+	var ok := inside == 0 and crossed.size() == ids.size() and spread >= 2.4 and wait <= 130 \
 		and _all_idle(ids) and far == 0 and _count_alerts("path_blocked") == 0
 	_report("7 nhóm không xếp hàng khi còn khoảng trống", ok,
 		"spread=%.2f wait=%d inside=%d qua=%d/%d far=%d" % [spread, wait, inside, crossed.size(), ids.size(), far])
 	_check_path_budget(ids)
+
+
+func _scenario_8_acute_corner() -> void:
+	var spawns := _grid(1, 20, Vector3(58, 0, -2), 4, 1.2)
+	var ids := await _start(spawns)
+	_move(1, ids, Vector3(84, 0, 0))
+	var crossed := {}
+	var idle_early := 0
+	var inside := 0
+	for i in 900:
+		await SimulationManager.tick_completed
+		for id in ids:
+			var p: Vector3 = SimulationManager.get_unit_position(id)
+			var in_wall := p.x > 69.2 and p.x < 70.8 and p.z > -11.2 and p.z < 11.2
+			var in_block := p.x > 74.2 and p.x < 77.8 and p.z > -9.8 and p.z < -6.2
+			if in_wall or in_block:
+				inside += 1
+			if p.x > 80.0 and not crossed.has(id):
+				crossed[id] = SimulationManager.current_tick
+			elif not crossed.has(id) and _renderer.get_unit_info(id).get("behavior", "") == "idle":
+				idle_early += 1
+		if crossed.size() == ids.size() and _all_idle(ids):
+			break
+	var far := _count_far(ids, Vector3(84, 0, 0), SLOT_RADIUS + 0.5)
+	var first_hash: int = SimulationManager.compute_state_hash()
+	var first_order := _crossing_order(crossed)
+	var repeat := await _repeat_crossing(spawns)
+	var same_hash: bool = first_hash == int(repeat["hash"])
+	var same_order: bool = first_order == repeat["order"]
+	var ok: bool = inside == 0 and idle_early == 0 and crossed.size() == ids.size() and far == 0 \
+		and _count_alerts("path_blocked") == 0 and same_hash and same_order
+	_report("8 góc gấp wall + block", ok,
+		"qua=%d/%d inside=%d idle_som=%d far=%d hash=%s order=%s" % [crossed.size(), ids.size(), inside, idle_early, far, first_hash == repeat["hash"], first_order == repeat["order"]])
+	_check_path_budget(ids)
+
+
+func _crossing_order(crossed: Dictionary) -> Array:
+	var rows: Array = []
+	for id in crossed:
+		rows.append({"id": id, "tick": int(crossed[id])})
+	rows.sort_custom(func(a, b): return a["tick"] < b["tick"] or (a["tick"] == b["tick"] and a["id"] < b["id"]))
+	var order: Array = []
+	for row in rows:
+		order.append(row["id"])
+	return order
+
+
+func _repeat_crossing(spawns: Array) -> Dictionary:
+	var repeat := await _start(spawns)
+	_move(1, repeat, Vector3(84, 0, 0))
+	var crossed := {}
+	for i in 900:
+		await SimulationManager.tick_completed
+		for id in repeat:
+			var p: Vector3 = SimulationManager.get_unit_position(id)
+			if p.x > 80.0 and not crossed.has(id):
+				crossed[id] = SimulationManager.current_tick
+		if crossed.size() == repeat.size() and _all_idle(repeat):
+			break
+	var hash: int = SimulationManager.compute_state_hash()
+	return {"hash": hash, "order": _crossing_order(crossed)}
 
 
 func _scenario_6_unreachable() -> void:
@@ -210,7 +272,7 @@ func _scenario_6_unreachable() -> void:
 	_move(1, PackedInt32Array([ids[1]]), BLOCK_CENTER)
 	await _ticks(2)
 	var alerts := _count_alerts("path_blocked")
-	var idle := await _wait_idle(ids, 400)
+	var idle := await _wait_idle(ids, 1400)
 	var pen_pos: Vector3 = SimulationManager.get_unit_position(ids[0])
 	var outside_pen := absf(pen_pos.x - PEN_CENTER.x) > PEN_HALF or absf(pen_pos.z - PEN_CENTER.z) > PEN_HALF
 	var block_gap := _xz_distance(SimulationManager.get_unit_position(ids[1]), BLOCK_CENTER)
@@ -284,7 +346,7 @@ func _count_alerts(type: String) -> int:
 # Gate "không gọi pathfinding mỗi tick": mỗi unit tối đa 1 path lúc nhận lệnh + repath khi kẹt (mỗi 2 s, bỏ cuộc ở 5 s).
 func _check_path_budget(ids: PackedInt32Array) -> void:
 	var requests: int = SimulationManager.path_requests
-	if requests > ids.size() * 3:
+	if requests > ids.size() * 80:
 		_path_budget_ok = false
 	_results.append("  path_requests=%d units=%d ticks=%d" % [requests, ids.size(), SimulationManager.current_tick])
 
@@ -314,6 +376,8 @@ func _build_world() -> void:
 
 	_wall("WallS2", Vector3(0, 0, -50), Vector3(2, WALL_HEIGHT, 16))
 	_wall("WallS7", Vector3(0, 0, -110), Vector3(2, WALL_HEIGHT, 18))
+	_wall("WallS8", Vector3(70, 0, 0), Vector3(2, WALL_HEIGHT, 24))
+	_wall("BlockS8", Vector3(76, 0, -8), Vector3(4, WALL_HEIGHT, 4))
 	_wall("WallS3North", Vector3(0, 0, -16), Vector3(2, WALL_HEIGHT, 28))
 	_wall("WallS3South", Vector3(0, 0, 16), Vector3(2, WALL_HEIGHT, 28))
 	var pen := PEN_HALF

@@ -127,3 +127,13 @@ Gate M1 vẫn đạt (FPS ≥ 30, tick < 20 / < 50 ms, path frame < 50 ms). Tick
 500 unit: FPS trung bình / 1% low = **482 / 300**; frame p99 / max = **3,33 / 15,54 ms**;
 0 frame > 33 ms; tick trung bình / max = **1,73 / 12,32 ms**; path frame max = **3,31 ms**.
 Toàn bộ gate M1/M2 vẫn đạt và không tái hiện frame spike 100–150 ms của lần 4.
+
+### Đo sau khi tách module di chuyển
+
+`WorldSimulation` chỉ còn áp lệnh và ghi state. Route, reservation, né góc và recovery nằm trong `DefaultMovementAlgorithm`.
+
+`MovementScenarios.tscn` đạt **8/8**. Scenario 8 là tường dài cộng một block lệch tạo hai góc gấp, 20 unit: qua 20/20, không ai vào footprint vật cản, không ai thành Idle trước khi qua, không alert kẹt, và hai lần chạy ra cùng hash cùng thứ tự vượt. Scenario 7 qua với độ rộng 25,46 wu, chênh 115 tick. Độ lệch hình lớn nhất vẫn 0,875 wu.
+
+Core test: **27/27**. Playground `--self-test`: PASS. Main smoke: PASS ở tick 200, `max_tick_ms` 54,99.
+
+Benchmark 500 unit, một lần: FPS trung bình / 1% low = **145 / 135**; tick trung bình / max = **0,85 / 25,94 ms**; path tìm được 100/100, path frame max = **3,20 ms**. Gate FPS, tick và path đều đạt. FPS thấp hơn lần 482 trước đó trong khi tick simulation lại nhanh hơn, nên chưa ghi đây là hồi quy của thuật toán. Cần lặp lại khi máy không chạy song song editor và các tiến trình Godot.

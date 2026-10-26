@@ -5,6 +5,7 @@ using DeChe.Core.Commands;
 using DeChe.Core.Data;
 using DeChe.Core.Models;
 using DeChe.Core.Simulation;
+using DeChe.Core.Movement;
 using DeChe.Core.Systems;
 using Godot;
 using GDict = Godot.Collections.Dictionary;
@@ -57,7 +58,8 @@ public partial class SimulationManager : Node
             GD.PrintErr($"[DataRegistry] {error}");
 
         local_player_id = startParams.TryGetValue("local_player_id", out var lp) ? lp.AsInt32() : 1;
-        _world = new WorldSimulation(CreatePathService(startParams));
+        var paths = CreatePathService(startParams);
+        _world = new WorldSimulation(new DefaultMovementAlgorithm(paths));
         _ticks = new TickSystem(_world);
         reset_tick_stats();
 
@@ -80,6 +82,7 @@ public partial class SimulationManager : Node
 
     public int unit_count => _world?.Units.Count ?? 0;
     public int path_requests => _world?.PathRequests ?? 0;
+    public ulong compute_state_hash() => _world?.ComputeStateHash() ?? 0UL;
 
     // Dành cho scene test/debug. Trả -1 nếu không spawn được.
     public int debug_spawn_unit(string unitType, int playerId, Vector3 position)
