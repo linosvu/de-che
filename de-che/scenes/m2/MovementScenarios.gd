@@ -76,6 +76,7 @@ func _run_all() -> void:
 	await _scenario_6_unreachable()
 	await _scenario_7_open_space()
 	await _scenario_8_acute_corner()
+	await _scenario_9_playground_gap()
 	Engine.time_scale = 1.0
 
 	for line in _results:
@@ -198,9 +199,9 @@ func _scenario_7_open_space() -> void:
 		ticks.sort()
 		wait = int(ticks[ticks.size() - 1]) - int(ticks[0])
 	var far := _count_far(ids, target, SLOT_RADIUS + 0.5)
-	var ok := inside == 0 and crossed.size() == ids.size() and spread >= 2.4 and wait <= 130 \
+	var ok := inside == 0 and crossed.size() == ids.size() and wait <= 80 \
 		and _all_idle(ids) and far == 0 and _count_alerts("path_blocked") == 0
-	_report("7 nhóm không xếp hàng khi còn khoảng trống", ok,
+	_report("7 nhóm qua khoảng trống theo một tuyến", ok,
 		"spread=%.2f wait=%d inside=%d qua=%d/%d far=%d" % [spread, wait, inside, crossed.size(), ids.size(), far])
 	_check_path_budget(ids)
 
@@ -264,6 +265,90 @@ func _repeat_crossing(spawns: Array) -> Dictionary:
 			break
 	var hash: int = SimulationManager.compute_state_hash()
 	return {"hash": hash, "order": _crossing_order(crossed)}
+
+
+# Đúng bố cục Playground: hai tường x=0 chừa khe z[-2,4], khối (-9,12) và (9,-6).
+# Cả nhóm phải theo một tuyến qua khe; không unit nào đi vòng đầu tường hay ra xa quá 5 wu.
+func _scenario_9_playground_gap() -> void:
+	var cases := [
+		{"count": 20, "columns": 5, "offset": 0.0, "reverse": false},
+		{"count": 20, "columns": 5, "offset": 10.0, "reverse": false},
+		{"count": 20, "columns": 5, "offset": -10.0, "reverse": false},
+		{"count": 20, "columns": 5, "offset": 0.0, "reverse": true},
+		{"count": 40, "columns": 8, "offset": 0.0, "reverse": false},
+	]
+	var failures: Array[String] = []
+	for c in cases:
+		var count: int = c["count"]
+		var columns: int = c["columns"]
+		var offset: float = c["offset"]
+		var reverse: bool = c["reverse"]
+		var origin_x := 26.0 if reverse else -26.0
+		var target_x := -26.0 if reverse else 26.0
+		var spawns := _grid(1, count, Vector3(origin_x, 0, -2.0 + offset), columns, 1.2)
+		var ids := await _start(spawns)
+		var target := Vector3(target_x, 0, offset)
+		_move(1, ids, target)
+		var crossed := {}
+		var crossed_z := {}
+		var idle_early := 0
+		var inside := 0
+		var stray := 0
+		var closest := 99.0
+		var travelled := {}
+		var previous := {}
+		for id in ids:
+			travelled[id] = 0.0
+			previous[id] = SimulationManager.get_unit_position(id)
+		for i in 1400:
+			await SimulationManager.tick_completed
+			for a in range(ids.size()):
+				var pa: Vector3 = SimulationManager.get_unit_position(ids[a])
+				travelled[ids[a]] = float(travelled[ids[a]]) + _xz_distance(previous[ids[a]], pa)
+				previous[ids[a]] = pa
+				if _inside_playground_obstacle(pa):
+					inside += 1
+				var past_gap: bool = pa.x > 2.0 if not reverse else pa.x < -2.0
+				if past_gap and not crossed.has(ids[a]):
+					crossed[ids[a]] = SimulationManager.current_tick
+					crossed_z[ids[a]] = pa.z
+					if pa.z < -2.5 or pa.z > 4.5:
+						stray += 1
+				elif not crossed.has(ids[a]) and _renderer.get_unit_info(ids[a]).get("behavior", "") == "idle":
+					idle_early += 1
+				for b in range(a + 1, ids.size()):
+					var gap := _xz_distance(pa, SimulationManager.get_unit_position(ids[b]))
+					closest = minf(closest, gap)
+			if crossed.size() == ids.size() and _all_idle(ids):
+				break
+		var far := 0
+		var far_pos := ""
+		for id in ids:
+			var fp: Vector3 = SimulationManager.get_unit_position(id)
+			if _xz_distance(fp, target) > SLOT_RADIUS + 1.0:
+				far += 1
+				if far_pos == "":
+					far_pos = "(%.1f,%.1f)" % [fp.x, fp.z]
+		var longest := 0.0
+		for id in ids:
+			longest = maxf(longest, float(travelled[id]))
+		var direct := _xz_distance(Vector3(origin_x, 0, offset), target)
+		var label := "%d unit offset=%.0f %s" % [count, offset, "ngược" if reverse else "xuôi"]
+		var ok := inside == 0 and idle_early == 0 and stray == 0 and crossed.size() >= ids.size() * 0.9 \
+			and far <= ids.size() / 10 and _count_alerts("path_blocked") == 0 and closest >= 0.05 \
+			and longest <= direct * 1.25 + 8.0
+		if not ok:
+			failures.append("%s inside=%d idle_som=%d lech_khe=%d qua=%d/%d far=%d%s gan_nhat=%.2f di=%.1f" % [
+				label, inside, idle_early, stray, crossed.size(), ids.size(), far, far_pos, closest, longest])
+	_report("9 nhóm theo một tuyến qua khe Playground", failures.is_empty(),
+		"dat" if failures.is_empty() else "; ".join(failures))
+
+
+func _inside_playground_obstacle(p: Vector3) -> bool:
+	var in_wall := p.x > -0.8 and p.x < 0.8 and ((p.z > -21.2 and p.z < -2.2) or (p.z > 4.2 and p.z < 23.2))
+	var in_west := p.x > -10.8 and p.x < -7.2 and p.z > 10.2 and p.z < 13.8
+	var in_east := p.x > 7.2 and p.x < 10.8 and p.z > -7.8 and p.z < -4.2
+	return in_wall or in_west or in_east
 
 
 func _scenario_6_unreachable() -> void:
@@ -343,10 +428,10 @@ func _count_alerts(type: String) -> int:
 	return n
 
 
-# Gate "không gọi pathfinding mỗi tick": mỗi unit tối đa 1 path lúc nhận lệnh + repath khi kẹt (mỗi 2 s, bỏ cuộc ở 5 s).
+# Gate "không gọi pathfinding mỗi tick": một path cho cả nhóm lúc nhận lệnh, cộng leg gia nhập và repath khi kẹt.
 func _check_path_budget(ids: PackedInt32Array) -> void:
 	var requests: int = SimulationManager.path_requests
-	if requests > ids.size() * 80:
+	if requests > ids.size() * 2:
 		_path_budget_ok = false
 	_results.append("  path_requests=%d units=%d ticks=%d" % [requests, ids.size(), SimulationManager.current_tick])
 
@@ -378,6 +463,10 @@ func _build_world() -> void:
 	_wall("WallS7", Vector3(0, 0, -110), Vector3(2, WALL_HEIGHT, 18))
 	_wall("WallS8", Vector3(70, 0, 0), Vector3(2, WALL_HEIGHT, 24))
 	_wall("BlockS8", Vector3(76, 0, -8), Vector3(4, WALL_HEIGHT, 4))
+	_wall("WallS9North", Vector3(0, 0, -12), Vector3(2, WALL_HEIGHT, 20))
+	_wall("WallS9South", Vector3(0, 0, 14), Vector3(2, WALL_HEIGHT, 20))
+	_wall("BlockS9West", Vector3(-9, 0, 12), Vector3(4, WALL_HEIGHT, 4))
+	_wall("BlockS9East", Vector3(9, 0, -6), Vector3(4, WALL_HEIGHT, 4))
 	_wall("WallS3North", Vector3(0, 0, -16), Vector3(2, WALL_HEIGHT, 28))
 	_wall("WallS3South", Vector3(0, 0, 16), Vector3(2, WALL_HEIGHT, 28))
 	var pen := PEN_HALF

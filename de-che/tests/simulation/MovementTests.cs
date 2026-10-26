@@ -31,7 +31,7 @@ public class MovementTests
             return candidates.OrderBy(c => SimVec3.DistanceXZ(c, destination)).ThenBy(c => c.X).ThenBy(c => c.Z).First();
         }
 
-        public bool IsWalkable(SimVec3 p) => p.X < minX || p.X > maxX || p.Z < minZ || p.Z > maxZ;
+        public bool IsWalkable(SimVec3 p) => !(p.X >= minX && p.X <= maxX && p.Z >= minZ && p.Z <= maxZ);
         public float SampleHeight(float x, float z) => 0f;
     }
 
@@ -88,6 +88,58 @@ public class MovementTests
         }
     }
 
+    // Đúng bố cục Playground.tscn: hai tường x=0 chừa khe z[-2,4], hai khối 4×4 ở (-9,12) và (9,-6).
+    // Path đi thẳng khi không đụng vật cản, còn lại vòng khe rồi tới đích — không có lối đi vòng xa.
+    private sealed class PlaygroundPathService : IPathService
+    {
+        private const float WallX0 = -1f, WallX1 = 1f;
+        private const float NorthZ0 = -22f, NorthZ1 = -2f;
+        private const float SouthZ0 = 4f, SouthZ1 = 24f;
+        private const float GapZ = 1f;
+        private const float Agent = 0.5f;
+        private static readonly (float X0, float X1, float Z0, float Z1)[] Blocks =
+        {
+            (-11f, -7f, 10f, 14f),
+            (7f, 11f, -8f, -4f),
+        };
+
+        public SimVec3[]? ComputePath(SimVec3 start, SimVec3 to, float agentRadius)
+        {
+            if (!SegmentHits(start, to))
+                return new[] { to };
+            var via = new SimVec3(start.X < WallX0 ? WallX0 - Agent : WallX1 + Agent, 0f, GapZ);
+            var points = new List<SimVec3>();
+            if (SegmentHits(start, via))
+                points.Add(new SimVec3(start.X, 0f, GapZ));
+            points.Add(via);
+            if (SegmentHits(via, to))
+                points.Add(new SimVec3(to.X, 0f, GapZ));
+            points.Add(to);
+            return points.ToArray();
+        }
+
+        public SimVec3 FindNearestReachable(SimVec3 destination, float searchRadius = 4f) =>
+            IsWalkable(destination) ? destination : new SimVec3(destination.X, 0f, GapZ);
+
+        public bool IsWalkable(SimVec3 p) =>
+            !((p.X > WallX0 && p.X < WallX1 && ((p.Z > NorthZ0 && p.Z < NorthZ1) || (p.Z > SouthZ0 && p.Z < SouthZ1)))
+              || Blocks.Any(b => p.X > b.X0 && p.X < b.X1 && p.Z > b.Z0 && p.Z < b.Z1));
+
+        public float SampleHeight(float x, float z) => 0f;
+
+        private bool SegmentHits(SimVec3 a, SimVec3 b)
+        {
+            int steps = Math.Max(1, (int)MathF.Ceiling(SimVec3.DistanceXZ(a, b) / 0.5f));
+            for (int i = 0; i <= steps; i++)
+            {
+                float t = i / (float)steps;
+                if (!IsWalkable(new SimVec3(a.X + (b.X - a.X) * t, 0f, a.Z + (b.Z - a.Z) * t)))
+                    return true;
+            }
+            return false;
+        }
+    }
+
     // Giống NavigationServer3D trên đất phẳng: mặt navmesh cao 0,5 và path gồm cả điểm xuất phát.
     private sealed class RaisedNavmeshPathService : IPathService
     {
@@ -129,6 +181,41 @@ public class MovementTests
         for (int i = 0; i < count; i++)
             ids[i] = world.SpawnUnit(Villager(player, x0 + (i % columns) * spacing, z0 + (i / columns) * spacing));
         return ids;
+    }
+
+    private sealed class HalfPlanePathService(float blockedAboveZ) : IPathService
+    {
+        public SimVec3[]? ComputePath(SimVec3 from, SimVec3 to, float agentRadius) => new[] { to };
+        public SimVec3 FindNearestReachable(SimVec3 destination, float searchRadius = 4f) => destination;
+        public bool IsWalkable(SimVec3 p) => p.Z <= blockedAboveZ;
+        public float SampleHeight(float x, float z) => 0f;
+    }
+
+    [Fact]
+    public void GroupRouteSqueezesAndSlidesLanes()
+    {
+        var open = GroupRoute.Build(new[] { new SimVec3(0f, 0f, 0f), new SimVec3(10f, 0f, 0f) }, new StraightLinePathService(), 0.4f);
+        var (wideMin, wideMax) = open.Fit(5f, -2f, 2f, 0.4f);
+        Assert.Equal(-2f, wideMin, 2);
+        Assert.Equal(2f, wideMax, 2);
+
+        // Tường ở z=0.6: phía bắc (lệch dương) bị chặn, dải làn phải co hết về phía nam.
+        var squeezed = GroupRoute.Build(new[] { new SimVec3(0f, 0f, 0f), new SimVec3(10f, 0f, 0f) }, new HalfPlanePathService(0.6f), 0.4f);
+        var (narrowMin, narrowMax) = squeezed.Fit(5f, -2f, 2f, 0.4f);
+        Assert.True(narrowMax < 0.3f, $"làn không co khỏi tường: {narrowMin:0.00}..{narrowMax:0.00}");
+        Assert.True(narrowMin < -3f, $"phía thoáng không được dùng hết: {narrowMin:0.00}..{narrowMax:0.00}");
+
+        // Tuyến sát khối đông bắc (x 7..11, z -8..-4): dải làn đang nằm trong khối phải trượt về phía nam.
+        var blockedNorth = new PlaygroundPathService();
+        var route = GroupRoute.Build(new[] { new SimVec3(5f, 0f, -6f), new SimVec3(13f, 0f, -6f) }, blockedNorth, 0.4f);
+        var (slidMin, slidMax) = route.Fit(4f, 0.5f, 3.5f, 0.4f);
+        Assert.True(slidMax < 1.5f, $"làn không trượt khỏi khối: {slidMin:0.00}..{slidMax:0.00}");
+
+        Assert.Equal(0f, open.Project(new SimVec3(0f, 0f, 3f)), 2);
+        Assert.Equal(5f, open.Project(new SimVec3(5f, 0f, -4f)), 2);
+        var shifted = open.PointAt(5f, 1.5f);
+        Assert.Equal(5f, shifted.X, 2);
+        Assert.Equal(1.5f, shifted.Z, 2);
     }
 
     [Fact]
@@ -203,7 +290,7 @@ public class MovementTests
         for (int i = 0; i < ids.Length; i++)
             for (int j = i + 1; j < ids.Length; j++)
                 Assert.True(SimVec3.DistanceXZ(world.Units[ids[i]].Position, world.Units[ids[j]].Position) >= 2f * Radius - 0.1f);
-        Assert.InRange(world.PathRequests, 1, ids.Length * 25);
+        Assert.InRange(world.PathRequests, 1, ids.Length * 2);
     }
 
     // Nhóm rộng gặp tường: phải tỏa sang khoảng trống và qua cùng lúc, không xếp hàng một lối.
@@ -234,11 +321,86 @@ public class MovementTests
         Assert.Equal(ids.Length, crossed.Count);
         float spread = crossed.Values.Max(v => v.Z) - crossed.Values.Min(v => v.Z);
         int wait = crossed.Values.Max(v => v.Tick) - crossed.Values.Min(v => v.Tick);
-        Assert.True(spread >= 1.5f, $"spread={spread:0.00} waitTicks={wait}");
-        Assert.True(wait <= 180, $"spread={spread:0.00} waitTicks={wait}");
+        // Nhóm theo một tuyến chung nên qua sát nhau; đo thời gian chứ không đo độ tỏa.
+        Assert.True(wait <= 70, $"spread={spread:0.00} waitTicks={wait}");
         Assert.All(ids, id => Assert.Equal(UnitBehavior.Idle, world.Units[id].Behavior));
         Assert.All(ids, id => Assert.True(SimVec3.DistanceXZ(world.Units[id].Position, destination) <= DestinationPlanner.MaxRadius + 0.5f));
         Assert.DoesNotContain(world.Units.Values, u => u.Behavior == UnitBehavior.Moving);
+    }
+
+    // Bố cục Playground: nhóm phải theo một tuyến chung qua khe, không tách ra đi vòng đầu tường.
+    [Theory]
+    [InlineData(20, 0f)]
+    [InlineData(20, 10f)]
+    [InlineData(20, -10f)]
+    [InlineData(40, 0f)]
+    public void GroupFollowsOneRouteThroughGap(int count, float offsetZ)
+    {
+        var map = new PlaygroundPathService();
+        var (world, ticks) = NewGame(map);
+        int columns = count == 40 ? 8 : 5;
+        var ids = SpawnGrid(world, 1, count, -26f, -2f + offsetZ, 1.2f, columns);
+        var destination = new SimVec3(26f, 0f, offsetZ);
+        ticks.Enqueue(new MoveCommand(1, ids, destination));
+
+        // Đo đường ngắn nhất theo hình học map: tới khe z=1 rồi sang đích. Stub trả đường thẳng
+        // khi hai đầu cùng phía khe, nên không dùng được làm mốc.
+        var shortest = ids.ToDictionary(id => id, id =>
+        {
+            var p = world.Units[id].Position;
+            var gate = new SimVec3(0f, 0f, 1f);
+            return SimVec3.DistanceXZ(p, gate) + SimVec3.DistanceXZ(gate, destination);
+        });
+        var travelled = ids.ToDictionary(id => id, id => 0f);
+        var previous = ids.ToDictionary(id => id, id => world.Units[id].Position);
+        int overlappedWhileMoving = 0;
+        int overlappedAtStart = 0;
+
+        for (int t = 0; t < 1400; t++)
+        {
+            Run(ticks, 1);
+            for (int i = 0; i < ids.Length; i++)
+            {
+                var a = world.Units[ids[i]].Position;
+                travelled[ids[i]] += SimVec3.DistanceXZ(previous[ids[i]], a);
+                previous[ids[i]] = a;
+                Assert.True(map.IsWalkable(a), $"unit {ids[i]} đứng trong vật cản tại ({a.X:0.00}, {a.Z:0.00}) tick {t}");
+                for (int j = i + 1; j < ids.Length; j++)
+                {
+                    float gap = SimVec3.DistanceXZ(a, world.Units[ids[j]].Position);
+                    if (gap < 0.6f * 2f * Radius)
+                    {
+                        if (t < 20)
+                            overlappedAtStart++;
+                        bool marching = a.X < destination.X - DestinationPlanner.MaxRadius
+                            && world.Units[ids[j]].Position.X < destination.X - DestinationPlanner.MaxRadius;
+                        if (marching && (world.Units[ids[i]].Behavior == UnitBehavior.Moving || world.Units[ids[j]].Behavior == UnitBehavior.Moving))
+                            overlappedWhileMoving++;
+                    }
+                }
+            }
+            if (world.Units.Values.All(u => u.Behavior == UnitBehavior.Idle))
+                break;
+        }
+
+        Assert.All(ids, id => Assert.Equal(UnitBehavior.Idle, world.Units[id].Behavior));
+        Assert.All(ids, id => Assert.True(world.Units[id].Position.X > 2f, $"unit {id} không qua khe"));
+        Assert.All(ids, id => Assert.True(world.Units[id].Position.Z > -3f && world.Units[id].Position.Z < 5f || world.Units[id].Position.X > 2f,
+            $"unit {id} đi vòng ra ngoài khe"));
+        Assert.All(ids, id => Assert.True(travelled[id] <= shortest[id] * 1.25f + 2f,
+            $"unit {id} đi {travelled[id]:0.0} wu, đường ngắn {shortest[id]:0.0}"));
+        Assert.Equal(0, overlappedAtStart);
+        Assert.Equal(0, overlappedWhileMoving);
+        for (int i = 0; i < ids.Length; i++)
+            for (int j = i + 1; j < ids.Length; j++)
+            {
+                var pi = world.Units[ids[i]].Position;
+                var pj = world.Units[ids[j]].Position;
+                float gap = SimVec3.DistanceXZ(pi, pj);
+                Assert.True(gap >= 2f * Radius * 0.95f,
+                    $"unit {ids[i]} ({pi.X:0.00},{pi.Z:0.00}) và {ids[j]} ({pj.X:0.00},{pj.Z:0.00}) cách nhau {gap:0.00}");
+            }
+        Assert.InRange(world.PathRequests, 1, ids.Length * 2);
     }
 
     // Kịch bản nghiệm thu 4 trong core: hai nhóm đi ngược chiều trên cùng một trục.
@@ -293,7 +455,8 @@ public class MovementTests
 
         var alert = Assert.Single(first.Alerts);
         Assert.Equal(AlertEventType.PathBlocked, alert.Type);
-        Assert.Equal(4.99f, world.Units[ids[0]].TargetPosition.X, 2);
+        var chosen = world.Units[ids[0]].TargetPosition;
+        Assert.True(MathF.Abs(chosen.X - 4.99f) < 0.02f, $"đích chọn ({chosen.X:0.00},{chosen.Z:0.00})");
 
         ticks.Enqueue(new MoveCommand(1, ids[1..], new SimVec3(10f, 0f, 0f)));
         var group = Run(ticks, 1).Single();

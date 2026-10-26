@@ -137,3 +137,13 @@ Toàn bộ gate M1/M2 vẫn đạt và không tái hiện frame spike 100–150 
 Core test: **27/27**. Playground `--self-test`: PASS. Main smoke: PASS ở tick 200, `max_tick_ms` 54,99.
 
 Benchmark 500 unit, một lần: FPS trung bình / 1% low = **145 / 135**; tick trung bình / max = **0,85 / 25,94 ms**; path tìm được 100/100, path frame max = **3,20 ms**. Gate FPS, tick và path đều đạt. FPS thấp hơn lần 482 trước đó trong khi tick simulation lại nhanh hơn, nên chưa ghi đây là hồi quy của thuật toán. Cần lặp lại khi máy không chạy song song editor và các tiến trình Godot.
+
+### Đo sau khi chuyển sang một tuyến chung cho cả nhóm
+
+`DefaultMovementAlgorithm` bỏ route riêng từng unit. Cả nhóm dùng một polyline, mỗi unit giữ một làn lệch và làn co ở chỗ hẹp. Va chạm mềm đẩy unit đứng yên sang ngang, unit `HoldPosition` không bị đẩy.
+
+`MovementScenarios.tscn` đạt **9/9**. Scenario 9 dựng đúng bố cục Playground (hai tường chừa khe 6 wu, hai khối lệch nhau), chạy năm biến thể gồm nhóm lệch trục, đi ngược chiều và 40 unit: mọi unit qua khe, không ai đi vòng đầu tường, không ai vào vật cản. Scenario 7 qua với chênh 47 tick, dưới ngưỡng 80. Ngân sách path còn 2 request mỗi unit. Độ lệch hình lớn nhất 1,757 wu.
+
+Core test: **32/32**. Playground `--self-test`: PASS. Main smoke: PASS ở tick 200.
+
+Benchmark 500 unit: FPS trung bình / 1% low = **425 / 240**; frame p99 / max = **4,17 / 30,36 ms**; 0 frame quá 33 ms; tick trung bình / max = **9,45 / 31,77 ms**; path frame max = **2,03 ms**. Gate FPS, tick và path đều đạt. Tick trung bình cao hơn lần 0,85 ms vì mỗi tick có thêm bước tách va chạm, vẫn trong ngưỡng 20 ms.
