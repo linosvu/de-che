@@ -1,0 +1,93 @@
+{
+  "height": 1.77,
+  "version": "militia-v3-vat",
+  "clips": {
+    "rest": {
+      "offset": 0,
+      "frames": 1,
+      "duration": 1.0
+    },
+    "idle": {
+      "offset": 1,
+      "frames": 184,
+      "duration": 15.333333333333334
+    },
+    "walk": {
+      "offset": 185,
+      "frames": 48,
+      "duration": 2.3333333333333335
+    },
+    "run": {
+      "offset": 233,
+      "frames": 30,
+      "duration": 1.25
+    },
+    "attack": {
+      "offset": 263,
+      "frames": 48,
+      "duration": 2.0,
+      "impact_frame": 25
+    }
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 732,
+      "vertices_exported": 1065,
+      "vat_width": 382,
+      "vat_height": 622,
+      "normal_offset": 311,
+      "vat_bytes": 1900832,
+      "bounds_min": [
+        -0.6645321846008301,
+        -0.0033969543874263763,
+        -0.6958380937576294
+      ],
+      "bounds_max": [
+        0.9583978652954102,
+        2.3232643604278564,
+        1.2547411918640137
+      ]
+    },
+    {
+      "level": 1,
+      "triangles": 428,
+      "vertices_exported": 293,
+      "vat_width": 230,
+      "vat_height": 622,
+      "normal_offset": 311,
+      "vat_bytes": 1144480,
+      "bounds_min": [
+        -0.6662408113479614,
+        -0.0027286717668175697,
+        -0.6958380937576294
+      ],
+      "bounds_max": [
+        0.9583978652954102,
+        2.3232643604278564,
+        1.2547411918640137
+      ]
+    },
+    {
+      "level": 2,
+      "triangles": 224,
+      "vertices_exported": 161,
+      "vat_width": 128,
+      "vat_height": 622,
+      "normal_offset": 311,
+      "vat_bytes": 636928,
+      "bounds_min": [
+        -0.6663490533828735,
+        -1.733278232052271e-08,
+        -0.6758472919464111
+      ],
+      "bounds_max": [
+        0.9583978652954102,
+        2.3232643604278564,
+        1.2547411918640137
+      ]
+    }
+  ],
+  "source": "farmer_v3_chop10s.blend; idle/walk/run retargeted, attack authored",
+  "godot_runtime_verified": false
+}

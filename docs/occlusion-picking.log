@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+PICK_ORACLE stretch=false zoom=25.0 viewport=(1600.0, 900.0) texture=(1600, 900) trees=953 house=564 errors=0
+PICK_ORACLE stretch=false zoom=55.0 viewport=(1600.0, 900.0) texture=(1600, 900) trees=167 house=103 errors=0
+PICK_ORACLE stretch=false zoom=110.0 viewport=(1600.0, 900.0) texture=(1600, 900) trees=32 house=25 errors=0
+PICK_ORACLE stretch=true zoom=25.0 viewport=(960.0, 540.0) texture=(1600, 900) trees=953 house=564 errors=0
+PICK_ORACLE stretch=true zoom=55.0 viewport=(960.0, 540.0) texture=(1600, 900) trees=167 house=103 errors=0
+PICK_ORACLE stretch=true zoom=110.0 viewport=(960.0, 540.0) texture=(1600, 900) trees=33 house=26 errors=0
+PICKING_CHECK PASS samples=49411 empty=45721

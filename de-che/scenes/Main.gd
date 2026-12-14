@@ -26,6 +26,8 @@ func _ready() -> void:
 
 
 func _on_tick(diff) -> void:
+	if diff.game_result is Dictionary:
+		preload("res://nodes/MatchResult.gd").present(self, diff.game_result)
 	if diff.tick == 1:
 		print("SMOKE tick=1 updated_units=%d" % diff.updated_units.size())
 	if diff.tick < SMOKE_TICKS or DisplayServer.get_name() != "headless":

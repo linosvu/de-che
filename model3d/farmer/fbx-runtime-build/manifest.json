@@ -1,0 +1,103 @@
+{
+  "version": "fbx-v3",
+  "source": "model3d\\farmer\\tripo_convert_c2efe26b-8094-4e47-bfc5-3871190405b0.fbx",
+  "sha256": "28717482fbd93065eb38790190f5bb6251a515a102eedb6aee218a5f4db2f0e9",
+  "height": 1.75,
+  "forward_gltf": "+Z",
+  "origin": "feet",
+  "animation": "GPU VAT RGBAH; source rig retained",
+  "vertex_contract": {
+    "COLOR_0.rgb": "linear palette",
+    "UV0.x": "tool 0 none/1 hoe/2 axe",
+    "UV2.x": "VAT vertex column normalized",
+    "UV2.y": "team mask"
+  },
+  "clips": {
+    "idle": {
+      "offset": 0,
+      "frames": 1,
+      "duration": 1.0
+    },
+    "walk": {
+      "offset": 1,
+      "frames": 48,
+      "duration": 2.3333333333333335
+    },
+    "run": {
+      "offset": 49,
+      "frames": 24,
+      "duration": 1.25
+    },
+    "chop": {
+      "offset": 73,
+      "frames": 96,
+      "duration": 6.583333333333333
+    }
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 1136,
+      "vertices_authoring": 584,
+      "vat_width": 584,
+      "vat_height": 338,
+      "normal_offset": 169,
+      "vat_bytes": 1579136,
+      "bounds_min": [
+        -0.6240234375,
+        0.0,
+        -0.68359375
+      ],
+      "bounds_max": [
+        0.70751953125,
+        1.8671875,
+        0.97119140625
+      ],
+      "vertices_exported": 2422,
+      "bytes": 134244
+    },
+    {
+      "level": 1,
+      "triangles": 348,
+      "vertices_authoring": 182,
+      "vat_width": 182,
+      "vat_height": 338,
+      "normal_offset": 169,
+      "vat_bytes": 492128,
+      "bounds_min": [
+        -0.5205078125,
+        0.0,
+        -0.68212890625
+      ],
+      "bounds_max": [
+        0.6083984375,
+        1.78125,
+        0.92333984375
+      ],
+      "vertices_exported": 878,
+      "bytes": 49216
+    },
+    {
+      "level": 2,
+      "triangles": 206,
+      "vertices_authoring": 109,
+      "vat_width": 109,
+      "vat_height": 338,
+      "normal_offset": 169,
+      "vat_bytes": 294736,
+      "bounds_min": [
+        -0.51953125,
+        0.0,
+        -0.6806640625
+      ],
+      "bounds_max": [
+        0.6044921875,
+        1.771484375,
+        0.908203125
+      ],
+      "vertices_exported": 532,
+      "bytes": 30368
+    }
+  ],
+  "vat_space": "Godot local Y-up, +Z forward"
+}

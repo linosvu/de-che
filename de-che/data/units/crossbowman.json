@@ -1,0 +1,35 @@
+{
+  "unit_type": "crossbowman",
+  "display_name": "Nỏ",
+  "age": "feudal",
+  "armor_class": "infantry",
+  "max_hp": 35,
+  "damage": 5,
+  "armor": 0,
+  "attack_range": 10.0,
+  "speed": 1.92,
+  "cooldown": 2.5,
+  "line_of_sight": 14.0,
+  "damage_bonus": { "siege": 2 },
+  "cost": { "food": 0, "wood": 25, "gold": 45, "stone": 0 },
+  "train_time": 27,
+  "population": 1,
+  "carry_capacity": 0,
+  "can_attack": true,
+  "is_gatherer": false,
+  "collision_radius": 0.4,
+  "collision_height": 1.75,
+  "icon": "res://assets/ui/icons/crossbowman.png",
+  "glb_paths": {
+    "lod0": "res://assets/units/crossbowman/crossbowman_lod0.glb",
+    "lod1": "res://assets/units/crossbowman/crossbowman_lod1.glb",
+    "lod2": "res://assets/units/crossbowman/crossbowman_lod2.glb"
+  },
+  "scene_path": "res://scenes/units/crossbowman.tscn",
+  "animations": {
+    "anim_idle": { "fps": 24, "loop": true },
+    "anim_walk": { "fps": 24, "loop": true },
+    "anim_attack": { "fps": 24, "loop": false, "impact_frame": 16 },
+    "anim_death": { "fps": 24, "loop": false }
+  }
+}

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CameraViewProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://nodes/camera/CameraViewProfile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+pitch_degrees = 50.0
+default_yaw_degrees = 45.0
+fov_degrees = 30.0
+min_distance = 18.0
+max_distance = 140.0
+default_distance = 70.0
+zoom_step = 9.0
+zoom_smoothing = 12.0
+pan_speed_at_max_zoom = 60.0
+edge_scroll_enabled = true
+edge_margin_px = 8
+rotate_speed = 0.01

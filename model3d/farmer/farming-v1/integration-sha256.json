@@ -1,0 +1,138 @@
+[
+  {
+    "file": "integration-snapshot\\BerryV1Checks.gd",
+    "sha256": "a93f05cfcf25212919a0c0bc566a1ac69626a763631e3a6f04ad6dc35a8dbeb3"
+  },
+  {
+    "file": "integration-snapshot\\FarmDropOffTests.cs",
+    "sha256": "bcdf10e3b86857b02430cf176c80e6ff8a8b5e8fd7d8eb2d3d0752b89800cbdd"
+  },
+  {
+    "file": "integration-snapshot\\FarmerVisualChecks.gd",
+    "sha256": "bef5c0f51d5cf8d5bad6f1b56dcf9bdca185adeb1f3eb96fdb68851aaa41cecd"
+  },
+  {
+    "file": "integration-snapshot\\FarmingV1Checks.gd",
+    "sha256": "4bee187d791b0d90a3c7ad9980ce326d44a7f0e2c29fc6041c52106d335292cc"
+  },
+  {
+    "file": "integration-snapshot\\FarmingV1Checks.tscn",
+    "sha256": "e4582af18bc356098a1377bcab5a452e70b3c1e137315d404dc00d0ab7be3072"
+  },
+  {
+    "file": "integration-snapshot\\FarmingV1Fixture.cs",
+    "sha256": "7cda158b1fe3f52c1c2ccfc60f29572625821822f8fd9e4c67792db1bb64481a"
+  },
+  {
+    "file": "integration-snapshot\\FarmingV1Showcase.gd",
+    "sha256": "402509fe320d55577f9f4672d43f0fd83585ea606ffeaaf431348e402bbee002"
+  },
+  {
+    "file": "integration-snapshot\\FarmingV1Showcase.tscn",
+    "sha256": "1619c375c6e959305c1a7c69c51be6dc7a2b13323e08fb4247478697a2243f3d"
+  },
+  {
+    "file": "integration-snapshot\\ResourceSystem.cs",
+    "sha256": "ff960602877fa406155d5fbe802f804daa27ecc1ba21a72b02b974d3a54d9ac5"
+  },
+  {
+    "file": "integration-snapshot\\SimulationDiffProxy.cs",
+    "sha256": "989a11d38cb0b3c532fa562731f2d5281d45d2bded0e3613a60622af6eee068b"
+  },
+  {
+    "file": "integration-snapshot\\UnitRenderRegistry.cs",
+    "sha256": "1612c956310f2063a1e9314226740d1eba6573b95de3b354d7b5151345f3de1f"
+  },
+  {
+    "file": "integration-snapshot\\UnitState.cs",
+    "sha256": "1659b14e16fb356f860c4b3d4334e9aa8f7acfbe3dc7fef4221a20ddbd5d63bf"
+  },
+  {
+    "file": "integration-snapshot\\UnitVisualCatalog.gd",
+    "sha256": "d181df513d9dc8cf3d98500d7f811d8d77f5d4d058ea0b805898ce55ea5de8af"
+  },
+  {
+    "file": "integration-snapshot\\WorldSimulation.cs",
+    "sha256": "c710fb17cbd2ae12044ee7e54542f88d7906e07221aed807282838434d414be8"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_albedo.jpg",
+    "sha256": "580e469b5385458ddcea197bef0d2288b725c5a2335cd278fc0d60e7899e616e"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_albedo.jpg.import",
+    "sha256": "799dc94dc6f1e660d6a3aebf6ed171220de01a4855a9fd62fdcc0f60c87ffe16"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_crowd.gdshader",
+    "sha256": "9e32af6c56b840658f26ab55c53a29fc47bb2153b94a6adf734de011898fd1a3"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_lod0_vat.res",
+    "sha256": "ea73533083c351a0c3fdc30464b491b513dd6f56619da884ad98a89829ce4885"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_lod1_vat.res",
+    "sha256": "714c9e0c2e185a264fb2be66d50c42c63e22a8ccae8c4f3d7d1df2a3b3f48216"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_lod2_vat.res",
+    "sha256": "1802a9e7509e26e78888850f04952452b97169254af0252f36793ef1091fc883"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_occluded.gdshader",
+    "sha256": "6232afdd14ae03898329190308fcfc19243caadfac52810d450ed6b26abbd707"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_vertex.gdshaderinc",
+    "sha256": "e0924c2fb0589f31ceb4787c28cfe4d560450fa3605ad5902f1fcdd6d418f742"
+  },
+  {
+    "file": "integration-snapshot\\villager\\FarmerAssetData.gd",
+    "sha256": "69a5a2f0104534e24b3693b9b896f7b9f217421f02859a82b9e60ff0277cea70"
+  },
+  {
+    "file": "integration-snapshot\\villager\\occluded_fragment.gdshaderinc",
+    "sha256": "de17719abfd3b0cd3f1260beaae86e88803ceec2fe5aa64195a00a28f78199b6"
+  },
+  {
+    "file": "integration-snapshot\\villager\\selection_occluded.gdshader",
+    "sha256": "5701f3b156b517ca1ff397e2da31e3679cb844d6ee344e7d352638a83ffffea9"
+  },
+  {
+    "file": "integration-snapshot\\villager\\static_occluder.gdshader",
+    "sha256": "d4e7a83f5763863e0dd9f88060c3a2fae31b9953b184b0a26a4489ac623697ec"
+  },
+  {
+    "file": "integration-snapshot\\villager\\static_occluder.tres",
+    "sha256": "75379b036574157a08655410da5626c3f443ab9f50ff10a6bceece78caca28bb"
+  },
+  {
+    "file": "integration-snapshot\\villager\\unit_occluded.gdshader",
+    "sha256": "b330ee2240fe85d61bb2c6d5d78a9ca73460454f28fea76974cd190cc5a309af"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod0.glb",
+    "sha256": "0c482cc80be9c018ae1a56943896003b6d57c6b720a8ae2d2d2cbda58563b6a6"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod0.glb.import",
+    "sha256": "6a2df00659125df6dda7545af644b00fd891daaf7d86be43f9f40d667c66e05b"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod1.glb",
+    "sha256": "8cefdd7454775f4efc0ab82dc06a5710a17a18dd6c578db08a6b539f487bc672"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod1.glb.import",
+    "sha256": "7861ed2a19132c8dfb6c8b8478e97fdb32c82e19232ae9c6600de291fa0b747a"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod2.glb",
+    "sha256": "7f2b5cec350227aa36ee08a14566b2bd9057b49b4db2e688cd157db565649bbd"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod2.glb.import",
+    "sha256": "9abcd8b36cb64aab1dd9492bdcf52124f3a00e24e5c07f26d3c3c2ab874b3e2f"
+  }
+]

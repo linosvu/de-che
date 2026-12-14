@@ -1,0 +1,15 @@
+{
+  "changed_weight_vertices": 86,
+  "foot_vertices": 320,
+  "opposite_leg_weight_sum_before": 10.467912036488997,
+  "opposite_leg_weight_sum_after": 0,
+  "ground_min_source_units": 0.00038678021519444883,
+  "ground_max_source_units": 0.0006731481989845634,
+  "max_foot_edge_stretch_ratio": 1.1711671668039911,
+  "validation_samples": 449,
+  "max_root_lift": 0.010632101364433766,
+  "min_root_lift": 0.0016021706741303206,
+  "geometry_changed": false,
+  "uv_changed": false,
+  "game_production_changed": false
+}

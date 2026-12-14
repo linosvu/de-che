@@ -1,0 +1,22 @@
+{
+  "building_type": "blacksmith",
+  "display_name": "Lò Rèn",
+  "age": "feudal",
+  "max_hp": 1500,
+  "armor": 0,
+  "line_of_sight": 12.0,
+  "cost": { "food": 0, "wood": 150, "gold": 0, "stone": 0 },
+  "build_time": 40,
+  "size_class": "medium",
+  "footprint": { "x": 6.0, "z": 6.0 },
+  "collision_size": { "x": 6.0, "y": 3.5, "z": 6.0 },
+  "interaction_radius": 2.0,
+  "population_cap": 0,
+  "drop_off": [],
+  "trains": [],
+  "researches": ["fletching", "scale_mail", "bodkin_arrow", "chain_mail", "tower_shield"],
+  "icon": "res://assets/ui/icons/blacksmith.png",
+  "glb_path": "res://assets/buildings/blacksmith/blacksmith_lod0.glb",
+  "scene_path": "res://scenes/buildings/blacksmith.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 4.0 }
+}

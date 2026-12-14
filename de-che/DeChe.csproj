@@ -4,6 +4,10 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <Nullable>enable</Nullable>
     <RootNamespace>DeChe</RootNamespace>
+    <!-- Presentation buffers/registry are hot loops too. Keep portable symbols,
+         but avoid measuring thousands of units through unoptimized Debug IL. -->
+    <Optimize>true</Optimize>
+    <DebugType>portable</DebugType>
   </PropertyGroup>
   <ItemGroup>
     <!-- core/ và tests/ là project riêng; không để Godot compile trùng -->

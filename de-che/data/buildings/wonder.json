@@ -1,0 +1,22 @@
+{
+  "building_type": "wonder",
+  "display_name": "Kỳ Quan",
+  "age": "imperial",
+  "max_hp": 4800,
+  "armor": 3,
+  "line_of_sight": 16.0,
+  "cost": { "food": 0, "wood": 8000, "gold": 5000, "stone": 8000 },
+  "build_time": 300,
+  "size_class": "large",
+  "footprint": { "x": 10.0, "z": 10.0 },
+  "collision_size": { "x": 10.0, "y": 10.0, "z": 10.0 },
+  "interaction_radius": 2.0,
+  "population_cap": 0,
+  "drop_off": [],
+  "trains": [],
+  "researches": [],
+  "icon": "res://assets/ui/icons/wonder.png",
+  "glb_path": "res://assets/buildings/wonder/wonder_lod0.glb",
+  "scene_path": "res://scenes/buildings/wonder.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 6.0 }
+}

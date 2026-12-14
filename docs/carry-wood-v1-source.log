@@ -1,0 +1,12 @@
+10:14:37 - tripo_addon - [task.py:21] - INFO - WebSocket server started on port 60600
+D:\APP\GAME1\model3d\tools\prepare_carry_wood_v1.py:103: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=bpy.data.materials.new('CarryWoodV1_BarkAndCut');mat.use_nodes=True
+BlenderMCP addon registered
+[Tripo3D] Log file: C:\Users\Linios\AppData\Local\Packages\sandbox.{7b8b8317-83df-476e-b3dd-517f7d3180cb}\AC\Temp\tripo3d_blender_bridge.log
+CARRY_WOOD_SOURCE {"carry_wood_walk": {"key_poses": 8, "duration": 1.1666666666666667, "loop_closed": true}, "carry_wood_idle": {"key_poses": 8, "duration": 1.1666666666666667, "loop_closed": true}}
+10:14:37 - tripo_addon - [task.py:27] - INFO - WebSocket server stop requested
+10:14:39 - tripo_addon - [task.py:35] - WARNING - WebSocket thread did not exit cleanly (timeout)
+BlenderMCP addon unregistered
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

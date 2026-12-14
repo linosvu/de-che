@@ -1,0 +1,22 @@
+{
+  "building_type": "palisade_wall",
+  "display_name": "Tường Gỗ",
+  "age": "bronze",
+  "max_hp": 250,
+  "armor": 0,
+  "line_of_sight": 4.0,
+  "cost": { "food": 0, "wood": 5, "gold": 0, "stone": 0 },
+  "build_time": 6,
+  "size_class": "small",
+  "footprint": { "x": 2.0, "z": 2.0 },
+  "collision_size": { "x": 2.0, "y": 2.5, "z": 2.0 },
+  "interaction_radius": 1.0,
+  "population_cap": 0,
+  "drop_off": [],
+  "trains": [],
+  "researches": [],
+  "icon": "res://assets/ui/icons/palisade_wall.png",
+  "glb_path": "res://assets/buildings/palisade_wall/palisade_wall.glb",
+  "scene_path": "res://scenes/buildings/palisade_wall.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 1.0 }
+}

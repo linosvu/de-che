@@ -9,22 +9,27 @@ extends Node3D
 ##   z=0    kịch bản 3: tường x=0 dài 60 wu, khe 4 wu ở giữa
 ##   z=50   kịch bản 4: đất trống, hai nhóm đối đầu
 ##   z=90   kịch bản 6: chuồng kín 12×12 ở x=0, khối đặc 4×4 ở x=15
+##   x=-70  kịch bản 10: bản sao đúng kích thước Playground
+## Chỉ chạy kịch bản 10: thêm "-- --only-sweep" sau đường dẫn scene.
 
 const TIME_SCALE := 4.0
 const GAME_SPEED := 2.0
-const WATCHDOG_REAL_SECONDS := 180.0
+const WATCHDOG_REAL_SECONDS := 400.0
 const MAP_HALF := 120.0
 const NAV_CELL_SIZE := 0.25
 const NAV_CELL_HEIGHT := 0.25
 const NAV_AGENT_RADIUS := 0.5
 const WALL_HEIGHT := 3.0
 const MAX_VISUAL_DEVIATION := 2.0
+# Một bước đi (0,175) cộng độ đẩy va chạm mềm tối đa (0,15); unit không được dịch tức thời vào ô.
+const MAX_TICK_JUMP := 0.4
 const SLOT_RADIUS := 4.0
 const S2_WALL := Rect2(-1.0, -58.0, 2.0, 16.0)        # x, z, rộng, sâu trên mặt XZ
 const PEN_CENTER := Vector3(0, 0, 90)
 const PEN_HALF := 6.0
 const BLOCK_CENTER := Vector3(15, 0, 90)
 const BLOCK_HALF := 2.0
+const S10_ORIGIN := Vector3(-70, 0, 0)
 
 @onready var _renderer = $WorldRenderer
 
@@ -36,6 +41,9 @@ var _alerts: Array = []
 var _tracked := PackedInt32Array()
 var _max_deviation := 0.0
 var _path_budget_ok := true
+var _last_tick_pos := {}
+var _max_jump := 0.0
+var _max_jump_info := ""
 
 
 func _ready() -> void:
@@ -61,13 +69,37 @@ func _process(_delta: float) -> void:
 
 
 func _on_tick(diff) -> void:
+	# initialize_game publishes tick 0 before _start replaces the previous IDs.
+	# Missing old units return INF; they are not movement samples.
+	if diff.tick == 0:
+		_last_tick_pos.clear()
+		return
 	_alerts.append_array(diff.alerts)
+	for id in _tracked:
+		var p: Vector3 = SimulationManager.get_unit_position(id)
+		if not p.is_finite():
+			_max_jump = INF
+			_max_jump_info = "non-finite position #%d tick=%d" % [id, diff.tick]
+			continue
+		if _last_tick_pos.has(id):
+			var j := _xz_distance(p, _last_tick_pos[id])
+			if j > _max_jump:
+				_max_jump = j
+				_max_jump_info = "#%d %s->%s tick=%d" % [id, _last_tick_pos[id], p, SimulationManager.current_tick]
+		_last_tick_pos[id] = p
 
 
 # --- Kịch bản ---------------------------------------------------------------
 
 func _run_all() -> void:
 	Engine.time_scale = TIME_SCALE
+	if OS.get_cmdline_user_args().has("--only-sweep"):
+		await _scenario_10_playground_sweep()
+		for line in _results:
+			print(line)
+		print("GATE max_visual_deviation=%.3f max_tick_jump=%.3f %s" % [_max_deviation, _max_jump, _max_jump_info])
+		get_tree().quit(0 if _failed == 0 else 1)
+		return
 	await _scenario_1_single_unit()
 	await _scenario_2_around_wall()
 	await _scenario_3_chokepoint()
@@ -77,6 +109,7 @@ func _run_all() -> void:
 	await _scenario_7_open_space()
 	await _scenario_8_acute_corner()
 	await _scenario_9_playground_gap()
+	await _scenario_10_playground_sweep()
 	Engine.time_scale = 1.0
 
 	for line in _results:
@@ -84,7 +117,9 @@ func _run_all() -> void:
 	var deviation_ok := _max_deviation <= MAX_VISUAL_DEVIATION
 	print("GATE max_visual_deviation=%.3f ok=%s" % [_max_deviation, deviation_ok])
 	print("GATE path_requests_bounded=%s" % _path_budget_ok)
-	var ok := _failed == 0 and deviation_ok and _path_budget_ok
+	var jump_ok := _max_jump <= MAX_TICK_JUMP
+	print("GATE max_tick_jump=%.3f ok=%s %s" % [_max_jump, jump_ok, _max_jump_info])
+	var ok := _failed == 0 and deviation_ok and _path_budget_ok and jump_ok
 	print("SCENARIO %s (%d kịch bản lỗi)" % ["ALL PASS" if ok else "FAIL", _failed])
 	get_tree().quit(0 if ok else 1)
 
@@ -334,14 +369,96 @@ func _scenario_9_playground_gap() -> void:
 			longest = maxf(longest, float(travelled[id]))
 		var direct := _xz_distance(Vector3(origin_x, 0, offset), target)
 		var label := "%d unit offset=%.0f %s" % [count, offset, "ngược" if reverse else "xuôi"]
-		var ok := inside == 0 and idle_early == 0 and stray == 0 and crossed.size() >= ids.size() * 0.9 \
-			and far <= ids.size() / 10 and _count_alerts("path_blocked") == 0 and closest >= 0.05 \
+		var ok := inside == 0 and idle_early == 0 and stray == 0 and crossed.size() == ids.size() \
+			and far == 0 and _count_alerts("path_blocked") == 0 and closest >= 0.05 \
 			and longest <= direct * 1.25 + 8.0
 		if not ok:
 			failures.append("%s inside=%d idle_som=%d lech_khe=%d qua=%d/%d far=%d%s gan_nhat=%.2f di=%.1f" % [
 				label, inside, idle_early, stray, crossed.size(), ids.size(), far, far_pos, closest, longest])
 	_report("9 nhóm theo một tuyến qua khe Playground", failures.is_empty(),
 		"dat" if failures.is_empty() else "; ".join(failures))
+
+
+# Bản sao Playground (tường kết thúc ở z=-22 và z=24, khe z[-2,4]) với quân xuất phát như Playground.
+# Chuỗi lệnh nối tiếp nhau như người chơi bấm; mỗi lệnh mọi unit phải về gần đích, không kẹt, không alert,
+# và xếp đội hình không giật. Thêm "--verbose" để in từng lệnh.
+func _scenario_10_playground_sweep() -> void:
+	var spawns := _grid(1, 20, S10_ORIGIN + Vector3(-28, 0, 0), 5, 2.0)
+	var ids := await _start(spawns)
+	var destinations := [
+		Vector3(13, 0, -12), Vector3(-14, 0, 18), Vector3(14, 0, 18), Vector3(-12, 0, -18),
+		Vector3(0, 0, 28), Vector3(13, 0, -12), Vector3(-24, 0, 3), Vector3(2, 0, 1),
+		Vector3(20, 0, 0), Vector3(-5, 0, 22), Vector3(5, 0, -20), Vector3(-3, 0, -26),
+		Vector3(16, 0, 10), Vector3(-16, 0, -6), Vector3(4, 0, 6), Vector3(13, 0, -12),
+		# Sát tường rồi sang sát mặt bên kia.
+		Vector3(3, 0, 12), Vector3(-3, 0, 12), Vector3(3, 0, 14), Vector3(-2.5, 0, -10),
+		Vector3(2.5, 0, -10), Vector3(-3, 0, 18), Vector3(3, 0, 18),
+	]
+	var failures: Array[String] = []
+	var worst_ticks := 0
+	var max_step := 0.0
+	var max_drift := 0.0
+	var worst_settle := 0
+	var reversals := 0
+	var reversals_route := 0
+	for d in destinations:
+		var target: Vector3 = S10_ORIGIN + d
+		_alerts.clear()
+		var start_tick: int = SimulationManager.current_tick
+		_move(1, ids, target)
+		var idle := false
+		var last := {}
+		var drift := {}
+		var prev_dir := {}
+		var first_idle := -1
+		await SimulationManager.tick_completed
+		for id in ids:
+			last[id] = SimulationManager.get_unit_position(id)
+		for t in 900:
+			await SimulationManager.tick_completed
+			for id in ids:
+				var p: Vector3 = SimulationManager.get_unit_position(id)
+				var step := _xz_distance(p, last[id])
+				var dir := Vector2(p.x - last[id].x, p.z - last[id].z)
+				if step > 0.02 and prev_dir.has(id) and dir.dot(prev_dir[id]) < 0.0:
+					if _xz_distance(p, target) < 6.0:
+						reversals += 1
+					else:
+						reversals_route += 1
+				if step > 0.02:
+					prev_dir[id] = dir
+				last[id] = p
+				max_step = maxf(max_step, step)
+				if _renderer.get_unit_info(id).get("behavior", "") == "idle":
+					if first_idle < 0:
+						first_idle = SimulationManager.current_tick
+					drift[id] = float(drift.get(id, -step)) + step
+			if _all_idle(ids):
+				idle = true
+				break
+		for id in drift:
+			max_drift = maxf(max_drift, float(drift[id]))
+		if first_idle >= 0:
+			worst_settle = maxi(worst_settle, SimulationManager.current_tick - first_idle)
+		if OS.get_cmdline_user_args().has("--verbose"):
+			print("SWEEP ->(%.0f,%.0f) ticks=%d settle=%d alerts=%s" % [d.x, d.z, SimulationManager.current_tick - start_tick,
+				SimulationManager.current_tick - first_idle, str(_alerts.map(func(a): return "#%d %s %s" % [a["entity_id"], a.get("world_position", ""), a.get("message", "")]))])
+		worst_ticks = maxi(worst_ticks, SimulationManager.current_tick - start_tick)
+		var stuck: Array[String] = []
+		for id in ids:
+			var p: Vector3 = SimulationManager.get_unit_position(id)
+			var moving: bool = _renderer.get_unit_info(id).get("behavior", "") != "idle"
+			if moving or _xz_distance(p, target) > SLOT_RADIUS + 1.5:
+				stuck.append("#%d(%.1f,%.1f)%s" % [id, p.x - S10_ORIGIN.x, p.z, "m" if moving else ""])
+		var blocked := _count_alerts("path_blocked")
+		if not idle or not stuck.is_empty() or blocked > 0:
+			failures.append("->(%.0f,%.0f) alert=%d kẹt=%s" % [d.x, d.z, blocked, ",".join(stuck)])
+	# Xếp đội hình mượt: unit đứng yên không bị đẩy trôi, gần đích hầu như không quay đầu.
+	if max_drift > 0.05 or reversals > 20:
+		failures.append("xếp hình giật")
+	var smooth := "bước_max=%.3f trôi_khi_đứng=%.3f xếp_hình=%d tick đảo_hướng_đích=%d đảo_hướng_đường=%d" % [max_step, max_drift, worst_settle, reversals, reversals_route]
+	_report("10 chuỗi lệnh trên bản sao Playground", failures.is_empty(),
+		"lâu_nhất=%d tick %s" % [worst_ticks, smooth] if failures.is_empty() else "; ".join(failures) + " " + smooth)
 
 
 func _inside_playground_obstacle(p: Vector3) -> bool:
@@ -375,6 +492,7 @@ func _start(spawns: Array) -> PackedInt32Array:
 	for s in spawns:
 		ids.append(SimulationManager.debug_spawn_unit("villager", s[0], s[1]))
 	_tracked = ids
+	_last_tick_pos.clear()
 	await _ticks(1)
 	_alerts.clear()
 	return ids
@@ -467,6 +585,10 @@ func _build_world() -> void:
 	_wall("WallS9South", Vector3(0, 0, 14), Vector3(2, WALL_HEIGHT, 20))
 	_wall("BlockS9West", Vector3(-9, 0, 12), Vector3(4, WALL_HEIGHT, 4))
 	_wall("BlockS9East", Vector3(9, 0, -6), Vector3(4, WALL_HEIGHT, 4))
+	_wall("WallS10North", S10_ORIGIN + Vector3(0, 0, -12), Vector3(2, WALL_HEIGHT, 20))
+	_wall("WallS10South", S10_ORIGIN + Vector3(0, 0, 14), Vector3(2, WALL_HEIGHT, 20))
+	_wall("BlockS10West", S10_ORIGIN + Vector3(-9, 0, 12), Vector3(4, WALL_HEIGHT, 4))
+	_wall("BlockS10East", S10_ORIGIN + Vector3(9, 0, -6), Vector3(4, WALL_HEIGHT, 4))
 	_wall("WallS3North", Vector3(0, 0, -16), Vector3(2, WALL_HEIGHT, 28))
 	_wall("WallS3South", Vector3(0, 0, 16), Vector3(2, WALL_HEIGHT, 28))
 	var pen := PEN_HALF

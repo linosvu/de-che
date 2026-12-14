@@ -1,0 +1,85 @@
+00:01.797  blend            | Read blend: "D:\APP\GAME1\model3d\home\runtime-prepared\town_center_prepared.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+19:06:51 | INFO: Starting glTF 2.0 export
+19:06:51 | INFO: Extracting primitive: tripo_mesh_0df8edba-d177-4084-be01-aca5987425c4.002
+19:06:51 | INFO: Primitives created: 1
+19:06:51 | INFO: Finished glTF 2.0 export in 0.14886689186096191 s
+
+19:06:51 | INFO: Starting glTF 2.0 export
+19:06:51 | INFO: Extracting primitive: tripo_mesh_0df8edba-d177-4084-be01-aca5987425c4.003
+19:06:51 | INFO: Primitives created: 1
+19:06:51 | INFO: Finished glTF 2.0 export in 0.01970982551574707 s
+
+19:06:51 | INFO: Starting glTF 2.0 export
+19:06:51 | INFO: Extracting primitive: tripo_mesh_0df8edba-d177-4084-be01-aca5987425c4.004
+19:06:51 | INFO: Primitives created: 1
+19:06:51 | INFO: Finished glTF 2.0 export in 0.008676290512084961 s
+00:20.719  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\town_center-teams.png'
+00:21.250  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\town_center-lods.png'
+00:21.266  image.write      | ERROR OpenImageIO write failed: Could not open file "\.thumbnails\large\blender_23844_73ccfa77fd95196afe16e09743d72b3a.png.png"
+
+Info: Saved as "town_center_prepared.blend"
+STATIC_QA {"asset": "town_center", "validation": [{"name": "town_center_LOD0", "triangles": 7996, "vertices": 4000, "non_manifold_edges": 0, "degenerate_faces": 0, "min_z": 0.0, "finite": true, "uv_layers": 1}, {"name": "town_center_LOD1", "triangles": 1996, "vertices": 1000, "non_manifold_edges": 0, "degenerate_faces": 0, "min_z": 0.0, "finite": true, "uv_layers": 1}, {"name": "town_center_LOD2", "triangles": 596, "vertices": 300, "non_manifold_edges": 0, "degenerate_faces": 0, "min_z": 0.0, "finite": true, "uv_layers": 1}], "exports": [{"file": "town_center_lod0.glb", "bytes": 1733612, "surfaces": 1, "triangles": 7996, "gpu_vertices": 6544}, {"file": "town_center_lod1.glb", "bytes": 615232, "surfaces": 1, "triangles": 1996, "gpu_vertices": 2012}, {"file": "town_center_lod2.glb", "bytes": 234668, "surfaces": 1, "triangles": 596, "gpu_vertices": 765}]}
+00:22.219  blend            | Read blend: "D:\APP\GAME1\model3d\tree\runtime-prepared\pine_prepared.blend"
+19:07:11 | INFO: Starting glTF 2.0 export
+19:07:11 | INFO: Extracting primitive: Cone
+19:07:11 | INFO: Primitives created: 1
+19:07:11 | INFO: Finished glTF 2.0 export in 0.004387855529785156 s
+
+19:07:11 | INFO: Starting glTF 2.0 export
+19:07:11 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.002
+19:07:11 | INFO: Primitives created: 1
+19:07:11 | INFO: Finished glTF 2.0 export in 0.04154777526855469 s
+
+19:07:11 | INFO: Starting glTF 2.0 export
+19:07:11 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.003
+19:07:11 | INFO: Primitives created: 1
+19:07:11 | INFO: Finished glTF 2.0 export in 0.016666889190673828 s
+
+19:07:11 | INFO: Starting glTF 2.0 export
+19:07:11 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.004
+19:07:11 | INFO: Primitives created: 1
+19:07:11 | INFO: Finished glTF 2.0 export in 0.00920724868774414 s
+
+19:07:11 | INFO: Starting glTF 2.0 export
+19:07:11 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.005
+19:07:11 | INFO: Primitives created: 1
+19:07:11 | INFO: Finished glTF 2.0 export in 0.009827613830566406 s
+
+19:07:11 | INFO: Starting glTF 2.0 export
+19:07:11 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.006
+19:07:11 | INFO: Primitives created: 1
+19:07:11 | INFO: Finished glTF 2.0 export in 0.007126331329345703 s
+
+19:07:11 | INFO: Starting glTF 2.0 export
+19:07:11 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.007
+19:07:11 | INFO: Primitives created: 1
+19:07:11 | INFO: Finished glTF 2.0 export in 0.006358623504638672 s
+
+19:07:11 | INFO: Starting glTF 2.0 export
+19:07:11 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.008
+19:07:11 | INFO: Primitives created: 1
+19:07:11 | INFO: Finished glTF 2.0 export in 0.008298635482788086 s
+
+19:07:11 | INFO: Starting glTF 2.0 export
+19:07:11 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.009
+19:07:11 | INFO: Primitives created: 1
+19:07:11 | INFO: Finished glTF 2.0 export in 0.006683349609375 s
+
+19:07:11 | INFO: Starting glTF 2.0 export
+19:07:11 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.010
+19:07:11 | INFO: Primitives created: 1
+19:07:11 | INFO: Finished glTF 2.0 export in 0.006474494934082031 s
+00:23.109  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\pine-variants-stump.png'
+00:23.500  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\pine-lods.png'
+00:23.531  image.write      | ERROR OpenImageIO write failed: Could not open file "\.thumbnails\large\blender_23844_2934a70f1db7bee3ab7ca270e9d0d5b9.png.png"
+
+Info: Saved as "pine_prepared.blend"
+STATIC_QA {"asset": "pine", "validation": [{"name": "pine_LOD0", "triangles": 998, "vertices": 501, "non_manifold_edges": 0, "degenerate_faces": 0, "min_z": 0.0, "finite": true, "uv_layers": 1}, {"name": "pine_LOD1", "triangles": 300, "vertices": 152, "non_manifold_edges": 0, "degenerate_faces": 0, "min_z": 0.0, "finite": true, "uv_layers": 1}, {"name": "pine_LOD2", "triangles": 80, "vertices": 42, "non_manifold_edges": 0, "degenerate_faces": 0, "min_z": 0.0, "finite": true, "uv_layers": 1}], "exports": [{"file": "pine_lod0.glb", "bytes": 1710804, "surfaces": 1, "triangles": 998, "gpu_vertices": 1172}, {"file": "pine_lod1.glb", "bytes": 568656, "surfaces": 1, "triangles": 300, "gpu_vertices": 394}, {"file": "pine_lod2.glb", "bytes": 153876, "surfaces": 1, "triangles": 80, "gpu_vertices": 102}, {"file": "pine_stump.glb", "bytes": 4140, "surfaces": 1, "triangles": 36, "gpu_vertices": 60}, {"file": "pine_variant1_lod0.glb", "bytes": 1710820, "surfaces": 1, "triangles": 998, "gpu_vertices": 1172}, {"file": "pine_variant1_lod1.glb", "bytes": 568684, "surfaces": 1, "triangles": 300, "gpu_vertices": 394}, {"file": "pine_variant1_lod2.glb", "bytes": 153900, "surfaces": 1, "triangles": 80, "gpu_vertices": 102}, {"file": "pine_variant2_lod0.glb", "bytes": 1710824, "surfaces": 1, "triangles": 998, "gpu_vertices": 1172}, {"file": "pine_variant2_lod1.glb", "bytes": 568688, "surfaces": 1, "triangles": 300, "gpu_vertices": 394}, {"file": "pine_variant2_lod2.glb", "bytes": 153900, "surfaces": 1, "triangles": 80, "gpu_vertices": 102}]}
+STATIC_QA DONE
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+Unable to delete file
+Unable to delete file
+
+Blender quit

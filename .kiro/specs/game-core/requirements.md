@@ -88,14 +88,14 @@ Ranh giới với `ux-ui` và `art-pipeline` nằm ở `../interface-contract.md
 
 #### Acceptance Criteria
 
-1. THE Map SHALL được cấu thành từ terrain mesh 3D kích thước từ 512×512 đến 2048×2048 world units theo bội số của 512 (512, 1024, 1536, 2048), chiều cao (Y) xác định bởi HeightMap.
+1. THE Map SHALL được cấu thành từ terrain mesh 3D kích thước từ 512×512 đến 4096×4096 world units theo bội số của 512 (512, 1024, 1536, 2048, 2560, 3072, 4096), chiều cao (Y) xác định bởi HeightMap.
 2. THE Map SHALL gán mỗi vùng bề mặt đúng một Terrain_Type trong tập: Đất_Bằng, Rừng, Nước_Nông, Nước_Sâu, Đồi, Đá, Đầm_Lầy — được encode vào terrain material layer tương ứng.
 3. WHEN một Unit cố gắng di chuyển vào vùng có Terrain_Type là Nước_Sâu hoặc Đá, THE NavigationMesh SHALL không bake polygon cho vùng đó, khiến IPathService không trả đường đi xuyên qua vùng đó và Unit giữ nguyên vị trí hiện tại.
 4. IF Pathfinder không tìm được đường đi hợp lệ đến WorldPosition đích do toàn bộ đường đi bị chặn, THEN THE Pathfinder SHALL hủy lệnh di chuyển và thông báo cho Player rằng đích không thể đến được.
 5. THE Map SHALL xác định độ cao địa hình bằng HeightMap liên tục với giá trị Y từ 0.0 đến 50.0 world units, độ phân giải HeightMap tối thiểu 1 sample/4 world units.
 6. WHEN Combat_System tính Damage từ Unit tấn công đến mục tiêu, THE Combat_System SHALL tính delta Y = (Y_attacker − Y_target); IF delta Y lớn hơn 5.0 world units, THEN THE Combat_System SHALL tăng Damage thêm 25%; IF delta Y lớn hơn 10.0 world units, THEN THE Combat_System SHALL tăng Damage thêm 50%; IF delta Y nhỏ hơn hoặc bằng 5.0, THEN THE Combat_System SHALL không áp dụng bonus.
-7. IF chế độ game là campaign hoặc scenario, THEN THE Map SHALL đặt các cluster tài nguyên tại WorldPosition cố định. Mỗi người chơi có từ 1 đến 20 cluster cho mỗi loại tài nguyên. Mỗi cây trong một cụm rừng là một Resource_Node riêng. Tổng Resource_Node trên một Map không vượt quá 400.
-8. IF chế độ game là skirmish hoặc multiplayer, THEN THE Map SHALL đặt các cluster tài nguyên theo seed của Map, cùng giới hạn 1 đến 20 cluster mỗi loại mỗi người chơi và tối đa 400 Resource_Node trên Map.
+7. IF chế độ game là campaign hoặc scenario, THEN THE Map SHALL đặt các cluster tài nguyên tại WorldPosition cố định. Mỗi người chơi có từ 1 đến 20 cluster cho mỗi loại tài nguyên. Mỗi cây trong một cụm rừng là một Resource_Node riêng. Tổng Resource_Node trên một Map không vượt quá `clamp(200 + 120×players + map_size/8, 400, 2000)`.
+8. IF chế độ game là skirmish hoặc multiplayer, THEN THE Map SHALL đặt các cluster tài nguyên theo seed của Map, cùng giới hạn 1 đến 20 cluster mỗi loại mỗi người chơi và cùng trần Resource_Node theo công thức ở 2.7. Layout Arabia-lite mỗi phe: 3 woodline, 6 berry, 3 cụm vàng (amount 5600/3200/3200), 2 cụm đá (1750/1400); mặt trước TC thoáng về phía giữa map.
 9. THE Map SHALL được tạo sinh bằng thuật toán xác định dựa trên một seed số nguyên 32-bit có dấu (−2,147,483,648 đến 2,147,483,647), sao cho cùng seed trên cùng phiên bản game luôn tạo ra cùng bản đồ.
 
 #### Acceptance Criteria — Fog of War
@@ -296,7 +296,7 @@ Ranh giới với `ux-ui` và `art-pipeline` nằm ở `../interface-contract.md
 1. THE Camera_Controller SHALL hỗ trợ di chuyển bằng 4 cách: phím mũi tên (không dùng WASD vì Q/W/E là đội hình, S là Stop), di chuột đến rìa màn hình, kéo chuột giữa (middle-click drag), và nhấp vào minimap.
 2. THE Camera_Controller SHALL duy trì góc pitch cố định từ 45° đến 60° so với mặt phẳng XZ, hỗ trợ xoay ngang (yaw) toàn bộ 360° bằng cách giữ Alt + chuột giữa và kéo ngang (kéo chuột giữa không có Alt là pan).
 3. THE Camera_Controller SHALL giới hạn focal point của camera trong phạm vi Map (0 đến chiều rộng Map trên X, 0 đến chiều sâu Map trên Z), không cho phép cuộn ra ngoài biên bản đồ.
-4. THE Camera_Controller SHALL hỗ trợ zoom bằng scroll chuột bằng cách thay đổi khoảng cách từ camera đến focal point trong khoảng từ 10.0 đến 80.0 world units với bước nhảy 5.0 world units mỗi lần scroll.
+4. THE Camera_Controller SHALL hỗ trợ zoom bằng scroll chuột bằng cách thay đổi khoảng cách từ camera đến focal point trong khoảng từ 18.0 đến 140.0 world units với bước nhảy 9.0 world units mỗi lần scroll, với FOV 30°. Góc mở ván là yaw 45° và pitch 45°.
 5. WHEN người chơi nhấp trái vào một Unit hoặc Building của mình, THE Camera_Controller SHALL chọn thực thể đó và hiển thị panel thông tin (HP, trạng thái, hành động khả dụng).
 6. WHEN người chơi kéo vùng chọn (drag selection) trên màn hình 2D, THE Camera_Controller SHALL chiếu vùng chọn thành frustum 3D và chọn tất cả Unit của người chơi đó có WorldPosition nằm trong frustum đó; IF số Unit vượt quá 40, THEN THE Camera_Controller SHALL chọn 40 Unit có HP cao nhất.
 7. THE Camera_Controller SHALL hỗ trợ phím tắt Ctrl+[1–9] để lưu nhóm đơn vị. Phím [1–9] chỉ chọn lại nhóm và cập nhật panel, không di chuyển camera. Nhấn đúp [1–9] trong vòng 0.3 giây thì di chuyển camera đến focal point trung bình của nhóm.

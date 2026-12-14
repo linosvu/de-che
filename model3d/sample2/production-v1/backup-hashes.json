@@ -1,0 +1,74 @@
+[
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\MilitiaVisualChecks.gd",
+    "Hash": "5324AA0070C4D5F7EBF70D36384A1DE64E220B5B1767184984848BCF2592D047"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militia_crowd.gdshader",
+    "Hash": "F5988E4B7175A7B65A634550700EDF525164D09A20F3EB5B85072A936519BD0E"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militia_crowd.gdshader.uid",
+    "Hash": "45285E07ED030DD81AF0156411A3004414E5A5FC5D25D3BE54A97DD1D431CC21"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militia_lod0_vat.res",
+    "Hash": "CCA0823DF67CFE423135F7DB59271A79B972AF4EF2CB3E633297DD44DBEB99CE"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militia_lod1_vat.res",
+    "Hash": "8B03FA4F4261FDEB77D031AEBE4A82A2FA2CC56765E6443BF90A8746E1698CDE"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militia_lod2_vat.res",
+    "Hash": "6ACDAA73FFEED10D4F78D47DF1186B3CCB67575A677CB381CE624EBC42E9357E"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militia_occluded.gdshader",
+    "Hash": "4BB24C30F93ECE3C66399440EA81AD010745965A5BA94D6BFB455E6487366806"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militia_occluded.gdshader.uid",
+    "Hash": "A0F9E556B01AD5C023FF9E5E7F158D0CE6A76278A2A51C231EE1D46FB36794ED"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militia_vertex.gdshaderinc",
+    "Hash": "F2E19C061B75D1CC2D88E03456893A12BA01408E8E68C318C5CBBB7343816F6B"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militia_vertex.gdshaderinc.uid",
+    "Hash": "36DE24736A252581EB85BACD7F66FBF1761E58EED22E1161C8A4371548211C19"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\MilitiaAssetData.gd",
+    "Hash": "E7E072B4DD161586518749E0232F388DAC8CC924A3E89E288A9308631FBFAB2E"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\MilitiaAssetData.gd.uid",
+    "Hash": "52C2EF5A212DCB4FD1E302BB784DA86D844C1D818984D24A28A68ACDE29784EE"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militiaman_lod0.glb",
+    "Hash": "E499A5CFF4974080B1F1C8705E0B228BAEA28B9C69AF7DB6D711EC0E46B3716E"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militiaman_lod0.glb.import",
+    "Hash": "022C25E069259F30435A163C4403B32BBA37101258CDBD108ECD7405A13B7DBF"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militiaman_lod1.glb",
+    "Hash": "97D5D7325C84BFCEE8FA10A891EA6C05BBA311078773C3213B4BAA714705A680"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militiaman_lod1.glb.import",
+    "Hash": "28E6DA33A76CF5594DA9D2BD60E759CA6FF30E18CECD7A544708AB3139D4384F"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militiaman_lod2.glb",
+    "Hash": "8CB120BE3F5E5329A39A37F3314D0B9F6D0340C3172EAE1FD94E7BA099B8DCA0"
+  },
+  {
+    "Path": "D:\\APP\\GAME1\\model3d\\sample2\\production-v1\\game-before\\militiaman\\militiaman_lod2.glb.import",
+    "Hash": "7FA46594E864F88958587D55105DD9D393180C05AA34782B5EC471A08B3DC476"
+  }
+]

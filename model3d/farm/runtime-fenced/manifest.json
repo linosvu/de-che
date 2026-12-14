@@ -1,0 +1,25 @@
+{
+  "fence_height": 0.48,
+  "entrance_width": 1.3,
+  "alpha": "soil=0 fence=.5 crop=1",
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 392,
+      "render_vertices": 580,
+      "bytes": 22092
+    },
+    {
+      "lod": 1,
+      "triangles": 256,
+      "render_vertices": 432,
+      "bytes": 16536
+    },
+    {
+      "lod": 2,
+      "triangles": 48,
+      "render_vertices": 56,
+      "bytes": 3268
+    }
+  ]
+}

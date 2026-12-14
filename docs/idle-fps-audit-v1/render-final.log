@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+IDLE_SESSION_PERF {"draw_calls_p50":164.0,"emit_avg_ms":0.0,"fps":668.642348581878,"frame_p50_ms":0.865,"gpu_p50_ms":0.646000027656555,"render_cpu_p50_ms":0.222000002861023,"resources":823,"speed":0.0,"tick_avg_ms":0.0,"units":176,"viewport":"(1152.0, 648.0)"}
+IDLE_SESSION_PERF {"draw_calls_p50":163.0,"emit_avg_ms":0.4242875,"fps":455.196514409557,"frame_p50_ms":1.236,"gpu_p50_ms":0.764999985694885,"render_cpu_p50_ms":0.23199999332428,"resources":822,"speed":1.0,"tick_avg_ms":4.1631125,"units":176,"viewport":"(1152.0, 648.0)"}
+IDLE_SESSION_PERF {"draw_calls_p50":163.0,"emit_avg_ms":0.4211875,"fps":411.671885259772,"frame_p50_ms":1.394,"gpu_p50_ms":0.75900000333786,"render_cpu_p50_ms":0.250999987125397,"resources":822,"speed":2.0,"tick_avg_ms":3.72223125,"units":176,"viewport":"(1152.0, 648.0)"}

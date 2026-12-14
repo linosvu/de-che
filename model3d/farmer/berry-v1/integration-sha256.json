@@ -1,0 +1,118 @@
+[
+  {
+    "file": "integration-snapshot\\BerryV1Checks.gd",
+    "sha256": "db5e43a7741f52026cf388bb944e99876a9a5df4d127a18ec050a97f7626aabd"
+  },
+  {
+    "file": "integration-snapshot\\BerryV1Checks.tscn",
+    "sha256": "df01511e7031cba67f60a048a4b0964601b33494941b3a9a6114d0529e9abcc1"
+  },
+  {
+    "file": "integration-snapshot\\BerryV1Fixture.cs",
+    "sha256": "161ca850f61ab212a8bd08a944f0a7bb341b4217ba1ac08f0f84b89ff6360316"
+  },
+  {
+    "file": "integration-snapshot\\BerryV1Showcase.gd",
+    "sha256": "8e17803462856979ab7339becbe9183344bb3f36485c8ed9f686ffa04aa19a41"
+  },
+  {
+    "file": "integration-snapshot\\BerryV1Showcase.tscn",
+    "sha256": "26ac777900342894c0d5cd024c3e11c90f9fe606f5b2b30be5816891613c2c96"
+  },
+  {
+    "file": "integration-snapshot\\CarryWoodV1Checks.gd",
+    "sha256": "01762128f44c6aaa23f527ed6a7b8417dfb8a25046812ae1cac9d4ff90077e3c"
+  },
+  {
+    "file": "integration-snapshot\\FarmerVisualChecks.gd",
+    "sha256": "385867181fcd6540bfa8203d17fd23b09e383c4888d496f5e87083b27225bd1b"
+  },
+  {
+    "file": "integration-snapshot\\UnitRenderRegistry.cs",
+    "sha256": "9a83779cc74da0e24325a58b8805f4fd0385232c7a4c8ad5463f4ba51524f358"
+  },
+  {
+    "file": "integration-snapshot\\UnitVisualCatalog.gd",
+    "sha256": "1dd8c2cab72c15edea4f69f43225a5cf49478f0c98c7bdb18e130fd27532461d"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_albedo.jpg",
+    "sha256": "580e469b5385458ddcea197bef0d2288b725c5a2335cd278fc0d60e7899e616e"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_albedo.jpg.import",
+    "sha256": "799dc94dc6f1e660d6a3aebf6ed171220de01a4855a9fd62fdcc0f60c87ffe16"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_crowd.gdshader",
+    "sha256": "e5317c1c69b111d11670f3d5b73cb1bbad93454ac3b9a317bd3105cf8039f42e"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_lod0_vat.res",
+    "sha256": "42c4ff457b09b7932bfcb5f6c02b363b2c147b9880e609d4c440fc7b1352bfd2"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_lod1_vat.res",
+    "sha256": "c318d77fc7d89b40c7a1d83664dfb1db0635706ef4c1aeea489bec1f1b9861cc"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_lod2_vat.res",
+    "sha256": "336258ad3cf3f87d54d09e1205387431502623e9058b1a4c66706fe9ed03a97d"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_occluded.gdshader",
+    "sha256": "6232afdd14ae03898329190308fcfc19243caadfac52810d450ed6b26abbd707"
+  },
+  {
+    "file": "integration-snapshot\\villager\\farmer_vertex.gdshaderinc",
+    "sha256": "e805b7f3a9882627c087594173ff5f54dffd024f9df6d2f9519a6b1b17124108"
+  },
+  {
+    "file": "integration-snapshot\\villager\\FarmerAssetData.gd",
+    "sha256": "9666d6f698d98a266449cfd13acfc78ce28cc52488b5d0e8f320bfd8c6688fab"
+  },
+  {
+    "file": "integration-snapshot\\villager\\occluded_fragment.gdshaderinc",
+    "sha256": "de17719abfd3b0cd3f1260beaae86e88803ceec2fe5aa64195a00a28f78199b6"
+  },
+  {
+    "file": "integration-snapshot\\villager\\selection_occluded.gdshader",
+    "sha256": "5701f3b156b517ca1ff397e2da31e3679cb844d6ee344e7d352638a83ffffea9"
+  },
+  {
+    "file": "integration-snapshot\\villager\\static_occluder.gdshader",
+    "sha256": "d4e7a83f5763863e0dd9f88060c3a2fae31b9953b184b0a26a4489ac623697ec"
+  },
+  {
+    "file": "integration-snapshot\\villager\\static_occluder.tres",
+    "sha256": "75379b036574157a08655410da5626c3f443ab9f50ff10a6bceece78caca28bb"
+  },
+  {
+    "file": "integration-snapshot\\villager\\unit_occluded.gdshader",
+    "sha256": "b330ee2240fe85d61bb2c6d5d78a9ca73460454f28fea76974cd190cc5a309af"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod0.glb",
+    "sha256": "03eb2e501509097afdf554dd73c83a49e215502c5bed450d2e30c8ef0ea6a187"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod0.glb.import",
+    "sha256": "6a2df00659125df6dda7545af644b00fd891daaf7d86be43f9f40d667c66e05b"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod1.glb",
+    "sha256": "3681771f040593b6ee85c8215ad6ddffc1143f5f2e2c479dd3bed6447b2b11b3"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod1.glb.import",
+    "sha256": "7861ed2a19132c8dfb6c8b8478e97fdb32c82e19232ae9c6600de291fa0b747a"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod2.glb",
+    "sha256": "76efaeea1260e8c2d66bf944e83472fad39b14966a2ff746562efd1308debecf"
+  },
+  {
+    "file": "integration-snapshot\\villager\\villager_lod2.glb.import",
+    "sha256": "9abcd8b36cb64aab1dd9492bdcf52124f3a00e24e5c07f26d3c3c2ab874b3e2f"
+  }
+]

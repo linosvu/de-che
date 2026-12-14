@@ -1,0 +1,8 @@
+{
+  "civilization_id": "vietnam",
+  "display_name": "Việt Nam",
+  "gather_multiplier": { "food": 1.05 },
+  "research_cost_multiplier": 1.0,
+  "building_cost_multiplier": 1.0,
+  "unit_modifiers": []
+}

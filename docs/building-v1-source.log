@@ -1,0 +1,11 @@
+11:35:12 - tripo_addon - [task.py:21] - INFO - WebSocket server started on port 60600
+<approved-helpers>:83: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+BlenderMCP addon registered
+[Tripo3D] Log file: C:\Users\Linios\AppData\Local\Packages\sandbox.{3d1bfde6-b338-4482-b5fb-3f4c0a2a7561}\AC\Temp\tripo3d_blender_bridge.log
+BUILDING_V1_SOURCE {"build": {"duration": 1, "key_poses": 32, "loop_closed": true}, "tool": "right-hand hammer attached to evaluated closed-fist center; free left hand clear of arc", "shared_with": "repair", "unchanged": "all approved clips and original meshes"}
+11:35:12 - tripo_addon - [task.py:27] - INFO - WebSocket server stop requested
+11:35:14 - tripo_addon - [task.py:35] - WARNING - WebSocket thread did not exit cleanly (timeout)
+BlenderMCP addon unregistered
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

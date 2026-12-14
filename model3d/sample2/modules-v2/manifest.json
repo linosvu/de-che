@@ -1,0 +1,133 @@
+{
+  "source": "model3d/sample2/foot-fix/sample2-feet-corrected.blend",
+  "modules": [
+    {
+      "slot": "Belt",
+      "object": "S2V2_Belt",
+      "vertices": 61,
+      "faces": 52,
+      "triangles": 93,
+      "boundary_edges_at_seams": 25
+    },
+    {
+      "slot": "Boot_L",
+      "object": "S2V2_Boot_L",
+      "vertices": 160,
+      "faces": 172,
+      "triangles": 316,
+      "boundary_edges_at_seams": 0
+    },
+    {
+      "slot": "Boot_R",
+      "object": "S2V2_Boot_R",
+      "vertices": 160,
+      "faces": 171,
+      "triangles": 316,
+      "boundary_edges_at_seams": 0
+    },
+    {
+      "slot": "Bracer_L",
+      "object": "S2V2_Bracer_L",
+      "vertices": 67,
+      "faces": 62,
+      "triangles": 115,
+      "boundary_edges_at_seams": 19
+    },
+    {
+      "slot": "Bracer_R",
+      "object": "S2V2_Bracer_R",
+      "vertices": 67,
+      "faces": 62,
+      "triangles": 115,
+      "boundary_edges_at_seams": 19
+    },
+    {
+      "slot": "Hair",
+      "object": "S2V2_Hair",
+      "vertices": 103,
+      "faces": 143,
+      "triangles": 202,
+      "boundary_edges_at_seams": 0
+    },
+    {
+      "slot": "Hand_L",
+      "object": "S2V2_Hand_L",
+      "vertices": 70,
+      "faces": 73,
+      "triangles": 129,
+      "boundary_edges_at_seams": 9
+    },
+    {
+      "slot": "Hand_R",
+      "object": "S2V2_Hand_R",
+      "vertices": 70,
+      "faces": 74,
+      "triangles": 129,
+      "boundary_edges_at_seams": 9
+    },
+    {
+      "slot": "HeadNeck",
+      "object": "S2V2_HeadNeck",
+      "vertices": 109,
+      "faces": 130,
+      "triangles": 206,
+      "boundary_edges_at_seams": 10
+    },
+    {
+      "slot": "Pants",
+      "object": "S2V2_Pants",
+      "vertices": 142,
+      "faces": 148,
+      "triangles": 280,
+      "boundary_edges_at_seams": 0
+    },
+    {
+      "slot": "ShirtSleeves",
+      "object": "S2V2_ShirtSleeves",
+      "vertices": 221,
+      "faces": 214,
+      "triangles": 404,
+      "boundary_edges_at_seams": 42
+    },
+    {
+      "slot": "Skirt",
+      "object": "S2V2_Skirt",
+      "vertices": 54,
+      "faces": 42,
+      "triangles": 93,
+      "boundary_edges_at_seams": 13
+    },
+    {
+      "slot": "UpperArm_L",
+      "object": "S2V2_UpperArm_L",
+      "vertices": 40,
+      "faces": 31,
+      "triangles": 60,
+      "boundary_edges_at_seams": 20
+    },
+    {
+      "slot": "UpperArm_R",
+      "object": "S2V2_UpperArm_R",
+      "vertices": 40,
+      "faces": 32,
+      "triangles": 60,
+      "boundary_edges_at_seams": 20
+    }
+  ],
+  "total_triangles": 2518,
+  "sum_module_vertices": 1364,
+  "source_vertices": 1271,
+  "bones": 65,
+  "walk_frames_verified": 57,
+  "max_animated_assembly_error": 0,
+  "max_weight_difference": 0,
+  "max_uv_difference": 0,
+  "shared_seam_vertices": 93,
+  "boundary_caps_added": false,
+  "game_updated": false,
+  "lods_split": false,
+  "partition_method": "Approved semantic grouping of entire UV islands",
+  "inter_module_edges": 93,
+  "inter_module_edges_on_uv_seams": 93,
+  "max_corner_normal_difference": 0.00010631977885272322
+}

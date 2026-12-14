@@ -30,6 +30,7 @@ Không triển khai tuần tự toàn bộ `game-core`, rồi toàn bộ `ux-ui`
 - Rendering không gây damage, không quyết định path, không ghi state ngược vào simulation.
 - GDScript gửi lệnh bằng `command_type + Dictionary`; không tạo C# record.
 - Stats và metadata art của một entity nằm trong cùng một JSON schema.
+- Bản đồ chơi là file JSON độc lập. Editor và generator chỉ ghi file đó. Trận đấu chỉ tải file.
 - Mọi milestone có test tự động, build chạy được và số đo hiệu năng.
 - Không làm đủ 4 civilization trước khi một civilization chơi trọn ván được.
 - Không làm art hàng loạt trước khi 500 placeholder đạt performance gate.
@@ -296,7 +297,7 @@ Không sang M2 cho đến khi ghi kết quả benchmark vào `docs/performance-b
 4. Civilization thứ hai; cân bằng và test.
 5. Civilization thứ ba và thứ tư.
 6. Wonder, Relic.
-7. Map lớn hơn và nhiều seed.
+7. Map lớn hơn và nhiều seed. Mỗi bản đồ là một file JSON (`game-core/design.md`, mục "Bản đồ độc lập"). Editor thủ công và generator ghi cùng schema.
 
 Mỗi unit/building mới phải chỉ cần:
 

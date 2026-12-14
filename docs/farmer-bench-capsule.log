@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+FARMER_BENCH capsules=true units=5000 lod=2 render_size=(1920.0, 1080.0) frames=5444 avg_ms=1.470 p99_ms=6.382 max_ms=10.336 fps=680.4 draws_avg=4.0 primitives_avg=1800004 nodes_max=20 tick_avg_ms=5.885 emit_avg_ms=1.388

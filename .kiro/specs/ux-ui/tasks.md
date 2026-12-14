@@ -95,7 +95,7 @@ Implement the complete UI/UX system for the 3D RTS game in Godot 4 (GDScript). T
     - Tooltip on button: list required conditions with ✓/✗ markers
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6_
 
-  - [ ] 2.5 Implement GameSpeedControl and GameClock
+  - [x] 2.5 Implement GameSpeedControl and GameClock
     - Create `res://ui/hud/GameSpeedControl.tscn` + `GameSpeedControl.gd`
     - Five buttons: Pause (0x), 0.5x, 1x (default active), 1.5x, 2x — highlight active with distinct background
     - `sync_state(diff)`: update active button from `diff.game_speed_multiplier`
@@ -110,7 +110,7 @@ Implement the complete UI/UX system for the 3D RTS game in Godot 4 (GDScript). T
     - For each speed `v` in `{0.5, 1.0, 1.5, 2.0}`: pause then unpause, assert `SetGameSpeedCommand.multiplier == v`
     - **Validates: Requirements 9.3**
 
-  - [ ] 2.7 Implement AlertSystem
+  - [x] 2.7 Implement AlertSystem
     - Create `res://ui/hud/AlertSystem.tscn` + `AlertSystem.gd` extending `VBoxContainer`
     - `process_alerts(alerts)`: spawn one `AlertEntry` per `AlertEvent`
     - Throttle `LOW_RESOURCE` alerts: at most 1 per resource type per 30 s using `_low_resource_cooldowns` dictionary; decrement in `_process(delta)`
@@ -162,7 +162,7 @@ Implement the complete UI/UX system for the 3D RTS game in Godot 4 (GDScript). T
     - Min 100 iterations
     - **Validates: Requirements 4.1**
 
-  - [ ] 3.6 Implement BuildingView and ConstructionQueueUI
+  - [x] 3.6 Implement BuildingView and ConstructionQueueUI
     - Create `res://ui/hud/SelectionPanel/BuildingView.tscn` + `.gd`
     - Complete-state building: avatar, name, HP bar
     - Embed `ConstructionQueueUI`: 10 icon slots in a horizontal row; slot 0 shows a semi-circular progress arc driven by `production_progress` on that building's dictionary in `diff.updated_buildings`

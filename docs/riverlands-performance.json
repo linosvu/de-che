@@ -1,0 +1,27 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "draw_calls_p50": 116.0,
+  "emit_avg_ms": 0.392775,
+  "fps": 837.846255212169,
+  "frame_p50_ms": 1.093,
+  "frame_p99_ms": 1.931,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "gpu_p50_ms": 0.943000018596649,
+  "gpu_p99_ms": 1.15699994564056,
+  "msaa": 2,
+  "options": {
+    "capture": "D:/APP/GAME1/docs/riverlands-gameplay.png",
+    "distance": "240",
+    "map": "riverlands",
+    "measure": "2",
+    "out": "D:/APP/GAME1/docs/riverlands-performance.json",
+    "quality": "2"
+  },
+  "process_p50_ms": 60.181,
+  "render_cpu_p50_ms": 0.167999997735024,
+  "render_scale": 1.0,
+  "resources": 1189,
+  "tick_avg_ms": 0.2603,
+  "units": 6,
+  "viewport": "(1920.0, 1080.0)"
+}

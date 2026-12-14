@@ -1,0 +1,198 @@
+[
+  {
+    "sha256": "F5988E4B7175A7B65A634550700EDF525164D09A20F3EB5B85072A936519BD0E",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_crowd.gdshader"
+  },
+  {
+    "sha256": "45285E07ED030DD81AF0156411A3004414E5A5FC5D25D3BE54A97DD1D431CC21",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_crowd.gdshader.uid"
+  },
+  {
+    "sha256": "CCA0823DF67CFE423135F7DB59271A79B972AF4EF2CB3E633297DD44DBEB99CE",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_lod0_vat.res"
+  },
+  {
+    "sha256": "8B03FA4F4261FDEB77D031AEBE4A82A2FA2CC56765E6443BF90A8746E1698CDE",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_lod1_vat.res"
+  },
+  {
+    "sha256": "6ACDAA73FFEED10D4F78D47DF1186B3CCB67575A677CB381CE624EBC42E9357E",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_lod2_vat.res"
+  },
+  {
+    "sha256": "4BB24C30F93ECE3C66399440EA81AD010745965A5BA94D6BFB455E6487366806",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_occluded.gdshader"
+  },
+  {
+    "sha256": "A0F9E556B01AD5C023FF9E5E7F158D0CE6A76278A2A51C231EE1D46FB36794ED",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_occluded.gdshader.uid"
+  },
+  {
+    "sha256": "F2E19C061B75D1CC2D88E03456893A12BA01408E8E68C318C5CBBB7343816F6B",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_vertex.gdshaderinc"
+  },
+  {
+    "sha256": "36DE24736A252581EB85BACD7F66FBF1761E58EED22E1161C8A4371548211C19",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_vertex.gdshaderinc.uid"
+  },
+  {
+    "sha256": "E7E072B4DD161586518749E0232F388DAC8CC924A3E89E288A9308631FBFAB2E",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\MilitiaAssetData.gd"
+  },
+  {
+    "sha256": "52C2EF5A212DCB4FD1E302BB784DA86D844C1D818984D24A28A68ACDE29784EE",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\MilitiaAssetData.gd.uid"
+  },
+  {
+    "sha256": "E499A5CFF4974080B1F1C8705E0B228BAEA28B9C69AF7DB6D711EC0E46B3716E",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militiaman_lod0.glb"
+  },
+  {
+    "sha256": "022C25E069259F30435A163C4403B32BBA37101258CDBD108ECD7405A13B7DBF",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militiaman_lod0.glb.import"
+  },
+  {
+    "sha256": "97D5D7325C84BFCEE8FA10A891EA6C05BBA311078773C3213B4BAA714705A680",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militiaman_lod1.glb"
+  },
+  {
+    "sha256": "28E6DA33A76CF5594DA9D2BD60E759CA6FF30E18CECD7A544708AB3139D4384F",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militiaman_lod1.glb.import"
+  },
+  {
+    "sha256": "8CB120BE3F5E5329A39A37F3314D0B9F6D0340C3172EAE1FD94E7BA099B8DCA0",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militiaman_lod2.glb"
+  },
+  {
+    "sha256": "7FA46594E864F88958587D55105DD9D393180C05AA34782B5EC471A08B3DC476",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militiaman_lod2.glb.import"
+  },
+  {
+    "sha256": "580E469B5385458DDCEA197BEF0D2288B725C5A2335CD278FC0D60E7899E616E",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\farmer_albedo.jpg"
+  },
+  {
+    "sha256": "799DC94DC6F1E660D6A3AEBF6ED171220DE01A4855A9FD62FDCC0F60C87FFE16",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\farmer_albedo.jpg.import"
+  },
+  {
+    "sha256": "E5317C1C69B111D11670F3D5B73CB1BBAD93454AC3B9A317BD3105CF8039F42E",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\farmer_crowd.gdshader"
+  },
+  {
+    "sha256": "B612CDC30DFDE735AA0A0ADAE77EA5F997E926A70D2B23C4BDF84C54BBA74FE7",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\farmer_crowd.gdshader.uid"
+  },
+  {
+    "sha256": "CCD534B6A4FB656548D100A5AC3CBE0FAC6222867FE7904B528088BA13A4B1C1",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\farmer_lod0_vat.res"
+  },
+  {
+    "sha256": "DC8BBABD3ED2C5DDDBEB853005EC0FA05A5312F0393B15FE4FBE8DD6C933150D",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\farmer_lod1_vat.res"
+  },
+  {
+    "sha256": "82F121442415FB8217C61D20A666B4011374813C356DB7B074E38DF3EB004D2D",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\farmer_lod2_vat.res"
+  },
+  {
+    "sha256": "6232AFDD14AE03898329190308FCFC19243CAADFAC52810D450ED6B26ABBD707",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\farmer_occluded.gdshader"
+  },
+  {
+    "sha256": "B3A35CD65F502103B171D114E2BF88FF630B63FF1E411E55A045CA053D1A8452",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\farmer_occluded.gdshader.uid"
+  },
+  {
+    "sha256": "B2C5D3228954BF8491B994FE609A6F6199D6460E2493D5613B8D7E23E2EB8280",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\farmer_vertex.gdshaderinc"
+  },
+  {
+    "sha256": "D943DD4FA72E2C1F37996BDE4B61ADBE69C8B6E065B4474420E7B3C6D2D71BAC",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\farmer_vertex.gdshaderinc.uid"
+  },
+  {
+    "sha256": "E29738FE88031E9702F0F75DF66B65CA5268CB489DFD82E64359C67276FD76AB",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\FarmerAssetData.gd"
+  },
+  {
+    "sha256": "8FE4459EBCFF14B4DA3EA6BBEC93DE7D2941E51301706FBF9BB9CA2514250943",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\FarmerAssetData.gd.uid"
+  },
+  {
+    "sha256": "DE17719ABFD3B0CD3F1260BEAAE86E88803CEEC2FE5AA64195A00A28F78199B6",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\occluded_fragment.gdshaderinc"
+  },
+  {
+    "sha256": "FFFC714793E94CB7C54C8096CEBD03F466875B6AE5BE6A92CE465CF4F5971DC4",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\occluded_fragment.gdshaderinc.uid"
+  },
+  {
+    "sha256": "5701F3B156B517CA1FF397E2DA31E3679CB844D6EE344E7D352638A83FFFFEA9",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\selection_occluded.gdshader"
+  },
+  {
+    "sha256": "C48575ABE9C48FE5B6BB553E8445262638343BCC938756A445779A53D11A6C65",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\selection_occluded.gdshader.uid"
+  },
+  {
+    "sha256": "D4E7A83F5763863E0DD9F88060C3A2FAE31B9953B184B0A26A4489AC623697EC",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\static_occluder.gdshader"
+  },
+  {
+    "sha256": "4EEEA42DD657162F128B84254187C74298A121BE100F6EF5A2B5DA8AA8E7A62E",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\static_occluder.gdshader.uid"
+  },
+  {
+    "sha256": "75379B036574157A08655410DA5626C3F443AB9F50FF10A6BCEECE78CACA28BB",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\static_occluder.tres"
+  },
+  {
+    "sha256": "B330EE2240FE85D61BB2C6D5D78A9CA73460454F28FEA76974CD190CC5A309AF",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\unit_occluded.gdshader"
+  },
+  {
+    "sha256": "20572EC518A47D81F771E737CCF0A3C468C1980DF77FF5890FFFC52569AD8C1D",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\unit_occluded.gdshader.uid"
+  },
+  {
+    "sha256": "684ACCAE6CEFBB06A0FEE0D3D89EEC4F67F68A2631082EEF31F3C738663D6917",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\villager_lod0.glb"
+  },
+  {
+    "sha256": "6A2DF00659125DF6DDA7545AF644B00FD891DAAF7D86BE43F9F40D667C66E05B",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\villager_lod0.glb.import"
+  },
+  {
+    "sha256": "47A7065064AAF4E5344FAED2E42CD942FA635C71B7B1CC607F82A104D919E509",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\villager_lod1.glb"
+  },
+  {
+    "sha256": "7861ED2A19132C8DFB6C8B8478E97FDB32C82E19232AE9C6600DE291FA0B747A",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\villager_lod1.glb.import"
+  },
+  {
+    "sha256": "13D3B6D95CF7063B9BB1D8C85B7D55F865506CC0F3C30B396D2F67E7AE1647EF",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\villager_lod2.glb"
+  },
+  {
+    "sha256": "9ABCD8B36CB64AAB1DD9492BDCF52124F3A00E24E5C07F26D3C3C2AB874B3E2F",
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\villager\\villager_lod2.glb.import"
+  },
+  {
+    "sha256": "8ED099A0CFCB9FA3B7D66DC3AFA5BCDA6596EFE60F63C0C8B4B9B64FE07CFC24",
+    "path": "D:\\APP\\GAME1\\de-che\\nodes\\WorldRenderer.gd"
+  },
+  {
+    "sha256": "ECAF9FCA93ED6A1B22B1ECCF5C717915D9017225759DD2C5596543F500960771",
+    "path": "D:\\APP\\GAME1\\de-che\\nodes\\visuals\\UnitVisualCatalog.gd"
+  },
+  {
+    "sha256": "C9565E4A93B941E37507E9532AEE7A2DD9EBAF0B3C7F8EE9DC3280D3C971CE19",
+    "path": "D:\\APP\\GAME1\\de-che\\data\\units\\militiaman.json"
+  },
+  {
+    "sha256": "2FC46D9976416BAC32BF537D43D151E44A0234C984EE36A56440F73A1EF67BEF",
+    "path": "D:\\APP\\GAME1\\de-che\\project.godot"
+  }
+]

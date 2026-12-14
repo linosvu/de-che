@@ -1,0 +1,1118 @@
+{
+  "source": "D:\\APP\\GAME1\\model3d\\farmer\\building-v2\\farmer_building_v2.blend",
+  "source_sha256": "5ca2b4b36594c72739a753e94c7ae3ea7b55a449bc59ebf65e5fab04b4d755d3",
+  "scene": "Farmer_v3_Prepared_BuildingV1",
+  "objects": [
+    {
+      "name": "Farmer_v3_LOD0.002",
+      "vertices": 544,
+      "triangles": 1084,
+      "components": [
+        {
+          "vertices": 544,
+          "faces": 622,
+          "bounds_min": [
+            -0.51679,
+            -0.20048,
+            -0.0
+          ],
+          "bounds_max": [
+            0.51679,
+            0.20048,
+            1.75
+          ],
+          "dominant_bones": [
+            [
+              "mixamorig:Head",
+              100.13984284736216
+            ],
+            [
+              "mixamorig:Hips",
+              45.98828588426113
+            ],
+            [
+              "mixamorig:RightLeg",
+              35.19276174047263
+            ],
+            [
+              "mixamorig:LeftLeg",
+              35.0209481962811
+            ],
+            [
+              "mixamorig:LeftArm",
+              26.680668823886663
+            ]
+          ]
+        }
+      ],
+      "materials": [
+        "Farmer_v3_Textured.002"
+      ],
+      "uv_layers": [
+        "bffac39a_0863_4c3b_8b11_039f3f4aa237_NewUVMap"
+      ],
+      "color_layers": [
+        "Col",
+        "TeamMask"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Farmer_v3_Rig.002"
+        ]
+      ],
+      "parent": "Farmer_v3_Rig.002",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted_vertices": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_negative_ids": []
+    },
+    {
+      "name": "Farmer_v3_LOD1.002",
+      "vertices": 175,
+      "triangles": 346,
+      "components": [
+        {
+          "vertices": 175,
+          "faces": 263,
+          "bounds_min": [
+            -0.5171,
+            -0.19442,
+            0.0
+          ],
+          "bounds_max": [
+            0.51708,
+            0.19318,
+            1.75
+          ],
+          "dominant_bones": [
+            [
+              "mixamorig:Head",
+              26.71625517681241
+            ],
+            [
+              "mixamorig:RightLeg",
+              14.789870851527667
+            ],
+            [
+              "mixamorig:LeftLeg",
+              14.742839586218906
+            ],
+            [
+              "mixamorig:Hips",
+              12.02280048141256
+            ],
+            [
+              "mixamorig:LeftArm",
+              10.48329679807648
+            ]
+          ]
+        }
+      ],
+      "materials": [
+        "Farmer_v3_LOD_VertexPalette.002"
+      ],
+      "uv_layers": [
+        "bffac39a_0863_4c3b_8b11_039f3f4aa237_NewUVMap"
+      ],
+      "color_layers": [
+        "Col",
+        "TeamMask"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Farmer_v3_Rig.002"
+        ]
+      ],
+      "parent": "Farmer_v3_Rig.002",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted_vertices": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_negative_ids": []
+    },
+    {
+      "name": "Farmer_v3_LOD2.002",
+      "vertices": 104,
+      "triangles": 204,
+      "components": [
+        {
+          "vertices": 104,
+          "faces": 161,
+          "bounds_min": [
+            -0.5171,
+            -0.19618,
+            0.0
+          ],
+          "bounds_max": [
+            0.52073,
+            0.19318,
+            1.75
+          ],
+          "dominant_bones": [
+            [
+              "mixamorig:Head",
+              15.446466021239758
+            ],
+            [
+              "mixamorig:LeftLeg",
+              9.911491325357929
+            ],
+            [
+              "mixamorig:RightLeg",
+              9.383077274309471
+            ],
+            [
+              "mixamorig:Hips",
+              7.708622416947037
+            ],
+            [
+              "mixamorig:LeftArm",
+              5.253168225521222
+            ]
+          ]
+        }
+      ],
+      "materials": [
+        "Farmer_v3_LOD_VertexPalette.002"
+      ],
+      "uv_layers": [
+        "bffac39a_0863_4c3b_8b11_039f3f4aa237_NewUVMap"
+      ],
+      "color_layers": [
+        "Col",
+        "TeamMask"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Farmer_v3_Rig.002"
+        ]
+      ],
+      "parent": "Farmer_v3_Rig.002",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted_vertices": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_negative_ids": []
+    },
+    {
+      "name": "CarryWoodV1_Bundle_Source",
+      "vertices": 36,
+      "triangles": 60,
+      "components": [
+        {
+          "vertices": 12,
+          "faces": 8,
+          "bounds_min": [
+            -0.32,
+            -0.331,
+            1.03119
+          ],
+          "bounds_max": [
+            0.32,
+            -0.149,
+            1.18881
+          ],
+          "dominant_bones": [
+            [
+              "mixamorig:Spine2",
+              12.0
+            ]
+          ]
+        },
+        {
+          "vertices": 12,
+          "faces": 8,
+          "bounds_min": [
+            -0.305,
+            -0.496,
+            1.03119
+          ],
+          "bounds_max": [
+            0.305,
+            -0.314,
+            1.18881
+          ],
+          "dominant_bones": [
+            [
+              "mixamorig:Spine2",
+              12.0
+            ]
+          ]
+        },
+        {
+          "vertices": 12,
+          "faces": 8,
+          "bounds_min": [
+            -0.335,
+            -0.412,
+            1.18006
+          ],
+          "bounds_max": [
+            0.335,
+            -0.232,
+            1.33594
+          ],
+          "dominant_bones": [
+            [
+              "mixamorig:Spine2",
+              12.0
+            ]
+          ]
+        }
+      ],
+      "materials": [
+        "CarryWoodV1_BarkAndCut"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "color_layers": [
+        "Col",
+        "TeamMask"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Farmer_v3_Rig.002"
+        ]
+      ],
+      "parent": "Farmer_v3_Rig.002",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted_vertices": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_negative_ids": [
+        -3.0
+      ]
+    },
+    {
+      "name": "BerryV1_Basket_Source",
+      "vertices": 54,
+      "triangles": 84,
+      "components": [
+        {
+          "vertices": 24,
+          "faces": 20,
+          "bounds_min": [
+            -0.23,
+            -0.55588,
+            0.84
+          ],
+          "bounds_max": [
+            0.23,
+            -0.24412,
+            1.1
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              24.0
+            ]
+          ]
+        },
+        {
+          "vertices": 6,
+          "faces": 8,
+          "bounds_min": [
+            -0.145,
+            -0.475,
+            1.045
+          ],
+          "bounds_max": [
+            -0.035,
+            -0.365,
+            1.155
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              6.0
+            ]
+          ]
+        },
+        {
+          "vertices": 6,
+          "faces": 8,
+          "bounds_min": [
+            -0.036,
+            -0.516,
+            1.054
+          ],
+          "bounds_max": [
+            0.076,
+            -0.404,
+            1.166
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              6.0
+            ]
+          ]
+        },
+        {
+          "vertices": 6,
+          "faces": 8,
+          "bounds_min": [
+            0.036,
+            -0.424,
+            1.046
+          ],
+          "bounds_max": [
+            0.144,
+            -0.316,
+            1.154
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              6.0
+            ]
+          ]
+        },
+        {
+          "vertices": 6,
+          "faces": 8,
+          "bounds_min": [
+            -0.092,
+            -0.387,
+            1.053
+          ],
+          "bounds_max": [
+            0.022,
+            -0.273,
+            1.167
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              6.0
+            ]
+          ]
+        },
+        {
+          "vertices": 6,
+          "faces": 8,
+          "bounds_min": [
+            -0.037,
+            -0.447,
+            1.128
+          ],
+          "bounds_max": [
+            0.067,
+            -0.343,
+            1.232
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              6.0
+            ]
+          ]
+        }
+      ],
+      "materials": [
+        "BerryV1_BasketPalette"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "color_layers": [
+        "Col",
+        "TeamMask"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Farmer_v3_Rig.002"
+        ]
+      ],
+      "parent": "Farmer_v3_Rig.002",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted_vertices": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_negative_ids": [
+        -5.0,
+        -4.0
+      ]
+    },
+    {
+      "name": "MiningV2_Pick_Source",
+      "vertices": 24,
+      "triangles": 40,
+      "components": [
+        {
+          "vertices": 16,
+          "faces": 10,
+          "bounds_min": [
+            -0.29,
+            -0.425,
+            1.52
+          ],
+          "bounds_max": [
+            0.29,
+            -0.375,
+            1.7
+          ],
+          "dominant_bones": [
+            [
+              "MiningPick",
+              16.0
+            ]
+          ]
+        },
+        {
+          "vertices": 8,
+          "faces": 6,
+          "bounds_min": [
+            -0.018,
+            -0.418,
+            1.04
+          ],
+          "bounds_max": [
+            0.018,
+            -0.382,
+            1.68
+          ],
+          "dominant_bones": [
+            [
+              "MiningPick",
+              8.0
+            ]
+          ]
+        }
+      ],
+      "materials": [
+        "MiningV1_Pick_Source_Palette"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "color_layers": [
+        "Col",
+        "TeamMask"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Farmer_v3_Rig.002"
+        ]
+      ],
+      "parent": "Farmer_v3_Rig.002",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted_vertices": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_negative_ids": [
+        -7.0
+      ]
+    },
+    {
+      "name": "MiningV2_OreSack_Source",
+      "vertices": 36,
+      "triangles": 56,
+      "components": [
+        {
+          "vertices": 18,
+          "faces": 14,
+          "bounds_min": [
+            -0.23,
+            -0.54939,
+            0.85
+          ],
+          "bounds_max": [
+            0.23,
+            -0.25061,
+            1.11
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              18.0
+            ]
+          ]
+        },
+        {
+          "vertices": 6,
+          "faces": 8,
+          "bounds_min": [
+            -0.155,
+            -0.475,
+            1.055
+          ],
+          "bounds_max": [
+            -0.005,
+            -0.325,
+            1.205
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              6.0
+            ]
+          ]
+        },
+        {
+          "vertices": 6,
+          "faces": 8,
+          "bounds_min": [
+            -0.008,
+            -0.508,
+            1.062
+          ],
+          "bounds_max": [
+            0.148,
+            -0.352,
+            1.218
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              6.0
+            ]
+          ]
+        },
+        {
+          "vertices": 6,
+          "faces": 8,
+          "bounds_min": [
+            -0.07,
+            -0.39,
+            1.07
+          ],
+          "bounds_max": [
+            0.07,
+            -0.25,
+            1.21
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              6.0
+            ]
+          ]
+        }
+      ],
+      "materials": [
+        "MiningV1_OreSack_Source_Palette"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "color_layers": [
+        "Col",
+        "TeamMask"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Farmer_v3_Rig.002"
+        ]
+      ],
+      "parent": "Farmer_v3_Rig.002",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted_vertices": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_negative_ids": [
+        -9.0,
+        -8.0
+      ]
+    },
+    {
+      "name": "FarmingV1_Hoe_Source",
+      "vertices": 16,
+      "triangles": 24,
+      "components": [
+        {
+          "vertices": 8,
+          "faces": 6,
+          "bounds_min": [
+            -0.018,
+            -0.418,
+            1.04
+          ],
+          "bounds_max": [
+            0.018,
+            -0.382,
+            1.94
+          ],
+          "dominant_bones": [
+            [
+              "MiningPick",
+              8.0
+            ]
+          ]
+        },
+        {
+          "vertices": 8,
+          "faces": 6,
+          "bounds_min": [
+            -0.13,
+            -0.43,
+            1.869
+          ],
+          "bounds_max": [
+            0.13,
+            -0.19,
+            1.911
+          ],
+          "dominant_bones": [
+            [
+              "MiningPick",
+              8.0
+            ]
+          ]
+        }
+      ],
+      "materials": [
+        "FarmingV1_Hoe_Source_Palette"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "color_layers": [
+        "Col",
+        "TeamMask"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Farmer_v3_Rig.002"
+        ]
+      ],
+      "parent": "Farmer_v3_Rig.002",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted_vertices": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_negative_ids": [
+        -10.0
+      ]
+    },
+    {
+      "name": "FarmingV1_Grain_Source",
+      "vertices": 42,
+      "triangles": 60,
+      "components": [
+        {
+          "vertices": 8,
+          "faces": 6,
+          "bounds_min": [
+            -0.084,
+            -0.409,
+            1.04
+          ],
+          "bounds_max": [
+            -0.066,
+            -0.391,
+            1.28
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              8.0
+            ]
+          ]
+        },
+        {
+          "vertices": 8,
+          "faces": 6,
+          "bounds_min": [
+            -0.009,
+            -0.439,
+            1.04
+          ],
+          "bounds_max": [
+            0.009,
+            -0.421,
+            1.35
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              8.0
+            ]
+          ]
+        },
+        {
+          "vertices": 8,
+          "faces": 6,
+          "bounds_min": [
+            0.066,
+            -0.389,
+            1.04
+          ],
+          "bounds_max": [
+            0.084,
+            -0.371,
+            1.3
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              8.0
+            ]
+          ]
+        },
+        {
+          "vertices": 6,
+          "faces": 8,
+          "bounds_min": [
+            -0.115,
+            -0.427,
+            1.21
+          ],
+          "bounds_max": [
+            -0.035,
+            -0.373,
+            1.35
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              6.0
+            ]
+          ]
+        },
+        {
+          "vertices": 6,
+          "faces": 8,
+          "bounds_min": [
+            -0.04,
+            -0.457,
+            1.28
+          ],
+          "bounds_max": [
+            0.04,
+            -0.403,
+            1.42
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              6.0
+            ]
+          ]
+        },
+        {
+          "vertices": 6,
+          "faces": 8,
+          "bounds_min": [
+            0.035,
+            -0.407,
+            1.23
+          ],
+          "bounds_max": [
+            0.115,
+            -0.353,
+            1.37
+          ],
+          "dominant_bones": [
+            [
+              "BerryBasket",
+              6.0
+            ]
+          ]
+        }
+      ],
+      "materials": [
+        "FarmingV1_Grain_Source_Palette"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "color_layers": [
+        "Col",
+        "TeamMask"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Farmer_v3_Rig.002"
+        ]
+      ],
+      "parent": "Farmer_v3_Rig.002",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted_vertices": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_negative_ids": [
+        -11.0
+      ]
+    },
+    {
+      "name": "BuildingV2_Hammer_Source",
+      "vertices": 16,
+      "triangles": 24,
+      "components": [
+        {
+          "vertices": 8,
+          "faces": 6,
+          "bounds_min": [
+            -0.262,
+            -0.372,
+            1.02
+          ],
+          "bounds_max": [
+            -0.218,
+            -0.328,
+            1.34
+          ],
+          "dominant_bones": [
+            [
+              "ConstructionHammer",
+              8.0
+            ]
+          ]
+        },
+        {
+          "vertices": 8,
+          "faces": 6,
+          "bounds_min": [
+            -0.345,
+            -0.395,
+            1.295
+          ],
+          "bounds_max": [
+            -0.135,
+            -0.305,
+            1.385
+          ],
+          "dominant_bones": [
+            [
+              "ConstructionHammer",
+              8.0
+            ]
+          ]
+        }
+      ],
+      "materials": [
+        "BuildingV2_Hammer_Source_Palette"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "color_layers": [
+        "Col",
+        "TeamMask"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Farmer_v3_Rig.002"
+        ]
+      ],
+      "parent": "Farmer_v3_Rig.002",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "unweighted_vertices": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_negative_ids": [
+        -12.0
+      ]
+    }
+  ],
+  "rig": {
+    "name": "Farmer_v3_Rig.002",
+    "bones": 68,
+    "deform_bones": 68,
+    "bone_names": [
+      "mixamorig:Hips",
+      "mixamorig:LeftUpLeg",
+      "mixamorig:LeftLeg",
+      "mixamorig:LeftFoot",
+      "mixamorig:LeftToeBase",
+      "mixamorig:LeftToe_End",
+      "mixamorig:RightUpLeg",
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot",
+      "mixamorig:RightToeBase",
+      "mixamorig:RightToe_End",
+      "mixamorig:Spine",
+      "mixamorig:Spine1",
+      "mixamorig:Spine2",
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandIndex2",
+      "mixamorig:LeftHandIndex3",
+      "mixamorig:LeftHandIndex4",
+      "mixamorig:LeftHandMiddle1",
+      "mixamorig:LeftHandMiddle2",
+      "mixamorig:LeftHandMiddle3",
+      "mixamorig:LeftHandMiddle4",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandPinky2",
+      "mixamorig:LeftHandPinky3",
+      "mixamorig:LeftHandPinky4",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandRing2",
+      "mixamorig:LeftHandRing3",
+      "mixamorig:LeftHandRing4",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandThumb2",
+      "mixamorig:LeftHandThumb3",
+      "mixamorig:LeftHandThumb4",
+      "mixamorig:Neck",
+      "mixamorig:Head",
+      "mixamorig:HeadTop_End",
+      "mixamorig:RightShoulder",
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand",
+      "mixamorig:RightHandIndex1",
+      "mixamorig:RightHandIndex2",
+      "mixamorig:RightHandIndex3",
+      "mixamorig:RightHandIndex4",
+      "mixamorig:RightHandMiddle1",
+      "mixamorig:RightHandMiddle2",
+      "mixamorig:RightHandMiddle3",
+      "mixamorig:RightHandMiddle4",
+      "mixamorig:RightHandPinky1",
+      "mixamorig:RightHandPinky2",
+      "mixamorig:RightHandPinky3",
+      "mixamorig:RightHandPinky4",
+      "mixamorig:RightHandRing1",
+      "mixamorig:RightHandRing2",
+      "mixamorig:RightHandRing3",
+      "mixamorig:RightHandRing4",
+      "mixamorig:RightHandThumb1",
+      "mixamorig:RightHandThumb2",
+      "mixamorig:RightHandThumb3",
+      "mixamorig:RightHandThumb4",
+      "BerryBasket",
+      "MiningPick",
+      "ConstructionHammer"
+    ]
+  },
+  "actions": [
+    {
+      "name": "BuildingV2_berry_pick",
+      "frame_range": [
+        1.0,
+        49.0
+      ]
+    },
+    {
+      "name": "BuildingV2_build",
+      "frame_range": [
+        1.0,
+        25.0
+      ]
+    },
+    {
+      "name": "BuildingV2_carry_berry_idle",
+      "frame_range": [
+        1.0,
+        29.0
+      ]
+    },
+    {
+      "name": "BuildingV2_carry_berry_walk",
+      "frame_range": [
+        1.0,
+        29.0
+      ]
+    },
+    {
+      "name": "BuildingV2_carry_wood_idle",
+      "frame_range": [
+        1.0,
+        29.0
+      ]
+    },
+    {
+      "name": "BuildingV2_carry_wood_walk",
+      "frame_range": [
+        1.0,
+        29.0
+      ]
+    },
+    {
+      "name": "BuildingV2_chop",
+      "frame_range": [
+        1.0,
+        241.0
+      ]
+    },
+    {
+      "name": "BuildingV2_farm",
+      "frame_range": [
+        1.0,
+        37.0
+      ]
+    },
+    {
+      "name": "BuildingV2_idle",
+      "frame_range": [
+        1.0,
+        369.0
+      ]
+    },
+    {
+      "name": "BuildingV2_mine",
+      "frame_range": [
+        1.0,
+        25.0
+      ]
+    },
+    {
+      "name": "BuildingV2_run",
+      "frame_range": [
+        1.0,
+        31.0
+      ]
+    },
+    {
+      "name": "BuildingV2_walk",
+      "frame_range": [
+        1.0,
+        57.0
+      ]
+    }
+  ],
+  "runtime": [
+    {
+      "lod": 0,
+      "matches_building_v2": true,
+      "meshes": 1,
+      "primitives": 1,
+      "skins": 0,
+      "animations": 0
+    },
+    {
+      "lod": 1,
+      "matches_building_v2": true,
+      "meshes": 1,
+      "primitives": 1,
+      "skins": 0,
+      "animations": 0
+    },
+    {
+      "lod": 2,
+      "matches_building_v2": true,
+      "meshes": 1,
+      "primitives": 1,
+      "skins": 0,
+      "animations": 0
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "unit_type": "knight",
+  "display_name": "Kỵ Sĩ",
+  "age": "castle",
+  "armor_class": "cavalry",
+  "max_hp": 100,
+  "damage": 10,
+  "armor": 3,
+  "attack_range": 1.0,
+  "speed": 2.7,
+  "cooldown": 2.0,
+  "line_of_sight": 8.0,
+  "damage_bonus": {},
+  "cost": { "food": 60, "wood": 0, "gold": 75, "stone": 0 },
+  "train_time": 30,
+  "population": 1,
+  "carry_capacity": 0,
+  "can_attack": true,
+  "is_gatherer": false,
+  "collision_radius": 0.6,
+  "collision_height": 1.9,
+  "icon": "res://assets/ui/icons/knight.png",
+  "glb_paths": {
+    "lod0": "res://assets/units/knight/knight_lod0.glb",
+    "lod1": "res://assets/units/knight/knight_lod1.glb",
+    "lod2": "res://assets/units/knight/knight_lod2.glb"
+  },
+  "scene_path": "res://scenes/units/knight.tscn",
+  "animations": {
+    "anim_idle": { "fps": 24, "loop": true },
+    "anim_walk": { "fps": 24, "loop": true },
+    "anim_attack": { "fps": 24, "loop": false, "impact_frame": 12 },
+    "anim_death": { "fps": 24, "loop": false }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "draw_calls_p50": 118.0,
+  "emit_avg_ms": 0.413975,
+  "fps": 931.288452023195,
+  "frame_p50_ms": 1.022,
+  "frame_p99_ms": 2.112,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "gpu_p50_ms": 0.847000002861023,
+  "gpu_p99_ms": 0.857999980449677,
+  "msaa": 2,
+  "options": {
+    "distance": "70",
+    "measure": "10",
+    "out": "D:/APP/GAME1/docs/performance-audit-2026-10-30/controlled-1080-reference.json",
+    "quality": "2",
+    "reference": true
+  },
+  "process_p50_ms": 2.947,
+  "render_cpu_p50_ms": 0.170000001788139,
+  "render_scale": 1.0,
+  "resources": 2867,
+  "tick_avg_ms": 0.36977,
+  "units": 6,
+  "viewport": "(1920.0, 1080.0)"
+}

@@ -1,0 +1,35 @@
+{
+  "unit_type": "battering_ram",
+  "display_name": "Xe Phá Thành",
+  "age": "castle",
+  "armor_class": "siege",
+  "max_hp": 175,
+  "damage": 2,
+  "armor": 7,
+  "attack_range": 1.0,
+  "speed": 1.0,
+  "cooldown": 5.0,
+  "line_of_sight": 6.0,
+  "damage_bonus": { "building": 38 },
+  "cost": { "food": 0, "wood": 160, "gold": 0, "stone": 0 },
+  "train_time": 36,
+  "population": 1,
+  "carry_capacity": 0,
+  "can_attack": true,
+  "is_gatherer": false,
+  "collision_radius": 0.9,
+  "collision_height": 2.0,
+  "icon": "res://assets/ui/icons/battering_ram.png",
+  "glb_paths": {
+    "lod0": "res://assets/units/battering_ram/battering_ram_lod0.glb",
+    "lod1": "res://assets/units/battering_ram/battering_ram_lod1.glb",
+    "lod2": "res://assets/units/battering_ram/battering_ram_lod2.glb"
+  },
+  "scene_path": "res://scenes/units/battering_ram.tscn",
+  "animations": {
+    "anim_idle": { "fps": 24, "loop": true },
+    "anim_walk": { "fps": 24, "loop": true },
+    "anim_attack": { "fps": 24, "loop": false, "impact_frame": 12 },
+    "anim_death": { "fps": 24, "loop": false }
+  }
+}

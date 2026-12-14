@@ -280,7 +280,7 @@ UI được xây dựng hoàn toàn bằng Godot 4 `CanvasLayer` + `Control` nod
 
 #### Acceptance Criteria
 
-1. THE Menu_Layer SHALL hiển thị Game Setup Screen với các tùy chọn sau, mỗi tùy chọn dùng dropdown hoặc radio button: Map Size (512×512 / 1024×1024 / 1536×1536 / 2048×2048), Độ Khó AI (Dễ / Thường / Khó), Civilization (danh sách từ data config), Win Condition (Tiêu Diệt / Wonder Race / Relics), Map Seed (text field số nguyên, hoặc nút "Ngẫu Nhiên").
+1. THE Menu_Layer SHALL hiển thị Game Setup Screen với các tùy chọn sau, mỗi tùy chọn dùng dropdown hoặc radio button: Map Size (512×512 / 1024×1024 / 1536×1536 / 2048×2048 / 2560×2560 / 3072×3072 / 4096×4096), Độ Khó AI (Dễ / Thường / Khó), Civilization (danh sách từ data config), Win Condition (Tiêu Diệt / Wonder Race / Relics), Map Seed (text field số nguyên, hoặc nút "Ngẫu Nhiên").
 2. THE Game Setup Screen SHALL hiển thị tóm tắt thông tin Civilization đang chọn ở panel bên phải: tên, mô tả ngắn, và các bonus/đặc điểm đặc trưng.
 3. WHEN người chơi nhấp nút "Bắt Đầu", THE Menu_Layer SHALL đọc toàn bộ tham số cấu hình, gọi `SimulationManager` khởi tạo ván game mới với các tham số đó, và chuyển sang HUD_Layer trong 0.5 giây.
 4. IF người chơi chọn Win Condition là Wonder Race hoặc Relics, THE Game Setup Screen SHALL hiển thị thêm trường cấu hình tương ứng: thời gian giữ Wonder (phút, mặc định 10) hoặc số Relic cần kiểm soát (1–9, mặc định 5).

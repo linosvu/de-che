@@ -1,0 +1,1068 @@
+extends Node3D
+## Áp SimulationDiffProxy vào scene. Chỉ đọc state, không bao giờ ghi vị trí gameplay.
+## Unit: MultiMeshInstance3D theo (unit_type, player_id) — ~3000 unit không tạo Node/Area/Anim.
+## Tài nguyên: MultiMesh theo type(+sector) — không Area3D/NavObstacle/Node mỗi cây (DINO-style).
+## Chọn unit/resource bằng chiếu màn hình. Ring/HP chỉ cho unit đang chọn/mark (≤40).
+
+const _UnitRenderBuffer = preload("res://nodes/UnitRenderBuffer.cs")
+const _UnitRenderRegistry = preload("res://nodes/UnitRenderRegistry.cs")
+const _UnitVisualCatalog = preload("res://nodes/visuals/UnitVisualCatalog.gd")
+var _render_registry = _UnitRenderRegistry.new()
+var _visual_catalog = _UnitVisualCatalog.new()
+var _farmer_lod := 0
+var _lod_elapsed := 0.0
+var _crowd_time := 0.0
+## Read at batch creation; useful for controlled A/B performance checks.
+@export var use_farmer_visual := true
+
+const TEAM_COLORS := {
+	1: Color(0.2, 0.45, 0.95), 2: Color(0.9, 0.25, 0.2), 3: Color(0.25, 0.7, 0.3), 4: Color(0.95, 0.8, 0.2),
+	5: Color(0.3, 0.8, 0.85), 6: Color(0.75, 0.35, 0.85), 7: Color(0.6, 0.6, 0.6), 8: Color(0.95, 0.55, 0.2),
+}
+const BASE_TICK_SECONDS := 0.05
+const CAPSULE_RADIUS := 0.4
+const CAPSULE_HEIGHT := 1.75
+const LAYER_BUILDINGS := 2
+const PICK_PIXEL_THRESHOLD := 28.0
+const OVERLAY_CAP := 40
+const BUILDING_SIZE := {
+	"town_center": Vector3(8, 4, 8),
+	"barracks": Vector3(6, 3, 6),
+	"house": Vector3(4, 2.5, 4),
+	"farm": Vector3(6, 0.6, 6),
+	"lumber_camp": Vector3(4, 2.5, 4),
+	"mining_camp": Vector3(4, 2.5, 4),
+	"archery_range": Vector3(6, 3, 6),
+	"stable": Vector3(6, 2.4, 6),
+	"siege_workshop": Vector3(6, 3.2, 6),
+	"castle": Vector3(8, 8, 8),
+	"monastery": Vector3(6, 3.2, 6),
+	"university": Vector3(6, 3.8, 6),
+	"watch_tower": Vector3(2, 5.0, 2),
+	"blacksmith": Vector3(6, 3.5, 6),
+	"mill": Vector3(4, 3.0, 4),
+	"market": Vector3(6, 3.5, 6),
+	"wonder": Vector3(10, 10, 10),
+	"palisade_wall": Vector3(2, 2.5, 2),
+	"stone_wall": Vector3(2, 3.5, 2),
+	"gate": Vector3(8, 4, 2),
+}
+
+const RESOURCE_COLOR := {
+	"wood": Color(0.18, 0.45, 0.16),
+	"food": Color(0.55, 0.32, 0.16),
+	"gold": Color(0.85, 0.72, 0.2),
+	"stone": Color(0.55, 0.55, 0.58),
+	"relic": Color(0.75, 0.55, 0.95),
+}
+## Sector MultiMesh: mỗi ô 64 wu một batch — frustum cull theo sector khi camera xa.
+const RESOURCE_SECTOR := 64.0
+const RESOURCE_SPAWN_PER_FRAME := 256
+const RESOURCE_PICK_THRESHOLD := 36.0
+
+## unit_id -> { key, index } trong MultiMesh batch
+var _slots: Dictionary = {}
+## batch_key -> { mmi, mm, ids: Array[int], count: int }
+var _batches: Dictionary = {}
+## resource_id -> { type, position, amount, footprint_x, footprint_z }
+var _resources: Dictionary = {}
+## resource_id -> { key, index }
+var _res_slots: Dictionary = {}
+## batch_key -> { crown_mmi, crown_mm, trunk_mmi, trunk_mm, ids, count }
+var _res_batches: Dictionary = {}
+var _res_pending: Array = []
+var _res_pending_head := 0
+var _res_marker_version := 0
+var _res_marker_cache: Array[Dictionary] = []
+var _res_marker_cache_version := -1
+var _res_mark_ring: MeshInstance3D
+var _buildings: Dictionary = {}  # building_id -> Node3D
+var _overlays: Dictionary = {}   # unit_id -> Node3D (ring + HpBar)
+var _marked_kind := ""
+var _marked_id := -1
+var _marked_ring: MeshInstance3D
+var _info: Dictionary = {}       # static owner index; live UI metadata is queried from the registry
+var _prev_pos: Dictionary = {}   # unit_id -> Vector3
+var _next_pos: Dictionary = {}   # unit_id -> Vector3
+var _facing: Dictionary = {}     # unit_id -> float
+var _scale_of: Dictionary = {}   # unit_id -> Vector3
+var _since_tick := 0.0
+var _tick_interval := BASE_TICK_SECONDS
+var _materials: Dictionary = {}
+var _res_materials: Dictionary = {}
+var _capsule := CapsuleMesh.new()
+var _trunk_mesh := CylinderMesh.new()
+var _crown_mesh := SphereMesh.new()
+var _bark_material := StandardMaterial3D.new()
+var _ring_mesh := TorusMesh.new()
+var _ring_material := StandardMaterial3D.new()
+var _hp_mesh := BoxMesh.new()
+var _hp_material := StandardMaterial3D.new()
+var _batch_root: Node3D
+var _res_batch_root: Node3D
+var _overlay_root: Node3D
+
+
+func _ready() -> void:
+	_capsule.radius = CAPSULE_RADIUS
+	_capsule.height = CAPSULE_HEIGHT
+	_capsule.radial_segments = 12
+	_capsule.rings = 4
+	_trunk_mesh.top_radius = 0.12
+	_trunk_mesh.bottom_radius = 0.16
+	_trunk_mesh.height = 1.1
+	_trunk_mesh.radial_segments = 8
+	_trunk_mesh.rings = 1
+	_crown_mesh.radius = 0.7
+	_crown_mesh.height = 1.3
+	_crown_mesh.radial_segments = 10
+	_crown_mesh.rings = 4
+	_bark_material.albedo_color = Color(0.35, 0.22, 0.1)
+	_ring_mesh.inner_radius = 0.55
+	_ring_mesh.outer_radius = 0.68
+	_ring_mesh.rings = 24
+	_ring_mesh.ring_segments = 4
+	_ring_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_ring_material.albedo_color = Color(0.3, 1.0, 0.4)
+	_hp_mesh.size = Vector3(0.7, 0.08, 0.08)
+	_hp_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_hp_material.albedo_color = Color(0.85, 0.2, 0.15)
+	_batch_root = Node3D.new()
+	_batch_root.name = "UnitBatches"
+	add_child(_batch_root)
+	_res_batch_root = Node3D.new()
+	_res_batch_root.name = "ResourceBatches"
+	add_child(_res_batch_root)
+	_overlay_root = Node3D.new()
+	_overlay_root.name = "UnitOverlays"
+	add_child(_overlay_root)
+	_res_mark_ring = _make_ring(1.15)
+	_res_mark_ring.name = "ResourceMark"
+	add_child(_res_mark_ring)
+	SimulationManager.tick_completed.connect(_on_tick_completed)
+	SimulationManager.game_initialized.connect(_on_game_initialized)
+	SelectionManager.selection_changed.connect(_on_selection_changed)
+
+
+func resource_render_count() -> int:
+	return _res_slots.size()
+
+
+func pending_resource_count() -> int:
+	return _res_pending.size() - _res_pending_head
+
+
+func team_colors() -> Dictionary:
+	return TEAM_COLORS
+
+
+func unit_count() -> int:
+	return _slots.size()
+
+
+func unit_ids() -> Array:
+	return _slots.keys()
+
+
+func iter_unit_ids() -> Array:
+	return _slots.keys()
+
+
+## [PackedInt32Array p1, PackedInt32Array p2] — Benchmark random mode.
+func get_unit_ids_by_player() -> Array:
+	var p1 := PackedInt32Array()
+	var p2 := PackedInt32Array()
+	for id in _info:
+		var pid := int(_info[id].get("player_id", 0))
+		if pid == 1:
+			p1.append(id)
+		elif pid == 2:
+			p2.append(id)
+	if p1.is_empty() and p2.is_empty() and SimulationManager.has_method("get_unit_ids_by_player"):
+		return SimulationManager.get_unit_ids_by_player()
+	return [p1, p2]
+
+
+func get_unit_info(unit_id: int) -> Dictionary:
+	return _render_registry.unit_info(unit_id)
+
+
+func minimap_units() -> Dictionary:
+	var t := clampf(_since_tick / _tick_interval, 0.0, 1.0)
+	return _render_registry.minimap_units(t)
+
+
+func minimap_lines(projection: Transform2D, half: float, radius: float) -> Dictionary:
+	var t := clampf(_since_tick / _tick_interval, 0.0, 1.0)
+	return _render_registry.minimap_lines(t, projection, half, radius)
+
+
+## Vị trí đang hiển thị (đã nội suy), dùng cho chọn bằng khung trên màn hình.
+func get_visual_position(unit_id: int) -> Vector3:
+	if not _prev_pos.has(unit_id) or not _next_pos.has(unit_id):
+		return Vector3.INF
+	var t := clampf(_since_tick / _tick_interval, 0.0, 1.0) if _tick_interval > 0.0 else 1.0
+	return _prev_pos[unit_id].lerp(_next_pos[unit_id], t)
+
+
+## Chiếu unit lên màn hình, chọn gần con trỏ nhất trong ngưỡng pixel.
+func pick_nearest_unit(camera: Camera3D, screen_pos: Vector2, threshold_px: float = PICK_PIXEL_THRESHOLD) -> int:
+	return pick_unit_at_screen(camera, screen_pos, threshold_px)
+
+
+func pick_unit_at_screen(camera: Camera3D, screen_pos: Vector2, threshold_px: float = PICK_PIXEL_THRESHOLD) -> int:
+	if camera == null:
+		return -1
+	var best_id := -1
+	var best_d2 := threshold_px * threshold_px
+	var t := clampf(_since_tick / _tick_interval, 0.0, 1.0) if _tick_interval > 0.0 else 1.0
+	for id in _slots:
+		var world: Vector3 = _prev_pos[id].lerp(_next_pos[id], t) + Vector3.UP * 0.9
+		if camera.is_position_behind(world):
+			continue
+		var d2 := screen_pos.distance_squared_to(camera.unproject_position(world))
+		if d2 < best_d2:
+			best_d2 = d2
+			best_id = id
+	return best_id
+
+
+func _on_game_initialized() -> void:
+	_clear_units()
+	_clear_resources()
+	_marked_kind = ""
+	_marked_id = -1
+	_marked_ring = null
+	_res_mark_ring.visible = false
+	for id in _buildings:
+		_buildings[id].queue_free()
+	_buildings.clear()
+
+
+func _clear_resources() -> void:
+	_res_marker_version += 1
+	_res_pending.clear()
+	_res_pending_head = 0
+	for key in _res_batches:
+		var batch: Dictionary = _res_batches[key]
+		batch["crown_mmi"].queue_free()
+		if batch.get("trunk_mmi") != null:
+			batch["trunk_mmi"].queue_free()
+	_res_batches.clear()
+	_res_slots.clear()
+	_resources.clear()
+
+
+func _clear_units() -> void:
+	_render_registry.clear()
+	for id in _overlays:
+		_overlays[id].queue_free()
+	_overlays.clear()
+	for key in _batches:
+		var batch: Dictionary = _batches[key]
+		batch["mmi"].queue_free()
+	_batches.clear()
+	_slots.clear()
+	_info.clear()
+	_prev_pos.clear()
+	_next_pos.clear()
+	_facing.clear()
+	_scale_of.clear()
+
+
+func _on_selection_changed(ids: PackedInt32Array) -> void:
+	_sync_overlays(ids)
+
+
+func _sync_overlays(selected: PackedInt32Array) -> void:
+	var keep: Dictionary = {}
+	var n := 0
+	for id in selected:
+		if n >= OVERLAY_CAP:
+			break
+		if not _slots.has(id):
+			continue
+		keep[id] = true
+		n += 1
+		_ensure_overlay(id)
+		_refresh_overlay_hp(id)
+	if _marked_kind == "unit" and _slots.has(_marked_id):
+		keep[_marked_id] = true
+		_ensure_overlay(_marked_id)
+	for id in _overlays.keys():
+		if not keep.has(id):
+			_overlays[id].queue_free()
+			_overlays.erase(id)
+		else:
+			var ring: MeshInstance3D = _overlays[id].get_node("SelectionIndicator")
+			ring.visible = selected.has(id) or (_marked_kind == "unit" and id == _marked_id)
+
+
+func _ensure_overlay(unit_id: int) -> void:
+	if _overlays.has(unit_id):
+		return
+	var root := Node3D.new()
+	root.name = "UnitOverlay_%d" % unit_id
+	root.position = get_visual_position(unit_id)
+	var ring := MeshInstance3D.new()
+	ring.name = "SelectionIndicator"
+	ring.mesh = _ring_mesh
+	ring.material_override = _ring_material
+	ring.position.y = 0.05
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ring.visible = true
+	root.add_child(ring)
+	var hp := MeshInstance3D.new()
+	hp.name = "HpBar"
+	hp.mesh = _hp_mesh
+	hp.position = Vector3(0, CAPSULE_HEIGHT + 0.25, 0)
+	hp.material_override = _hp_material
+	hp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hp.visible = false
+	root.add_child(hp)
+	_overlay_root.add_child(root)
+	_overlays[unit_id] = root
+	_refresh_overlay_hp(unit_id)
+
+
+func _refresh_overlay_hp(unit_id: int) -> void:
+	var root: Node3D = _overlays.get(unit_id)
+	if root == null:
+		return
+	var unit: Dictionary = get_unit_info(unit_id)
+	var bar: MeshInstance3D = root.get_node("HpBar")
+	if int(unit.get("max_hp", 0)) <= 0:
+		bar.visible = false
+		return
+	var ratio := clampf(float(unit["current_hp"]) / float(unit["max_hp"]), 0.0, 1.0)
+	bar.visible = ratio < 0.999
+	bar.scale.x = maxf(ratio, 0.05)
+
+
+func _on_tick_completed(diff) -> void:
+	_since_tick = 0.0
+	var speed: float = diff.game_speed_multiplier
+	_tick_interval = BASE_TICK_SECONDS / speed if speed > 0.0 else INF
+
+	for batch: Dictionary in _batches.values():
+		batch["buffer"].begin_tick(batch["count"])
+	for id in _next_pos:
+		_prev_pos[id] = _next_pos[id]
+
+	_render_registry.apply_diff(diff)
+	var full_ids: PackedInt32Array = diff.updated_unit_ids
+	var full_positions: PackedVector3Array = diff.updated_positions
+	var full_facings: PackedFloat32Array = diff.updated_facings
+	for i in full_ids.size():
+		var id := full_ids[i]
+		var pos := full_positions[i]
+		if not _slots.has(id):
+			var unit: Dictionary = _render_registry.unit_info(id)
+			_prev_pos[id] = pos
+			_register_unit(unit)
+			_info[id] = {"player_id": int(unit["player_id"])}
+		_next_pos[id] = pos
+		_facing[id] = full_facings[i]
+		if _overlays.has(id):
+			_refresh_overlay_hp(id)
+	for id in _render_registry.rebatch_ids:
+		var unit: Dictionary = _render_registry.unit_info(id)
+		_maybe_rebatch(unit)
+		_info[id] = {"player_id": int(unit["player_id"])}
+
+	var moved_ids: PackedInt32Array = diff.moved_unit_ids
+	var moved_positions: PackedVector3Array = diff.moved_positions
+	var moved_facings: PackedFloat32Array = diff.moved_facings
+	for i in moved_ids.size():
+		var id := moved_ids[i]
+		if not _slots.has(id):
+			continue
+		_next_pos[id] = moved_positions[i]
+		_facing[id] = moved_facings[i]
+
+	_sync_resources(diff)
+	_sync_buildings(diff)
+
+	for id in diff.removed_unit_ids:
+		_drop_mark("unit", int(id))
+		_unregister_unit(int(id))
+
+
+func _process(delta: float) -> void:
+	_flush_pending_resources()
+	_crowd_time += delta * SimulationManager.game_speed_multiplier
+	_visual_catalog.set_time(_crowd_time)
+	_lod_elapsed += delta
+	if _lod_elapsed >= 0.25:
+		_lod_elapsed = 0.0
+		_update_farmer_lod()
+	_since_tick += delta
+	var t := clampf(_since_tick / _tick_interval, 0.0, 1.0)
+	for batch: Dictionary in _batches.values():
+		batch["buffer"].render(batch["mm"], batch["count"], t)
+	for id in _overlays:
+		_overlays[id].position = get_visual_position(id)
+
+
+func _update_farmer_lod() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var forward := -camera.global_basis.z
+	if forward.y >= -0.01:
+		return
+	# Sample projected unit height at camera's ground focus. O(batches), not O(units).
+	var focus := camera.global_position + forward * (-camera.global_position.y / forward.y)
+	var pixels := camera.unproject_position(focus).distance_to(camera.unproject_position(focus + Vector3.UP * CAPSULE_HEIGHT))
+	# unproject_position returns stretched UI coordinates, not physical render pixels.
+	var logical_height := get_viewport().get_visible_rect().size.y
+	if logical_height > 0.0:
+		pixels *= get_viewport().get_texture().get_height() / logical_height
+	var next_lod := _farmer_lod
+	match _farmer_lod:
+		0:
+			if pixels < 48.0: next_lod = 1 if pixels >= 20.0 else 2
+		1:
+			if pixels > 56.0: next_lod = 0
+			elif pixels < 20.0: next_lod = 2
+		2:
+			if pixels > 56.0: next_lod = 0
+			elif pixels > 26.0: next_lod = 1
+	if next_lod == _farmer_lod:
+		return
+	_farmer_lod = next_lod
+	for batch: Dictionary in _batches.values():
+		if batch.get("farmer", false):
+			batch["mm"].mesh = _visual_catalog.farmer_meshes[_farmer_lod]
+
+
+func _batch_key(unit_type: String, player_id: int) -> String:
+	return "%s:%d" % [unit_type, player_id]
+
+
+func _ensure_batch(unit_type: String, player_id: int) -> Dictionary:
+	var key := _batch_key(unit_type, player_id)
+	if _batches.has(key):
+		return _batches[key]
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	var farmer := use_farmer_visual and unit_type == "villager"
+	mm.use_custom_data = farmer
+	mm.mesh = _visual_catalog.farmer_meshes[_farmer_lod] if farmer else _capsule
+	mm.instance_count = 0
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = "Batch_%s" % key.replace(":", "_")
+	mmi.multimesh = mm
+	mmi.material_override = _visual_catalog.farmer_material(player_id, TEAM_COLORS.get(player_id, Color.GRAY)) if farmer else _team_material(player_id)
+	if farmer:
+		mmi.extra_cull_margin = 0.65
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	_batch_root.add_child(mmi)
+	var buffer = _UnitRenderBuffer.new()
+	buffer.configure(0.0 if farmer else CAPSULE_HEIGHT * 0.5, farmer)
+	var batch := {"key": key, "mmi": mmi, "mm": mm, "buffer": buffer, "farmer": farmer, "ids": [], "count": 0}
+	_batches[key] = batch
+	return batch
+
+
+func _register_unit(unit: Dictionary) -> void:
+	var id: int = unit["unit_id"]
+	var unit_type := str(unit["unit_type"])
+	var player_id: int = unit["player_id"]
+	var scale := _unit_scale(unit_type)
+	_scale_of[id] = scale
+	_facing[id] = float(unit.get("facing_y", 0.0))
+	var batch := _ensure_batch(unit_type, player_id)
+	var index: int = batch["count"]
+	batch["count"] = index + 1
+	batch["ids"].append(id)
+	var mm: MultiMesh = batch["mm"]
+	_ensure_multimesh_capacity(mm, batch["count"])
+	mm.visible_instance_count = batch["count"]
+	_slots[id] = {"key": batch["key"], "index": index}
+	_render_registry.register_slot(id, batch["buffer"], index, scale)
+	_write_instance_transform(id, unit["position"], _facing[id], true)
+
+
+func _maybe_rebatch(unit: Dictionary) -> void:
+	var id: int = unit["unit_id"]
+	var unit_type := str(unit["unit_type"])
+	var player_id: int = unit["player_id"]
+	var key := _batch_key(unit_type, player_id)
+	var slot: Dictionary = _slots[id]
+	_scale_of[id] = _unit_scale(unit_type)
+	if str(slot["key"]) == key:
+		return
+	var pos: Vector3 = _next_pos.get(id, unit["position"])
+	var facing: float = _facing.get(id, float(unit.get("facing_y", 0.0)))
+	_remove_from_batch(id)
+	_register_unit(unit)
+	_prev_pos[id] = _prev_pos.get(id, pos)
+	_next_pos[id] = pos
+	_facing[id] = facing
+	_write_instance_transform(id, _prev_pos[id], facing, true)
+	_write_instance_transform(id, pos, facing)
+
+
+func _unregister_unit(unit_id: int) -> void:
+	_render_registry.forget_unit(unit_id)
+	if _overlays.has(unit_id):
+		_overlays[unit_id].queue_free()
+		_overlays.erase(unit_id)
+	if _slots.has(unit_id):
+		_remove_from_batch(unit_id)
+	_info.erase(unit_id)
+	_prev_pos.erase(unit_id)
+	_next_pos.erase(unit_id)
+	_facing.erase(unit_id)
+	_scale_of.erase(unit_id)
+
+
+func _remove_from_batch(unit_id: int) -> void:
+	var slot: Dictionary = _slots[unit_id]
+	_render_registry.remove_slot(unit_id)
+	var key: String = slot["key"]
+	var index: int = slot["index"]
+	var batch: Dictionary = _batches[key]
+	var last: int = batch["count"] - 1
+	batch["buffer"].remove_swap(index, last)
+	var mm: MultiMesh = batch["mm"]
+	var ids: Array = batch["ids"]
+	if index != last:
+		var last_id: int = ids[last]
+		mm.set_instance_transform(index, mm.get_instance_transform(last))
+		ids[index] = last_id
+		_slots[last_id]["index"] = index
+		_render_registry.move_slot(last_id, index)
+	ids.pop_back()
+	batch["count"] = last
+	mm.visible_instance_count = last
+	_slots.erase(unit_id)
+	if last == 0:
+		batch["mmi"].queue_free()
+		_batches.erase(key)
+
+
+func _write_instance_transform(unit_id: int, pos: Vector3, facing: float, reset: bool = false) -> void:
+	var slot: Dictionary = _slots.get(unit_id)
+	if slot == null:
+		return
+	var batch: Dictionary = _batches.get(slot["key"])
+	if batch == null:
+		return
+	var scale: Vector3 = _scale_of.get(unit_id, Vector3.ONE)
+	batch["buffer"].set_target(slot["index"], pos, facing, scale, reset)
+
+
+func _unit_scale(unit_type: String) -> Vector3:
+	match unit_type:
+		"militiaman":
+			return Vector3(1.12, 1.05, 1.12)
+		"man_at_arms":
+			return Vector3(1.2, 1.12, 1.2)
+		"long_swordsman":
+			return Vector3(1.28, 1.2, 1.28)
+		"champion":
+			return Vector3(1.35, 1.28, 1.35)
+		"spearman":
+			return Vector3(0.92, 1.18, 0.92)
+		"archer":
+			return Vector3(0.82, 1.0, 0.82)
+		"crossbowman":
+			return Vector3(0.86, 1.05, 0.86)
+		"scout_cavalry":
+			return Vector3(1.45, 0.72, 1.15)
+		"knight":
+			return Vector3(1.75, 0.95, 1.4)
+		"paladin":
+			return Vector3(1.9, 1.05, 1.55)
+		"heavy_cavalry_archer":
+			return Vector3(1.55, 0.85, 1.25)
+		"battering_ram":
+			return Vector3(2.4, 0.85, 1.6)
+		"trebuchet":
+			return Vector3(2.8, 1.4, 2.2)
+		_:
+			return Vector3.ONE
+
+
+func get_resource_position(resource_id: int) -> Vector3:
+	var info: Dictionary = _resources.get(resource_id, {})
+	return info.get("position", Vector3.INF) if not info.is_empty() else Vector3.INF
+
+
+func pick_nearest_resource(camera: Camera3D, screen_pos: Vector2, threshold_px: float = RESOURCE_PICK_THRESHOLD) -> int:
+	if camera == null:
+		return -1
+	var best_id := -1
+	var best_d2 := threshold_px * threshold_px
+	for id in _resources:
+		var info: Dictionary = _resources[id]
+		var world: Vector3 = info["position"] + Vector3.UP * 1.0
+		if camera.is_position_behind(world):
+			continue
+		var d2 := screen_pos.distance_squared_to(camera.unproject_position(world))
+		if d2 < best_d2:
+			best_d2 = d2
+			best_id = id
+	return best_id
+
+
+func _sync_resources(diff) -> void:
+	# Chỉ bump version khi layout minimap đổi (thêm/xóa/đổi chỗ/type).
+	# Gather chỉ sửa amount mỗi tick — nếu bump thì bake khối ô đắt → FPS tụt khi dân làm việc.
+	var layout_changed := false
+	for resource in diff.updated_resources:
+		var id: int = resource["resource_id"]
+		var entry := {
+			"type": str(resource["type"]),
+			"position": resource["position"] as Vector3,
+			"amount": int(resource["amount"]),
+			"footprint_x": float(resource.get("footprint_x", 1.0)),
+			"footprint_z": float(resource.get("footprint_z", 1.0)),
+		}
+		if _res_slots.has(id):
+			var prev: Dictionary = _resources.get(id, {})
+			_resources[id] = entry
+			_write_resource_transform(id)
+			if _marked_kind == "resource" and _marked_id == id:
+				_res_mark_ring.position = entry["position"]
+			if str(prev.get("type", "")) != entry["type"] \
+					or prev.get("position", Vector3.INF) != entry["position"]:
+				layout_changed = true
+		elif _resources.has(id):
+			# Đang xếp hàng spawn — cập nhật payload.
+			var prev_pending: Dictionary = _resources[id]
+			_resources[id] = entry
+			if str(prev_pending.get("type", "")) != entry["type"] \
+					or prev_pending.get("position", Vector3.INF) != entry["position"]:
+				layout_changed = true
+		else:
+			_resources[id] = entry
+			_res_pending.append(id)
+			layout_changed = true
+	for id in diff.removed_resource_ids:
+		_drop_mark("resource", int(id))
+		_unregister_resource(int(id))
+		layout_changed = true
+	if layout_changed:
+		_res_marker_version += 1
+
+
+func _flush_pending_resources() -> void:
+	var n := mini(RESOURCE_SPAWN_PER_FRAME, _res_pending.size() - _res_pending_head)
+	for _i in n:
+		var id: int = _res_pending[_res_pending_head]
+		_res_pending_head += 1
+		if not _resources.has(id) or _res_slots.has(id):
+			continue
+		_register_resource(id)
+	if _res_pending_head == _res_pending.size():
+		_res_pending.clear()
+		_res_pending_head = 0
+
+
+func _resource_batch_key(kind: String, pos: Vector3) -> String:
+	var sx := int(floor(pos.x / RESOURCE_SECTOR))
+	var sz := int(floor(pos.z / RESOURCE_SECTOR))
+	return "%s:%d:%d" % [kind, sx, sz]
+
+
+func _ensure_resource_batch(kind: String, pos: Vector3) -> Dictionary:
+	var key := _resource_batch_key(kind, pos)
+	if _res_batches.has(key):
+		return _res_batches[key]
+	var crown_mm := MultiMesh.new()
+	crown_mm.transform_format = MultiMesh.TRANSFORM_3D
+	crown_mm.mesh = _crown_mesh
+	crown_mm.instance_count = 0
+	var crown_mmi := MultiMeshInstance3D.new()
+	crown_mmi.name = "ResCrown_%s" % key.replace(":", "_")
+	crown_mmi.multimesh = crown_mm
+	crown_mmi.material_override = _resource_material(kind)
+	crown_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_res_batch_root.add_child(crown_mmi)
+	var trunk_mmi: MultiMeshInstance3D = null
+	var trunk_mm: MultiMesh = null
+	if kind == "wood":
+		trunk_mm = MultiMesh.new()
+		trunk_mm.transform_format = MultiMesh.TRANSFORM_3D
+		trunk_mm.mesh = _trunk_mesh
+		trunk_mm.instance_count = 0
+		trunk_mmi = MultiMeshInstance3D.new()
+		trunk_mmi.name = "ResTrunk_%s" % key.replace(":", "_")
+		trunk_mmi.multimesh = trunk_mm
+		trunk_mmi.material_override = _bark_material
+		trunk_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_res_batch_root.add_child(trunk_mmi)
+	var batch := {
+		"key": key, "kind": kind,
+		"crown_mmi": crown_mmi, "crown_mm": crown_mm,
+		"trunk_mmi": trunk_mmi, "trunk_mm": trunk_mm,
+		"ids": [], "count": 0,
+	}
+	_res_batches[key] = batch
+	return batch
+
+
+## Godot xóa toàn bộ transform khi đổi instance_count — phải snapshot trước rồi ghi lại.
+func _ensure_multimesh_capacity(mm: MultiMesh, need: int) -> void:
+	if mm.instance_count >= need:
+		return
+	var capacity := maxi(need, mm.instance_count * 2 if mm.instance_count > 0 else 8)
+	var transforms := mm.buffer
+	var stride := 12 + (4 if mm.use_custom_data else 0) + (4 if mm.use_colors else 0)
+	transforms.resize(capacity * stride)
+	mm.instance_count = capacity
+	mm.buffer = transforms
+
+
+func _register_resource(resource_id: int) -> void:
+	var info: Dictionary = _resources[resource_id]
+	var kind: String = info["type"]
+	var pos: Vector3 = info["position"]
+	var batch := _ensure_resource_batch(kind, pos)
+	var index: int = batch["count"]
+	batch["count"] = index + 1
+	batch["ids"].append(resource_id)
+	var need: int = batch["count"]
+	var crown_mm: MultiMesh = batch["crown_mm"]
+	_ensure_multimesh_capacity(crown_mm, need)
+	crown_mm.visible_instance_count = need
+	if batch["trunk_mm"] != null:
+		var trunk_mm: MultiMesh = batch["trunk_mm"]
+		_ensure_multimesh_capacity(trunk_mm, need)
+		trunk_mm.visible_instance_count = need
+	_res_slots[resource_id] = {"key": batch["key"], "index": index}
+	_write_resource_transform(resource_id)
+
+
+func _unregister_resource(resource_id: int) -> void:
+	_resources.erase(resource_id)
+	if not _res_slots.has(resource_id):
+		return
+	var slot: Dictionary = _res_slots[resource_id]
+	var key: String = slot["key"]
+	var index: int = slot["index"]
+	if not _res_batches.has(key):
+		_res_slots.erase(resource_id)
+		return
+	var batch: Dictionary = _res_batches[key]
+	var last: int = batch["count"] - 1
+	var ids: Array = batch["ids"]
+	var crown_mm: MultiMesh = batch["crown_mm"]
+	var trunk_mm: MultiMesh = batch["trunk_mm"]
+	if index != last:
+		var last_id: int = ids[last]
+		crown_mm.set_instance_transform(index, crown_mm.get_instance_transform(last))
+		if trunk_mm != null:
+			trunk_mm.set_instance_transform(index, trunk_mm.get_instance_transform(last))
+		ids[index] = last_id
+		_res_slots[last_id]["index"] = index
+	ids.pop_back()
+	batch["count"] = last
+	crown_mm.visible_instance_count = last
+	if trunk_mm != null:
+		trunk_mm.visible_instance_count = last
+	_res_slots.erase(resource_id)
+	if last == 0:
+		batch["crown_mmi"].queue_free()
+		if batch["trunk_mmi"] != null:
+			batch["trunk_mmi"].queue_free()
+		_res_batches.erase(key)
+
+
+func _write_resource_transform(resource_id: int) -> void:
+	var slot: Dictionary = _res_slots.get(resource_id)
+	if slot == null:
+		return
+	var batch: Dictionary = _res_batches.get(slot["key"])
+	if batch == null:
+		return
+	var info: Dictionary = _resources[resource_id]
+	var pos: Vector3 = info["position"]
+	var amount := float(info["amount"])
+	var scale := clampf(amount / 100.0, 0.35, 1.0)
+	var crown_basis := Basis.IDENTITY.scaled(Vector3.ONE * scale)
+	batch["crown_mm"].set_instance_transform(slot["index"], Transform3D(crown_basis, pos + Vector3(0.0, 1.45, 0.0)))
+	if batch["trunk_mm"] != null:
+		batch["trunk_mm"].set_instance_transform(slot["index"], Transform3D(Basis.IDENTITY, pos + Vector3(0.0, 0.55, 0.0)))
+
+
+func _resource_material(kind: String) -> StandardMaterial3D:
+	if not _res_materials.has(kind):
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = RESOURCE_COLOR.get(kind, Color(0.2, 0.5, 0.2))
+		_res_materials[kind] = mat
+	return _res_materials[kind]
+
+
+func _sync_buildings(diff) -> void:
+	for building in diff.updated_buildings:
+		var id: int = building["building_id"]
+		if not _buildings.has(id):
+			var size: Vector3 = BUILDING_SIZE.get(building["building_type"], Vector3(4, 3, 4))
+			var root := Node3D.new()
+			root.name = "Building_%d" % id
+			root.position = building["position"]
+			var mesh := MeshInstance3D.new()
+			mesh.name = "Body"
+			var box := BoxMesh.new()
+			box.size = size
+			mesh.mesh = box
+			var mat := StandardMaterial3D.new()
+			mesh.material_override = mat
+			root.add_child(mesh)
+			var bar := MeshInstance3D.new()
+			bar.name = "HpBar"
+			var bar_mesh := BoxMesh.new()
+			bar_mesh.size = Vector3(size.x, 0.12, 0.12)
+			bar.mesh = bar_mesh
+			var bar_mat := StandardMaterial3D.new()
+			bar_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			bar_mat.albedo_color = Color(0.3, 0.85, 0.35)
+			bar.material_override = bar_mat
+			bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			root.add_child(bar)
+			var pick := Area3D.new()
+			pick.name = "PickArea"
+			pick.collision_layer = LAYER_BUILDINGS
+			pick.collision_mask = 0
+			pick.monitoring = false
+			pick.set_meta(&"building_id", id)
+			var shape := CollisionShape3D.new()
+			var body := BoxShape3D.new()
+			body.size = size
+			shape.shape = body
+			shape.position.y = size.y * 0.5
+			pick.add_child(shape)
+			root.add_child(pick)
+			# StaticBody cho nav bake; không dùng NavigationObstacle.affect_navigation_mesh (đắt ×N).
+			var solid := StaticBody3D.new()
+			solid.name = "NavBody"
+			solid.collision_layer = LAYER_BUILDINGS
+			solid.collision_mask = 0
+			var solid_shape := CollisionShape3D.new()
+			var solid_box := BoxShape3D.new()
+			solid_box.size = size
+			solid_shape.shape = solid_box
+			solid_shape.position.y = size.y * 0.5
+			solid.add_child(solid_shape)
+			root.add_child(solid)
+			root.add_child(_make_ring(maxf(size.x, size.z) * 0.5 + 0.4))
+			root.set_meta(&"full_size", size)
+			add_child(root)
+			_buildings[id] = root
+		_apply_building(_buildings[id], building)
+	for id in diff.removed_building_ids:
+		_drop_mark("building", int(id))
+		if _buildings.has(id):
+			_buildings[id].queue_free()
+			_buildings.erase(id)
+
+
+func _apply_building(root: Node3D, building: Dictionary) -> void:
+	var size: Vector3 = root.get_meta(&"full_size")
+	var mesh: MeshInstance3D = root.get_node("Body")
+	var mat: StandardMaterial3D = mesh.material_override
+	var ratio := 1.0
+	if int(building["max_hp"]) > 0:
+		ratio = clampf(float(building["current_hp"]) / float(building["max_hp"]), 0.08, 1.0)
+	var constructing: bool = building["status"] == "under_construction"
+	var damaged: bool = not constructing and int(building["current_hp"]) < int(building["max_hp"])
+	if constructing or damaged:
+		mesh.scale = Vector3(1, ratio, 1)
+		mesh.position.y = size.y * ratio * 0.5
+		mat.albedo_color = Color(0.62, 0.45, 0.22) if constructing else TEAM_COLORS.get(building["player_id"], Color.GRAY)
+	else:
+		mesh.scale = Vector3.ONE
+		mesh.position.y = size.y * 0.5
+		mat.albedo_color = Color(0.35, 0.62, 0.22) if str(building["building_type"]) == "farm" else TEAM_COLORS.get(building["player_id"], Color.GRAY)
+	var bar: MeshInstance3D = root.get_node("HpBar")
+	bar.visible = constructing or damaged
+	bar.scale.x = ratio
+	bar.position = Vector3(0, size.y * ratio + 0.35, 0)
+	root.set_meta(&"player_id", int(building["player_id"]))
+	root.set_meta(&"building_type", str(building["building_type"]))
+	root.set_meta(&"queue_count", building["construction_queue"].size())
+	root.set_meta(&"construction_queue", building["construction_queue"])
+	root.set_meta(&"production_progress", float(building.get("production_progress", 0.0)))
+	root.set_meta(&"active_research", str(building.get("active_research", "")))
+	root.set_meta(&"research_progress", float(building.get("research_progress", 0.0)))
+	root.set_meta(&"status", str(building["status"]))
+	root.set_meta(&"current_hp", int(building["current_hp"]))
+	root.set_meta(&"max_hp", int(building["max_hp"]))
+	root.set_meta(&"builder_count", int(building.get("builder_count", 0)))
+
+
+func mark_unit(unit_id: int) -> void:
+	clear_mark()
+	if not _slots.has(unit_id):
+		return
+	_ensure_overlay(unit_id)
+	var root: Node3D = _overlays.get(unit_id)
+	if root == null:
+		return
+	_marked_kind = "unit"
+	_marked_id = unit_id
+	_marked_ring = root.get_node("SelectionIndicator")
+	_marked_ring.visible = true
+
+
+func mark_building(building_id: int) -> void:
+	var root: Node3D = _buildings.get(building_id)
+	_show_mark("building", building_id, root.get_node_or_null("SelectionIndicator") if root != null else null)
+
+
+func mark_resource(resource_id: int) -> void:
+	clear_mark()
+	if not _resources.has(resource_id):
+		return
+	_marked_kind = "resource"
+	_marked_id = resource_id
+	_marked_ring = _res_mark_ring
+	_res_mark_ring.position = _resources[resource_id]["position"]
+	_res_mark_ring.visible = true
+
+
+func clear_mark() -> void:
+	if _marked_kind == "unit" and _overlays.has(_marked_id):
+		var ring: MeshInstance3D = _overlays[_marked_id].get_node("SelectionIndicator")
+		ring.visible = SelectionManager.is_selected(_marked_id)
+		if not SelectionManager.is_selected(_marked_id):
+			_overlays[_marked_id].queue_free()
+			_overlays.erase(_marked_id)
+	elif _marked_kind == "resource":
+		_res_mark_ring.visible = false
+	elif _marked_ring != null and is_instance_valid(_marked_ring):
+		_marked_ring.visible = false
+	_marked_kind = ""
+	_marked_id = -1
+	_marked_ring = null
+
+
+func _show_mark(kind: String, id: int, ring: MeshInstance3D) -> void:
+	clear_mark()
+	if ring == null:
+		return
+	_marked_kind = kind
+	_marked_id = id
+	_marked_ring = ring
+	ring.visible = true
+
+
+func _drop_mark(kind: String, id: int) -> void:
+	if _marked_kind != kind or _marked_id != id:
+		return
+	if kind == "resource":
+		_res_mark_ring.visible = false
+	_marked_kind = ""
+	_marked_id = -1
+	_marked_ring = null
+
+
+func _make_ring(radius: float) -> MeshInstance3D:
+	var ring := MeshInstance3D.new()
+	ring.name = "SelectionIndicator"
+	ring.mesh = _ring_mesh
+	ring.material_override = _ring_material
+	ring.position.y = 0.06
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var scale := radius / _ring_mesh.outer_radius
+	ring.scale = Vector3(scale, 1.0, scale)
+	ring.visible = false
+	return ring
+
+
+func find_complete_building(player_id: int, building_type: String) -> int:
+	for id in _buildings:
+		var root: Node3D = _buildings[id]
+		if not root.has_meta(&"player_id"):
+			continue
+		if int(root.get_meta(&"player_id")) == player_id and str(root.get_meta(&"building_type")) == building_type and str(root.get_meta(&"status")) == "complete":
+			return int(id)
+	return -1
+
+
+func get_resource_info(resource_id: int) -> Dictionary:
+	if not _resources.has(resource_id):
+		return {}
+	var info: Dictionary = _resources[resource_id]
+	return {
+		"resource_id": resource_id,
+		"type": info.get("type", "wood"),
+		"amount": info.get("amount", 0),
+		"position": info.get("position", Vector3.ZERO),
+	}
+
+
+func marked_kind() -> String:
+	return _marked_kind
+
+
+func marked_id() -> int:
+	return _marked_id
+
+
+func get_building_info(building_id: int) -> Dictionary:
+	if not _buildings.has(building_id):
+		return {}
+	var root: Node3D = _buildings[building_id]
+	return {
+		"building_id": building_id,
+		"player_id": root.get_meta(&"player_id"),
+		"building_type": root.get_meta(&"building_type") if root.has_meta(&"building_type") else "",
+		"status": root.get_meta(&"status"),
+		"queue_count": root.get_meta(&"queue_count") if root.has_meta(&"queue_count") else 0,
+		"current_hp": root.get_meta(&"current_hp"),
+		"max_hp": root.get_meta(&"max_hp"),
+		"position": root.position,
+		"construction_queue": root.get_meta(&"construction_queue") if root.has_meta(&"construction_queue") else [],
+		"production_progress": root.get_meta(&"production_progress") if root.has_meta(&"production_progress") else 0.0,
+		"active_research": root.get_meta(&"active_research") if root.has_meta(&"active_research") else "",
+		"research_progress": root.get_meta(&"research_progress") if root.has_meta(&"research_progress") else 0.0,
+		"builder_count": root.get_meta(&"builder_count") if root.has_meta(&"builder_count") else 0,
+	}
+
+
+func building_markers() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for id in _buildings:
+		var root: Node3D = _buildings[id]
+		var player := int(root.get_meta(&"player_id")) if root.has_meta(&"player_id") else 0
+		out.append({
+			"pos": root.global_position,
+			"color": Color(0.15, 0.4, 0.95) if player == 1 else Color(0.85, 0.2, 0.15),
+			"size": 2.8,
+		})
+	return out
+
+
+func resource_marker_version() -> int:
+	return _res_marker_version
+
+
+func resource_markers() -> Array[Dictionary]:
+	if _res_marker_cache_version == _res_marker_version:
+		return _res_marker_cache
+	var out: Array[Dictionary] = []
+	for id in _resources:
+		var info: Dictionary = _resources[id]
+		var kind := str(info.get("type", "wood"))
+		out.append({
+			"type": kind,
+			"pos": info.get("position", Vector3.ZERO),
+			"color": RESOURCE_COLOR.get(kind, Color(0.4, 0.7, 0.3)),
+			"size": 1.0,
+		})
+	_res_marker_cache = out
+	_res_marker_cache_version = _res_marker_version
+	return out
+
+
+func _team_material(player_id: int) -> StandardMaterial3D:
+	if not _materials.has(player_id):
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = TEAM_COLORS.get(player_id, Color.GRAY)
+		_materials[player_id] = mat
+	return _materials[player_id]

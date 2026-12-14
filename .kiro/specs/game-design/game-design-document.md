@@ -354,17 +354,23 @@ Cột ArmorClass là lớp giáp của chính unit đó, dùng khi unit khác c�
 | Vừa | 1024×1024 wu | 1v1, 2v2 | Cân bằng tốt nhất — khuyến nghị |
 | Lớn | 1536×1536 wu | 2v2, 3v3 | Boom economy viable, late game epic |
 | Khổng Lồ | 2048×2048 wu | Team game | Tài nguyên dồi dào, ít đụng độ sớm |
+| Rộng | 2560×2560 wu | Team game | Mở rộng mid-game, ít áp lực sớm hơn |
+| Rất Rộng | 3072×3072 wu | Team game lớn | Boom dài, nhiều mặt trận |
+| Cực Đại | 4096×4096 wu | Team game lớn | Địa bàn cực rộng, gặp muộn |
 
 ### 9.2 Starting Conditions
 - **Mỗi Player:** 3 Villager, 1 Town Center, 200 Food, 200 Wood, 100 Gold, 0 Stone
 - **Town Center vị trí:** Góc map hoặc gần rìa, cách nhau ít nhất 300wu
-- **Resource nodes gần TC:** 1 Gold mine, 1 Stone mine, Berry bush, cây gỗ
+- **Resource gần TC (Arabia-lite):** 6 berry (125 food/bụi), 3 woodline (~26 cây × 125 wood), 3 cụm vàng (5600 + 3200 + 3200), 2 cụm đá (1750 + 1400). Mặt trước TC thoáng về giữa map; rừng lệch mép/hông.
+- **Hunt/sheep/scout lúc mở ván:** scout + herdable/hunt là phase sau; v1 berry đủ early food tĩnh.
 
 ### 9.3 Resource Placement Rules
-- Mỗi player có fair share của mọi resource type (symmetrical hoặc pseudo-symmetrical)
-- Gold mines: 2–3 clusters/player, một gần base, một ở mid-map
-- Rừng: bao quanh bản đồ và rải rác, không block hoàn toàn đường đi
-- Đồi/Thung lũng: tạo chokepoints chiến thuật, đặc biệt ở giữa map
+- Mỗi player có fair share (symmetrical hoặc pseudo-symmetrical)
+- Gold: 3 cụm/player (1 main gần + 2 side/far); mid map thêm cụm tranh chấp
+- Stone: 2 cụm/player + mid tranh chấp
+- Rừng: 3 woodline/player + vành đai; không block hành lang giữa
+- Trần node: `clamp(200 + 120×players + size/8, 400, 2000)`
+- Đồi/Thung lũng: tạo chokepoints chiến thuật (Terrain3D — sau phase flat)
 
 ### 9.4 Terrain Tactics
 

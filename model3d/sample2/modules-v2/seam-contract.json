@@ -1,0 +1,2472 @@
+[
+  {
+    "source_vertex": 98,
+    "position": [
+      -0.0656738206744194,
+      -0.03540037199854851,
+      0.5830077528953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.19977854192256927
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.4564470648765564
+      ],
+      [
+        "mixamorig:Spine",
+        0.34377437829971313
+      ]
+    ]
+  },
+  {
+    "source_vertex": 107,
+    "position": [
+      -0.054931629449129105,
+      -0.04663084074854851,
+      0.5830077528953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.16950899362564087
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.3035096526145935
+      ],
+      [
+        "mixamorig:Spine",
+        0.5269813537597656
+      ]
+    ]
+  },
+  {
+    "source_vertex": 108,
+    "position": [
+      -0.054443348199129105,
+      -0.04028318449854851,
+      0.5830077528953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.16611097753047943
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.3742055594921112
+      ],
+      [
+        "mixamorig:Spine",
+        0.45968347787857056
+      ]
+    ]
+  },
+  {
+    "source_vertex": 122,
+    "position": [
+      -0.060302719473838806,
+      -0.03735349699854851,
+      0.6249999403953552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.05011865496635437
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.10690080374479294
+      ],
+      [
+        "mixamorig:Spine",
+        0.7371606230735779
+      ],
+      [
+        "mixamorig:Spine1",
+        0.105819933116436
+      ]
+    ]
+  },
+  {
+    "source_vertex": 124,
+    "position": [
+      -0.042724594473838806,
+      -0.04663083702325821,
+      0.6249999403953552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.05126313865184784
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.0807320699095726
+      ],
+      [
+        "mixamorig:Spine",
+        0.7777382135391235
+      ],
+      [
+        "mixamorig:Spine1",
+        0.09026660025119781
+      ]
+    ]
+  },
+  {
+    "source_vertex": 456,
+    "position": [
+      -0.081787109375,
+      0.006103529594838619,
+      0.5830077528953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.11997678875923157
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.7449263334274292
+      ],
+      [
+        "mixamorig:Spine",
+        0.13509689271450043
+      ]
+    ]
+  },
+  {
+    "source_vertex": 460,
+    "position": [
+      -0.0764160230755806,
+      0.046142593026161194,
+      0.5839843153953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.1481936126947403
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.7337853908538818
+      ],
+      [
+        "mixamorig:Spine",
+        0.11617760360240936
+      ],
+      [
+        "mixamorig:Spine1",
+        0.0018433905206620693
+      ]
+    ]
+  },
+  {
+    "source_vertex": 468,
+    "position": [
+      -0.047119151800870895,
+      0.06860353797674179,
+      0.5830077528953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.3420984447002411
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.5501170754432678
+      ],
+      [
+        "mixamorig:Spine",
+        0.09985507279634476
+      ],
+      [
+        "mixamorig:Spine1",
+        0.007929418236017227
+      ]
+    ]
+  },
+  {
+    "source_vertex": 470,
+    "position": [
+      -0.0471191480755806,
+      0.06860353797674179,
+      0.6245116591453552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.28641477227211
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.10557175427675247
+      ],
+      [
+        "mixamorig:Spine",
+        0.38509401679039
+      ],
+      [
+        "mixamorig:Spine1",
+        0.22291947901248932
+      ]
+    ]
+  },
+  {
+    "source_vertex": 474,
+    "position": [
+      -0.0778808519244194,
+      0.008544936776161194,
+      0.6249999403953552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.08932337164878845
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.19710363447666168
+      ],
+      [
+        "mixamorig:Spine",
+        0.5663280487060547
+      ],
+      [
+        "mixamorig:Spine1",
+        0.14724496006965637
+      ]
+    ]
+  },
+  {
+    "source_vertex": 477,
+    "position": [
+      -0.076416015625,
+      0.046142593026161194,
+      0.6264647841453552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.20274074375629425
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.1720111221075058
+      ],
+      [
+        "mixamorig:Spine",
+        0.4360618591308594
+      ],
+      [
+        "mixamorig:Spine1",
+        0.18918627500534058
+      ]
+    ]
+  },
+  {
+    "source_vertex": 702,
+    "position": [
+      0.00024415372172370553,
+      -0.05200192332267761,
+      0.5830077528953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.2634418308734894
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.05164671316742897
+      ],
+      [
+        "mixamorig:Spine",
+        0.6849114298820496
+      ]
+    ]
+  },
+  {
+    "source_vertex": 708,
+    "position": [
+      0.034423839300870895,
+      -0.047607384622097015,
+      0.5830077528953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.19931276142597198
+      ],
+      [
+        "mixamorig:LeftUpLeg",
+        0.23780204355716705
+      ],
+      [
+        "mixamorig:Spine",
+        0.5628852248191833
+      ]
+    ]
+  },
+  {
+    "source_vertex": 713,
+    "position": [
+      0.0646972730755806,
+      -0.03540034964680672,
+      0.5830077528953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.1277429610490799
+      ],
+      [
+        "mixamorig:LeftUpLeg",
+        0.4913705289363861
+      ],
+      [
+        "mixamorig:Spine",
+        0.3808865249156952
+      ]
+    ]
+  },
+  {
+    "source_vertex": 717,
+    "position": [
+      0.00024415922234766185,
+      -0.05200192332267761,
+      0.6249999403953552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.06443185359239578
+      ],
+      [
+        "mixamorig:Spine",
+        0.8583669066429138
+      ],
+      [
+        "mixamorig:Spine1",
+        0.0772012323141098
+      ]
+    ]
+  },
+  {
+    "source_vertex": 721,
+    "position": [
+      0.034423843026161194,
+      -0.047607384622097015,
+      0.6249999403953552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.05917792394757271
+      ],
+      [
+        "mixamorig:LeftUpLeg",
+        0.06688812375068665
+      ],
+      [
+        "mixamorig:Spine",
+        0.7948389053344727
+      ],
+      [
+        "mixamorig:Spine1",
+        0.07909507304430008
+      ]
+    ]
+  },
+  {
+    "source_vertex": 724,
+    "position": [
+      0.058837905526161194,
+      -0.03735347464680672,
+      0.6249999403953552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.04003983736038208
+      ],
+      [
+        "mixamorig:LeftUpLeg",
+        0.10744830965995789
+      ],
+      [
+        "mixamorig:Spine",
+        0.7532867789268494
+      ],
+      [
+        "mixamorig:Spine1",
+        0.09922506660223007
+      ]
+    ]
+  },
+  {
+    "source_vertex": 956,
+    "position": [
+      0.00024412863422185183,
+      0.07690432667732239,
+      0.5830077528953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.7632066607475281
+      ],
+      [
+        "mixamorig:LeftUpLeg",
+        0.05763286352157593
+      ],
+      [
+        "mixamorig:RightUpLeg",
+        0.10435716062784195
+      ],
+      [
+        "mixamorig:Spine",
+        0.07480333000421524
+      ]
+    ]
+  },
+  {
+    "source_vertex": 958,
+    "position": [
+      0.00024413407663814723,
+      0.07690432667732239,
+      0.6245116591453552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.37210798263549805
+      ],
+      [
+        "mixamorig:Spine",
+        0.3815075755119324
+      ],
+      [
+        "mixamorig:Spine1",
+        0.22039268910884857
+      ],
+      [
+        "mixamorig:Spine2",
+        0.025991743430495262
+      ]
+    ]
+  },
+  {
+    "source_vertex": 960,
+    "position": [
+      0.047119129449129105,
+      0.06860355287790298,
+      0.5830077528953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.591615617275238
+      ],
+      [
+        "mixamorig:LeftUpLeg",
+        0.30672910809516907
+      ],
+      [
+        "mixamorig:Spine",
+        0.0975196361541748
+      ],
+      [
+        "mixamorig:Spine1",
+        0.004135673865675926
+      ]
+    ]
+  },
+  {
+    "source_vertex": 962,
+    "position": [
+      0.0471191331744194,
+      0.06860355287790298,
+      0.6245116591453552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.31606870889663696
+      ],
+      [
+        "mixamorig:LeftUpLeg",
+        0.07563446462154388
+      ],
+      [
+        "mixamorig:Spine",
+        0.3921768069267273
+      ],
+      [
+        "mixamorig:Spine1",
+        0.21612000465393066
+      ]
+    ]
+  },
+  {
+    "source_vertex": 969,
+    "position": [
+      0.081787109375,
+      0.006103561259806156,
+      0.5830077528953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.1131955087184906
+      ],
+      [
+        "mixamorig:LeftUpLeg",
+        0.7627165913581848
+      ],
+      [
+        "mixamorig:Spine",
+        0.1240878775715828
+      ]
+    ]
+  },
+  {
+    "source_vertex": 974,
+    "position": [
+      0.0764160081744194,
+      0.04614262282848358,
+      0.5839843153953552
+    ],
+    "modules": [
+      "Belt",
+      "Skirt"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.19913382828235626
+      ],
+      [
+        "mixamorig:LeftUpLeg",
+        0.6864006519317627
+      ],
+      [
+        "mixamorig:Spine",
+        0.11201661080121994
+      ],
+      [
+        "mixamorig:Spine1",
+        0.0024489269126206636
+      ]
+    ]
+  },
+  {
+    "source_vertex": 983,
+    "position": [
+      0.0778808668255806,
+      0.008544966578483582,
+      0.6249999403953552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.0889684185385704
+      ],
+      [
+        "mixamorig:LeftUpLeg",
+        0.1974303126335144
+      ],
+      [
+        "mixamorig:Spine",
+        0.5734797716140747
+      ],
+      [
+        "mixamorig:Spine1",
+        0.14012150466442108
+      ]
+    ]
+  },
+  {
+    "source_vertex": 987,
+    "position": [
+      0.076416015625,
+      0.04614262282848358,
+      0.6264647841453552
+    ],
+    "modules": [
+      "Belt",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Hips",
+        0.2221023440361023
+      ],
+      [
+        "mixamorig:LeftUpLeg",
+        0.15655718743801117
+      ],
+      [
+        "mixamorig:Spine",
+        0.43248429894447327
+      ],
+      [
+        "mixamorig:Spine1",
+        0.18885616958141327
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1153,
+    "position": [
+      0.267333984375,
+      0.022216878831386566,
+      0.7426757216453552
+    ],
+    "modules": [
+      "Bracer_L",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        0.10464517027139664
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.8953548073768616
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1155,
+    "position": [
+      0.267333984375,
+      0.038818441331386566,
+      0.7412108778953552
+    ],
+    "modules": [
+      "Bracer_L",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        0.12183234840631485
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.8781676292419434
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1156,
+    "position": [
+      0.266845703125,
+      0.054931722581386566,
+      0.7475585341453552
+    ],
+    "modules": [
+      "Bracer_L",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        0.13626724481582642
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.8637327551841736
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1181,
+    "position": [
+      0.264404296875,
+      0.007568440865725279,
+      0.7729491591453552
+    ],
+    "modules": [
+      "Bracer_L",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        0.06859879940748215
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.9314011931419373
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1182,
+    "position": [
+      0.266357421875,
+      0.008545003831386566,
+      0.7529296278953552
+    ],
+    "modules": [
+      "Bracer_L",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        0.08284389227628708
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.9171561002731323
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1183,
+    "position": [
+      0.261474609375,
+      0.012451252900063992,
+      0.7890624403953552
+    ],
+    "modules": [
+      "Bracer_L",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        0.08950403332710266
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.9104959964752197
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1185,
+    "position": [
+      0.259521484375,
+      0.026123126968741417,
+      0.7993163466453552
+    ],
+    "modules": [
+      "Bracer_L",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        0.11755679547786713
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.8824431896209717
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1186,
+    "position": [
+      0.259033203125,
+      0.044677816331386566,
+      0.8027343153953552
+    ],
+    "modules": [
+      "Bracer_L",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        0.15224164724349976
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.8477583527565002
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1187,
+    "position": [
+      0.260009765625,
+      0.061767660081386566,
+      0.7963866591453552
+    ],
+    "modules": [
+      "Bracer_L",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        0.1657743602991104
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.8342256546020508
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1193,
+    "position": [
+      0.264404296875,
+      0.07299812883138657,
+      0.7734374403953552
+    ],
+    "modules": [
+      "Bracer_L",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        0.1493133306503296
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.8506866693496704
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1203,
+    "position": [
+      0.367919921875,
+      0.012939554639160633,
+      0.7578123807907104
+    ],
+    "modules": [
+      "Bracer_L",
+      "Hand_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftForeArm",
+        0.6840274930000305
+      ],
+      [
+        "mixamorig:LeftHand",
+        0.131682887673378
+      ],
+      [
+        "mixamorig:LeftHandThumb1",
+        0.16877955198287964
+      ],
+      [
+        "mixamorig:LeftHandThumb2",
+        0.015510043129324913
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1205,
+    "position": [
+      0.368408203125,
+      0.010986429639160633,
+      0.7661131620407104
+    ],
+    "modules": [
+      "Bracer_L",
+      "Hand_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftForeArm",
+        0.7255216836929321
+      ],
+      [
+        "mixamorig:LeftHand",
+        0.12370254099369049
+      ],
+      [
+        "mixamorig:LeftHandThumb1",
+        0.14288081228733063
+      ],
+      [
+        "mixamorig:LeftHandThumb2",
+        0.007894981652498245
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1206,
+    "position": [
+      0.367431640625,
+      0.02026377245783806,
+      0.7539061307907104
+    ],
+    "modules": [
+      "Bracer_L",
+      "Hand_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftForeArm",
+        0.7265085577964783
+      ],
+      [
+        "mixamorig:LeftHand",
+        0.1321595460176468
+      ],
+      [
+        "mixamorig:LeftHandThumb1",
+        0.14133188128471375
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1207,
+    "position": [
+      0.367919921875,
+      0.02905283495783806,
+      0.7553709745407104
+    ],
+    "modules": [
+      "Bracer_L",
+      "Hand_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftForeArm",
+        0.7952266931533813
+      ],
+      [
+        "mixamorig:LeftHand",
+        0.11856338381767273
+      ],
+      [
+        "mixamorig:LeftHandThumb1",
+        0.08620991557836533
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1211,
+    "position": [
+      0.369873046875,
+      0.018310649320483208,
+      0.7832030057907104
+    ],
+    "modules": [
+      "Bracer_L",
+      "Hand_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftForeArm",
+        0.8067309260368347
+      ],
+      [
+        "mixamorig:LeftHand",
+        0.11496245115995407
+      ],
+      [
+        "mixamorig:LeftHandIndex1",
+        0.07611307501792908
+      ],
+      [
+        "mixamorig:LeftHandThumb1",
+        0.002193556632846594
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1213,
+    "position": [
+      0.367919921875,
+      0.05590830370783806,
+      0.7592772245407104
+    ],
+    "modules": [
+      "Bracer_L",
+      "Hand_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftForeArm",
+        0.7265333533287048
+      ],
+      [
+        "mixamorig:LeftHand",
+        0.14638350903987885
+      ],
+      [
+        "mixamorig:LeftHandPinky1",
+        0.12708312273025513
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1217,
+    "position": [
+      0.370361328125,
+      0.03881845995783806,
+      0.7880858182907104
+    ],
+    "modules": [
+      "Bracer_L",
+      "Hand_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftForeArm",
+        0.8722951412200928
+      ],
+      [
+        "mixamorig:LeftHand",
+        0.12770484387874603
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1219,
+    "position": [
+      0.369384765625,
+      0.06127939745783806,
+      0.7817381620407104
+    ],
+    "modules": [
+      "Bracer_L",
+      "Hand_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftForeArm",
+        0.701306164264679
+      ],
+      [
+        "mixamorig:LeftHand",
+        0.17048850655555725
+      ],
+      [
+        "mixamorig:LeftHandPinky1",
+        0.12820535898208618
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1222,
+    "position": [
+      0.368896484375,
+      0.06469736993312836,
+      0.7719725370407104
+    ],
+    "modules": [
+      "Bracer_L",
+      "Hand_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftForeArm",
+        0.6770058274269104
+      ],
+      [
+        "mixamorig:LeftHand",
+        0.1729404628276825
+      ],
+      [
+        "mixamorig:LeftHandPinky1",
+        0.15005367994308472
+      ]
+    ]
+  },
+  {
+    "source_vertex": 336,
+    "position": [
+      -0.267333984375,
+      0.02221677452325821,
+      0.7426757216453552
+    ],
+    "modules": [
+      "Bracer_R",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        0.10462729632854462
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.8953726887702942
+      ]
+    ]
+  },
+  {
+    "source_vertex": 338,
+    "position": [
+      -0.267333984375,
+      0.03881833702325821,
+      0.7412108778953552
+    ],
+    "modules": [
+      "Bracer_R",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        0.12258154898881912
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.8774184584617615
+      ]
+    ]
+  },
+  {
+    "source_vertex": 339,
+    "position": [
+      -0.266845703125,
+      0.05493161827325821,
+      0.7475585341453552
+    ],
+    "modules": [
+      "Bracer_R",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        0.13743974268436432
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.8625602722167969
+      ]
+    ]
+  },
+  {
+    "source_vertex": 387,
+    "position": [
+      -0.367919921875,
+      0.012939411215484142,
+      0.7578125
+    ],
+    "modules": [
+      "Bracer_R",
+      "Hand_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightHand",
+        0.10390158742666245
+      ],
+      [
+        "mixamorig:RightHandThumb1",
+        0.8904274106025696
+      ],
+      [
+        "mixamorig:RightHandThumb2",
+        0.005671011283993721
+      ]
+    ]
+  },
+  {
+    "source_vertex": 389,
+    "position": [
+      -0.368408203125,
+      0.010986286215484142,
+      0.76611328125
+    ],
+    "modules": [
+      "Bracer_R",
+      "Hand_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightHand",
+        0.15152417123317719
+      ],
+      [
+        "mixamorig:RightHandThumb1",
+        0.8484758138656616
+      ]
+    ]
+  },
+  {
+    "source_vertex": 390,
+    "position": [
+      -0.367431640625,
+      0.020263630896806717,
+      0.75390625
+    ],
+    "modules": [
+      "Bracer_R",
+      "Hand_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightForeArm",
+        0.004756726324558258
+      ],
+      [
+        "mixamorig:RightHand",
+        0.24856922030448914
+      ],
+      [
+        "mixamorig:RightHandThumb1",
+        0.7466740608215332
+      ]
+    ]
+  },
+  {
+    "source_vertex": 391,
+    "position": [
+      -0.367919921875,
+      0.029052693396806717,
+      0.75537109375
+    ],
+    "modules": [
+      "Bracer_R",
+      "Hand_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightForeArm",
+        0.06796056032180786
+      ],
+      [
+        "mixamorig:RightHand",
+        0.6482114195823669
+      ],
+      [
+        "mixamorig:RightHandThumb1",
+        0.2838280200958252
+      ]
+    ]
+  },
+  {
+    "source_vertex": 396,
+    "position": [
+      -0.369873046875,
+      0.018310504034161568,
+      0.783203125
+    ],
+    "modules": [
+      "Bracer_R",
+      "Hand_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightHand",
+        0.7222750186920166
+      ],
+      [
+        "mixamorig:RightHandIndex1",
+        0.08485260605812073
+      ],
+      [
+        "mixamorig:RightHandMiddle1",
+        0.008854730054736137
+      ],
+      [
+        "mixamorig:RightHandThumb1",
+        0.18401765823364258
+      ]
+    ]
+  },
+  {
+    "source_vertex": 399,
+    "position": [
+      -0.367919921875,
+      0.05590816214680672,
+      0.75927734375
+    ],
+    "modules": [
+      "Bracer_R",
+      "Hand_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightForeArm",
+        0.5449878573417664
+      ],
+      [
+        "mixamorig:RightHand",
+        0.3071354329586029
+      ],
+      [
+        "mixamorig:RightHandPinky1",
+        0.09419180452823639
+      ],
+      [
+        "mixamorig:RightHandThumb1",
+        0.05368492752313614
+      ]
+    ]
+  },
+  {
+    "source_vertex": 401,
+    "position": [
+      -0.370361328125,
+      0.03881831839680672,
+      0.7880859375
+    ],
+    "modules": [
+      "Bracer_R",
+      "Hand_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightForeArm",
+        0.0737362802028656
+      ],
+      [
+        "mixamorig:RightHand",
+        0.8294796943664551
+      ],
+      [
+        "mixamorig:RightHandMiddle1",
+        0.08349113166332245
+      ],
+      [
+        "mixamorig:RightHandThumb1",
+        0.013292897492647171
+      ]
+    ]
+  },
+  {
+    "source_vertex": 403,
+    "position": [
+      -0.369384765625,
+      0.06127925589680672,
+      0.78173828125
+    ],
+    "modules": [
+      "Bracer_R",
+      "Hand_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightForeArm",
+        0.49197110533714294
+      ],
+      [
+        "mixamorig:RightHand",
+        0.352632611989975
+      ],
+      [
+        "mixamorig:RightHandMiddle1",
+        0.026105422526597977
+      ],
+      [
+        "mixamorig:RightHandPinky1",
+        0.1292908787727356
+      ]
+    ]
+  },
+  {
+    "source_vertex": 407,
+    "position": [
+      -0.368896484375,
+      0.06469722092151642,
+      0.77197265625
+    ],
+    "modules": [
+      "Bracer_R",
+      "Hand_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightForeArm",
+        0.5463528633117676
+      ],
+      [
+        "mixamorig:RightHand",
+        0.30634814500808716
+      ],
+      [
+        "mixamorig:RightHandPinky1",
+        0.14729897677898407
+      ]
+    ]
+  },
+  {
+    "source_vertex": 417,
+    "position": [
+      -0.266357421875,
+      0.00854489952325821,
+      0.7529296278953552
+    ],
+    "modules": [
+      "Bracer_R",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        0.08309818804264069
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.9169018268585205
+      ]
+    ]
+  },
+  {
+    "source_vertex": 418,
+    "position": [
+      -0.264404296875,
+      0.0075683374889194965,
+      0.7729491591453552
+    ],
+    "modules": [
+      "Bracer_R",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        0.06878329068422318
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.9312167167663574
+      ]
+    ]
+  },
+  {
+    "source_vertex": 419,
+    "position": [
+      -0.261474609375,
+      0.012451150454580784,
+      0.7890624403953552
+    ],
+    "modules": [
+      "Bracer_R",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        0.09202928096055984
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.9079707264900208
+      ]
+    ]
+  },
+  {
+    "source_vertex": 421,
+    "position": [
+      -0.259521484375,
+      0.02612302638590336,
+      0.7993163466453552
+    ],
+    "modules": [
+      "Bracer_R",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        0.11814428865909576
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.8818557262420654
+      ]
+    ]
+  },
+  {
+    "source_vertex": 422,
+    "position": [
+      -0.259033203125,
+      0.04467771202325821,
+      0.8027343153953552
+    ],
+    "modules": [
+      "Bracer_R",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        0.15591375529766083
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.844086229801178
+      ]
+    ]
+  },
+  {
+    "source_vertex": 423,
+    "position": [
+      -0.260009765625,
+      0.06176755577325821,
+      0.7963866591453552
+    ],
+    "modules": [
+      "Bracer_R",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        0.1717863529920578
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.828213632106781
+      ]
+    ]
+  },
+  {
+    "source_vertex": 429,
+    "position": [
+      -0.264404296875,
+      0.07299802452325821,
+      0.7734374403953552
+    ],
+    "modules": [
+      "Bracer_R",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        0.15277019143104553
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.8472298383712769
+      ]
+    ]
+  },
+  {
+    "source_vertex": 140,
+    "position": [
+      -0.03979489207267761,
+      -0.00805661827325821,
+      0.7885741591453552
+    ],
+    "modules": [
+      "HeadNeck",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.10798300057649612
+      ],
+      [
+        "mixamorig:Spine2",
+        0.3412627577781677
+      ],
+      [
+        "mixamorig:Neck",
+        0.07526425272226334
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.475490003824234
+      ]
+    ]
+  },
+  {
+    "source_vertex": 539,
+    "position": [
+      -0.04760739207267761,
+      0.010498067364096642,
+      0.8071288466453552
+    ],
+    "modules": [
+      "HeadNeck",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine2",
+        0.12127134948968887
+      ],
+      [
+        "mixamorig:Neck",
+        0.08488934487104416
+      ],
+      [
+        "mixamorig:Head",
+        0.0021749096922576427
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.7916644215583801
+      ]
+    ]
+  },
+  {
+    "source_vertex": 550,
+    "position": [
+      -0.05151364579796791,
+      0.04711915925145149,
+      0.8203124403953552
+    ],
+    "modules": [
+      "HeadNeck",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Neck",
+        0.11674965173006058
+      ],
+      [
+        "mixamorig:Head",
+        0.020026547834277153
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.8632237911224365
+      ]
+    ]
+  },
+  {
+    "source_vertex": 562,
+    "position": [
+      -0.04565427452325821,
+      0.06958010047674179,
+      0.8276366591453552
+    ],
+    "modules": [
+      "HeadNeck",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine2",
+        0.05905529111623764
+      ],
+      [
+        "mixamorig:Neck",
+        0.1878948211669922
+      ],
+      [
+        "mixamorig:Head",
+        0.06864885985851288
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.6844010353088379
+      ]
+    ]
+  },
+  {
+    "source_vertex": 741,
+    "position": [
+      0.0002441731048747897,
+      -0.013427704572677612,
+      0.7880858778953552
+    ],
+    "modules": [
+      "HeadNeck",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.15953099727630615
+      ],
+      [
+        "mixamorig:Spine2",
+        0.5745233297348022
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.12810488045215607
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.13784082233905792
+      ]
+    ]
+  },
+  {
+    "source_vertex": 744,
+    "position": [
+      0.03979495167732239,
+      -0.008056603372097015,
+      0.7885741591453552
+    ],
+    "modules": [
+      "HeadNeck",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.12061992287635803
+      ],
+      [
+        "mixamorig:Spine2",
+        0.3609839677810669
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.44684532284736633
+      ],
+      [
+        "mixamorig:Neck",
+        0.07155077159404755
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1020,
+    "position": [
+      0.04760745167732239,
+      0.010498085990548134,
+      0.8071288466453552
+    ],
+    "modules": [
+      "HeadNeck",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.022425776347517967
+      ],
+      [
+        "mixamorig:Spine2",
+        0.13281486928462982
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.7483583092689514
+      ],
+      [
+        "mixamorig:Neck",
+        0.09640104323625565
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1033,
+    "position": [
+      0.05151369795203209,
+      0.04711918160319328,
+      0.8203124403953552
+    ],
+    "modules": [
+      "HeadNeck",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftShoulder",
+        0.8701887130737305
+      ],
+      [
+        "mixamorig:Neck",
+        0.11633674055337906
+      ],
+      [
+        "mixamorig:Head",
+        0.013474534265697002
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1045,
+    "position": [
+      0.00024415936786681414,
+      0.08276370167732239,
+      0.8261718153953552
+    ],
+    "modules": [
+      "HeadNeck",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine2",
+        0.47117358446121216
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.11981559544801712
+      ],
+      [
+        "mixamorig:Neck",
+        0.28583893179893494
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.123171865940094
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1055,
+    "position": [
+      0.04565431922674179,
+      0.06958011537790298,
+      0.8276366591453552
+    ],
+    "modules": [
+      "HeadNeck",
+      "ShirtSleeves"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine2",
+        0.062282584607601166
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.6789820790290833
+      ],
+      [
+        "mixamorig:Neck",
+        0.1927170604467392
+      ],
+      [
+        "mixamorig:Head",
+        0.06601827591657639
+      ]
+    ]
+  },
+  {
+    "source_vertex": 440,
+    "position": [
+      -0.1706542819738388,
+      0.0187988243997097,
+      0.7348632216453552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.03719303011894226
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.05176742374897003
+      ],
+      [
+        "mixamorig:RightArm",
+        0.8312810659408569
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.07975848764181137
+      ]
+    ]
+  },
+  {
+    "source_vertex": 442,
+    "position": [
+      -0.169189453125,
+      0.0388183556497097,
+      0.7324218153953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.036709073930978775
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.046880897134542465
+      ],
+      [
+        "mixamorig:RightArm",
+        0.831445574760437
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.08496446907520294
+      ]
+    ]
+  },
+  {
+    "source_vertex": 443,
+    "position": [
+      -0.170654296875,
+      0.0549316368997097,
+      0.7343749403953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.03503454849123955
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.048100847750902176
+      ],
+      [
+        "mixamorig:RightArm",
+        0.8385487794876099
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.07831580936908722
+      ]
+    ]
+  },
+  {
+    "source_vertex": 447,
+    "position": [
+      -0.173583984375,
+      0.0710449144244194,
+      0.7460936903953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.03218301385641098
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.05269177258014679
+      ],
+      [
+        "mixamorig:RightArm",
+        0.8542680740356445
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.06085712090134621
+      ]
+    ]
+  },
+  {
+    "source_vertex": 511,
+    "position": [
+      -0.1740722507238388,
+      0.006103511434048414,
+      0.7504882216453552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.02599688246846199
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.052727799862623215
+      ],
+      [
+        "mixamorig:RightArm",
+        0.8522112965583801
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.06906402111053467
+      ]
+    ]
+  },
+  {
+    "source_vertex": 512,
+    "position": [
+      -0.1784667819738388,
+      0.0007324169273488224,
+      0.7753905653953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.004999498371034861
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.014212295413017273
+      ],
+      [
+        "mixamorig:RightArm",
+        0.9423255324363708
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.038462646305561066
+      ]
+    ]
+  },
+  {
+    "source_vertex": 513,
+    "position": [
+      -0.1789550483226776,
+      0.019775385037064552,
+      0.7978515028953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        1.0
+      ]
+    ]
+  },
+  {
+    "source_vertex": 515,
+    "position": [
+      -0.1794433444738388,
+      0.0446777306497097,
+      0.8046874403953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        1.0
+      ]
+    ]
+  },
+  {
+    "source_vertex": 516,
+    "position": [
+      -0.1804199069738388,
+      0.0617675743997097,
+      0.7993163466453552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:RightArm",
+        0.9950041770935059
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.00499582476913929
+      ]
+    ]
+  },
+  {
+    "source_vertex": 520,
+    "position": [
+      -0.178466796875,
+      0.0754394456744194,
+      0.7753905653953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_R"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.006284619681537151
+      ],
+      [
+        "mixamorig:RightShoulder",
+        0.015777885913848877
+      ],
+      [
+        "mixamorig:RightArm",
+        0.9331575632095337
+      ],
+      [
+        "mixamorig:RightForeArm",
+        0.044779907912015915
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1002,
+    "position": [
+      0.1706543117761612,
+      0.018798891454935074,
+      0.7348632216453552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.041779037564992905
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.04535624384880066
+      ],
+      [
+        "mixamorig:LeftArm",
+        0.8332181572914124
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.079646535217762
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1005,
+    "position": [
+      0.169189453125,
+      0.038818422704935074,
+      0.7324218153953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.04218965768814087
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.044281862676143646
+      ],
+      [
+        "mixamorig:LeftArm",
+        0.8303441405296326
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.08318431675434113
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1006,
+    "position": [
+      0.170654296875,
+      0.054931703954935074,
+      0.7343749403953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.037331532686948776
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.04180700704455376
+      ],
+      [
+        "mixamorig:LeftArm",
+        0.8335771560668945
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.08728428184986115
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1010,
+    "position": [
+      0.173583984375,
+      0.07104498893022537,
+      0.7460936903953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.027533739805221558
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.042967189103364944
+      ],
+      [
+        "mixamorig:LeftArm",
+        0.8600555062294006
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.06944356858730316
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1122,
+    "position": [
+      0.1740722805261612,
+      0.006103579420596361,
+      0.7504882216453552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.02854442037642002
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.04449303820729256
+      ],
+      [
+        "mixamorig:LeftArm",
+        0.8661261796951294
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.06083635985851288
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1123,
+    "position": [
+      0.1784668117761612,
+      0.000732486427295953,
+      0.7753905653953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.014094650745391846
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.03011196106672287
+      ],
+      [
+        "mixamorig:LeftArm",
+        0.9067781567573547
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.04901525378227234
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1125,
+    "position": [
+      0.1789551079273224,
+      0.019775455817580223,
+      0.7978515028953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        1.0
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1127,
+    "position": [
+      0.1794433742761612,
+      0.044677797704935074,
+      0.8046874403953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        1.0
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1128,
+    "position": [
+      0.1804199367761612,
+      0.061767641454935074,
+      0.7993163466453552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:LeftArm",
+        0.9942813515663147
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.005718665197491646
+      ]
+    ]
+  },
+  {
+    "source_vertex": 1133,
+    "position": [
+      0.178466796875,
+      0.07543952018022537,
+      0.7753905653953552
+    ],
+    "modules": [
+      "ShirtSleeves",
+      "UpperArm_L"
+    ],
+    "weights": [
+      [
+        "mixamorig:Spine1",
+        0.01157664880156517
+      ],
+      [
+        "mixamorig:LeftShoulder",
+        0.02797340601682663
+      ],
+      [
+        "mixamorig:LeftArm",
+        0.9121183156967163
+      ],
+      [
+        "mixamorig:LeftForeArm",
+        0.048331644386053085
+      ]
+    ]
+  }
+]

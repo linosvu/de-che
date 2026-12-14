@@ -1,0 +1,31 @@
+00:02.078  blend            | Read blend: "D:\APP\GAME1\model3d\sample2\production-v1\sample2-production-animated.blend"
+D:\APP\GAME1\model3d\soldier-equipment\build_equipment.py:18: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True
+Warning: Library file, loading empty scene
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+15:09:55 | INFO: Starting glTF 2.0 export
+15:09:55 | INFO: Extracting primitive: Shield | crimson face and bronze rim
+15:09:55 | INFO: Primitives created: 3
+15:09:55 | INFO: Extracting primitive: Shield | hexagonal boss
+15:09:55 | INFO: Primitives created: 1
+15:09:55 | INFO: Extracting primitive: Shield | rear handle
+15:09:55 | INFO: Primitives created: 1
+15:09:55 | INFO: Extracting primitive: Sword | blade
+15:09:55 | INFO: Primitives created: 2
+15:09:55 | INFO: Extracting primitive: Sword | grip
+15:09:55 | INFO: Primitives created: 1
+15:09:55 | INFO: Extracting primitive: Sword | guard
+15:09:55 | INFO: Primitives created: 1
+15:09:55 | INFO: Extracting primitive: Sword | pommel
+15:09:55 | INFO: Primitives created: 1
+15:09:55 | INFO: Finished glTF 2.0 export in 0.07966136932373047 s
+
+FIT 1.0093115102499723 <Vector (-0.1810, -0.0011, 0.9932)> <Vector (0.1349, -0.0245, 0.5285)>
+D:\APP\GAME1\model3d\soldier-equipment\build_equipment.py:105: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world=bpy.data.worlds.new('Equipment studio');scene.world.use_nodes=True
+00:06.359  render           | Saved: 'D:\APP\GAME1\model3d\soldier-equipment\soldier-sword-shield.png'
+Info: Saved as "soldier-sword-shield.blend"
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

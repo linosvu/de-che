@@ -1,0 +1,23 @@
+[
+  {
+    "level": 0,
+    "triangles": 7996,
+    "filled_faces": 0,
+    "patch_areas": [],
+    "mask_pixels": 56877
+  },
+  {
+    "level": 1,
+    "triangles": 1996,
+    "filled_faces": 0,
+    "patch_areas": [],
+    "mask_pixels": 17770
+  },
+  {
+    "level": 2,
+    "triangles": 596,
+    "filled_faces": 0,
+    "patch_areas": [],
+    "mask_pixels": 6486
+  }
+]

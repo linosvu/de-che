@@ -1,0 +1,88 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+BENCH config units_per_player=1500 map=random map_size=512 players=2 measure=20.0
+PROFILE_SLOW_TICK tick=1 ms=85.376 index=4.891 tech+queue=2.202 ai+commands=6.981 gather+build=7.141 combat=41.594 movement=7.963 fog+win=4.025 diff=8.313 gc0=4 gc1=2 gc2=1
+PROFILE_SLOW_TICK tick=2 ms=138.415 index=1.775 tech+queue=0.045 ai+commands=33.986 gather+build=2.440 combat=7.474 movement=88.487 fog+win=2.214 diff=1.983 gc0=7 gc1=5 gc2=2
+PROFILE_SLOW_TICK tick=4 ms=72.063 index=8.790 tech+queue=0.038 ai+commands=0.003 gather+build=11.001 combat=8.664 movement=32.710 fog+win=10.678 diff=0.171 gc0=7 gc1=5 gc2=2
+PROFILE_SLOW_TICK tick=5 ms=85.854 index=1.340 tech+queue=0.036 ai+commands=32.164 gather+build=5.337 combat=1.014 movement=45.250 fog+win=0.532 diff=0.173 gc0=7 gc1=5 gc2=2
+PROFILE_SLOW_TICK tick=27 ms=39.810 index=1.208 tech+queue=0.038 ai+commands=0.004 gather+build=2.249 combat=0.801 movement=33.418 fog+win=0.531 diff=1.555 gc0=11 gc1=7 gc2=3
+PROFILE_SLOW_TICK tick=34 ms=41.502 index=1.720 tech+queue=0.033 ai+commands=0.004 gather+build=2.367 combat=0.761 movement=34.706 fog+win=0.817 diff=1.087 gc0=13 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=35 ms=57.634 index=2.630 tech+queue=0.046 ai+commands=4.726 gather+build=3.353 combat=0.971 movement=44.409 fog+win=0.590 diff=0.903 gc0=13 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=36 ms=42.241 index=2.642 tech+queue=0.044 ai+commands=0.004 gather+build=3.251 combat=0.983 movement=33.984 fog+win=0.557 diff=0.768 gc0=14 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=37 ms=61.927 index=2.384 tech+queue=0.035 ai+commands=0.004 gather+build=3.596 combat=0.967 movement=53.348 fog+win=0.737 diff=0.848 gc0=14 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=38 ms=67.610 index=2.642 tech+queue=0.038 ai+commands=0.004 gather+build=3.986 combat=1.294 movement=58.287 fog+win=0.535 diff=0.817 gc0=14 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=39 ms=54.306 index=2.344 tech+queue=0.045 ai+commands=0.003 gather+build=3.561 combat=0.992 movement=44.785 fog+win=0.566 diff=2.003 gc0=14 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=40 ms=46.467 index=2.525 tech+queue=0.033 ai+commands=8.442 gather+build=3.624 combat=1.247 movement=29.222 fog+win=0.557 diff=0.809 gc0=14 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=41 ms=38.774 index=2.209 tech+queue=0.036 ai+commands=0.003 gather+build=3.191 combat=0.846 movement=31.108 fog+win=0.544 diff=0.832 gc0=15 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=42 ms=40.517 index=2.144 tech+queue=0.030 ai+commands=0.004 gather+build=3.436 combat=0.965 movement=32.526 fog+win=0.566 diff=0.841 gc0=15 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=43 ms=42.866 index=2.585 tech+queue=0.034 ai+commands=0.010 gather+build=4.076 combat=1.106 movement=33.571 fog+win=0.561 diff=0.916 gc0=15 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=44 ms=42.528 index=2.195 tech+queue=0.030 ai+commands=0.004 gather+build=3.203 combat=0.829 movement=34.375 fog+win=0.681 diff=1.205 gc0=15 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=45 ms=63.242 index=2.737 tech+queue=0.038 ai+commands=9.728 gather+build=3.232 combat=1.757 movement=43.428 fog+win=0.836 diff=1.481 gc0=16 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=46 ms=45.968 index=2.569 tech+queue=0.069 ai+commands=0.005 gather+build=3.907 combat=1.024 movement=36.752 fog+win=0.653 diff=0.982 gc0=16 gc1=8 gc2=3
+PROFILE_SLOW_TICK tick=47 ms=44.534 index=2.230 tech+queue=0.040 ai+commands=0.003 gather+build=3.626 combat=1.282 movement=35.564 fog+win=0.615 diff=1.164 gc0=16 gc1=8 gc2=3
+BENCH measurement_start_s=3.00969 scene_ready_s=1.495436
+PROFILE_SLOW_TICK tick=50 ms=38.075 index=0.900 tech+queue=0.042 ai+commands=6.953 gather+build=0.857 combat=0.497 movement=28.096 fog+win=0.452 diff=0.269 gc0=17 gc1=9 gc2=3
+PROFILE_SLOW_TICK tick=70 ms=80.678 index=10.215 tech+queue=0.027 ai+commands=3.177 gather+build=12.916 combat=9.906 movement=35.171 fog+win=0.333 diff=8.926 gc0=25 gc1=11 gc2=4
+PROFILE_SLOW_TICK tick=71 ms=37.514 index=0.927 tech+queue=0.020 ai+commands=0.004 gather+build=1.230 combat=0.372 movement=33.186 fog+win=1.478 diff=0.289 gc0=25 gc1=11 gc2=4
+PROFILE_SLOW_TICK tick=74 ms=43.132 index=0.831 tech+queue=0.020 ai+commands=0.004 gather+build=1.048 combat=0.334 movement=29.822 fog+win=10.795 diff=0.271 gc0=26 gc1=11 gc2=4
+BENCH units_displaced_over_1wu=2766
+BENCH scene_ready_s=1.495436
+BENCH startup_max_frame_ms=592.047
+BENCH measurement_seconds=20.0067710026503
+BENCH simulation_ticks_per_second=20.0931974453423
+BENCH units=3006
+BENCH units_requested=3000
+BENCH map_mode=random
+BENCH players=2
+BENCH resources=5000
+BENCH hud=true
+BENCH static_visuals=true
+BENCH sim_buildings=5
+BENCH rendered_units=3006
+BENCH rendered_resources=5000
+BENCH pending_resources=0
+BENCH frame_clock=monotonic_wall_time
+BENCH buildings=0
+BENCH frames=8368
+BENCH fps_avg=418.258398563742
+BENCH fps_1pct_low=60.6354574849322
+BENCH frame_ms_p50=1.64100003242493
+BENCH frame_ms_p99=16.492000579834
+BENCH frame_ms_max=86.0350036621094
+BENCH frame_max_at_s=4.132187
+BENCH frames_over_33ms=9
+BENCH frames_over_50ms=1
+BENCH tick_samples=402
+BENCH tick_ms_avg=11.113815920398
+BENCH tick_ms_max=80.678
+BENCH emit_ms_avg=1.88421393034826
+BENCH emit_ms_max=8.561
+BENCH nav_bake_ms=0
+BENCH path_queries=0
+BENCH paths_found=0
+BENCH path_total_ms=0.0
+BENCH path_frame_max_ms=0.0
+BENCH draw_calls_avg=140.739005736138
+BENCH draw_calls_max=168.0
+BENCH nodes_max=243.0
+BENCH static_mem_mb_max=126.147327423096
+BENCH viewport_size=(1920.0, 1080.0)
+BENCH msaa=2
+BENCH render_scale=1.0
+BENCH gpu=NVIDIA GeForce RTX 5060
+BENCH cpu=12th Gen Intel(R) Core(TM) i5-12400F
+BENCH stage_index_ms=0.78566965174129
+BENCH stage_tech+queue_ms=0.01515945273632
+BENCH stage_ai+commands_ms=0.47112412935323
+BENCH stage_gather+build_ms=0.85262263681592
+BENCH stage_combat_ms=0.42627512437811
+BENCH stage_movement_ms=7.91468383084577
+BENCH stage_fog+win_ms=0.3914276119403
+BENCH stage_diff_ms=0.2521328358209
+BENCH stage_movement_plan_ms=1.12263333333333
+BENCH stage_movement_follow_ms=1.92914975124378
+BENCH stage_movement_separate_ms=3.39308283582089
+BENCH stage_movement_recover_ms=0.83268955223881
+BENCH strict_gate frame_p99=true realtime=true
+BENCH gate fps=true tick=false path=true

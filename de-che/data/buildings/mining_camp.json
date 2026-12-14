@@ -1,0 +1,22 @@
+{
+  "building_type": "mining_camp",
+  "display_name": "Trại Mỏ",
+  "age": "bronze",
+  "max_hp": 600,
+  "armor": 0,
+  "line_of_sight": 12.0,
+  "cost": { "food": 0, "wood": 100, "gold": 0, "stone": 0 },
+  "build_time": 35,
+  "size_class": "small",
+  "footprint": { "x": 4.0, "z": 4.0 },
+  "collision_size": { "x": 4.0, "y": 2.5, "z": 4.0 },
+  "interaction_radius": 1.0,
+  "population_cap": 0,
+  "drop_off": ["gold", "stone"],
+  "trains": [],
+  "researches": ["gold_mining", "mining_upgrade"],
+  "icon": "res://assets/ui/icons/mining_camp.png",
+  "glb_path": "res://assets/buildings/mining_camp/mining_camp_lod0.glb",
+  "scene_path": "res://scenes/buildings/mining_camp.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 2.0 }
+}

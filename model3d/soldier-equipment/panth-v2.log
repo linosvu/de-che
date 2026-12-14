@@ -1,0 +1,12 @@
+00:01.938  blend            | Read blend: "D:\APP\GAME1\model3d\farmer\building-v2\farmer_building_v2.blend"
+D:\APP\GAME1\model3d\soldier-equipment\build_panth_v2.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True
+Warning: Library file, loading empty scene
+FIT 1.7795602622209117 <Vector (-0.3666, -0.1211, 1.5274)> <Vector (0.3217, -0.2525, 1.0708)>
+D:\APP\GAME1\model3d\soldier-equipment\build_panth_v2.py:155: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world=bpy.data.worlds.new('Equipment studio');scene.world.use_nodes=True
+00:05.516  render           | Saved: 'D:\APP\GAME1\model3d\soldier-equipment\farmer-panth-v2.png'
+Info: Saved as "farmer-panth-v2.blend"
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

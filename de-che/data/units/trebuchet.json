@@ -1,0 +1,36 @@
+{
+  "unit_type": "trebuchet",
+  "display_name": "Máy Bắn Đá",
+  "age": "imperial",
+  "armor_class": "siege",
+  "max_hp": 150,
+  "damage": 2,
+  "armor": 2,
+  "attack_range": 32.0,
+  "speed": 1.6,
+  "cooldown": 10.0,
+  "line_of_sight": 38.0,
+  "deploy_time": 5.0,
+  "damage_bonus": { "building": 198 },
+  "cost": { "food": 0, "wood": 200, "gold": 200, "stone": 0 },
+  "train_time": 50,
+  "population": 1,
+  "carry_capacity": 0,
+  "can_attack": true,
+  "is_gatherer": false,
+  "collision_radius": 1.1,
+  "collision_height": 2.4,
+  "icon": "res://assets/ui/icons/trebuchet.png",
+  "glb_paths": {
+    "lod0": "res://assets/units/trebuchet/trebuchet_lod0.glb",
+    "lod1": "res://assets/units/trebuchet/trebuchet_lod1.glb",
+    "lod2": "res://assets/units/trebuchet/trebuchet_lod2.glb"
+  },
+  "scene_path": "res://scenes/units/trebuchet.tscn",
+  "animations": {
+    "anim_idle": { "fps": 24, "loop": true },
+    "anim_walk": { "fps": 24, "loop": true },
+    "anim_attack": { "fps": 24, "loop": false, "impact_frame": 12 },
+    "anim_death": { "fps": 24, "loop": false }
+  }
+}

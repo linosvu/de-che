@@ -1,0 +1,10 @@
+11:37:24 - tripo_addon - [task.py:21] - INFO - WebSocket server started on port 60600
+BlenderMCP addon registered
+[Tripo3D] Log file: C:\Users\Linios\AppData\Local\Packages\sandbox.{276e7eee-72a4-4091-b7ae-06987d83f80a}\AC\Temp\tripo3d_blender_bridge.log
+GRIP_CONTACT_AUDIT {"samples": 96, "max_palm_to_shaft_centerline_metres": 0.008911804119029346, "min_visible_palm_span_x_metres": 0.48695366084575653, "unchanged_actions": ["berry_pick", "carry_berry_idle", "carry_berry_walk", "carry_wood_idle", "carry_wood_walk", "chop", "farm", "idle", "mine", "run", "walk"], "all_source_mesh_geometry_unchanged": true}
+11:37:29 - tripo_addon - [task.py:27] - INFO - WebSocket server stop requested
+11:37:31 - tripo_addon - [task.py:35] - WARNING - WebSocket thread did not exit cleanly (timeout)
+BlenderMCP addon unregistered
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

@@ -1,0 +1,64 @@
+{
+  "footprint": [
+    6,
+    6
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "file": "market_lod0.glb",
+      "triangles": 812,
+      "render_vertices": 1560,
+      "bytes": 55964,
+      "size": [
+        5.199999809265137,
+        4.506506443023682,
+        2.880000114440918
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "market_lod1.glb",
+      "triangles": 672,
+      "render_vertices": 1312,
+      "bytes": 47192,
+      "size": [
+        5.199999809265137,
+        4.539999961853027,
+        2.880000114440918
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "market_lod2.glb",
+      "triangles": 436,
+      "render_vertices": 856,
+      "bytes": 31180,
+      "size": [
+        5.199999809265137,
+        4.539999961853027,
+        2.880000114440918
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1560,
+      "triangles": 812,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 1312,
+      "triangles": 672,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 856,
+      "triangles": 436,
+      "team_mask_preserved": true
+    }
+  ]
+}

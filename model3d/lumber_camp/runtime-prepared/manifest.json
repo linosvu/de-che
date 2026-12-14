@@ -1,0 +1,64 @@
+{
+  "footprint": [
+    4,
+    4
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "file": "lumber_camp_lod0.glb",
+      "triangles": 612,
+      "render_vertices": 1146,
+      "bytes": 41556,
+      "size": [
+        3.4000000953674316,
+        3.509999990463257,
+        2.5475876331329346
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "lumber_camp_lod1.glb",
+      "triangles": 464,
+      "render_vertices": 900,
+      "bytes": 32792,
+      "size": [
+        3.4000000953674316,
+        3.509999990463257,
+        2.5475876331329346
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "lumber_camp_lod2.glb",
+      "triangles": 248,
+      "render_vertices": 492,
+      "bytes": 18400,
+      "size": [
+        3.4000000953674316,
+        3.509999990463257,
+        2.5
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1146,
+      "triangles": 612,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 900,
+      "triangles": 464,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 492,
+      "triangles": 248,
+      "team_mask_preserved": true
+    }
+  ]
+}

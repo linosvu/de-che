@@ -1,0 +1,68 @@
+{
+  "primaryberry_depleted.glb": {
+    "triangles": 480,
+    "render_vertices": 252,
+    "texture": [
+      512,
+      512
+    ],
+    "primitives": 1,
+    "materials": 1,
+    "bytes": 291696
+  },
+  "primaryberry_depleted_lod1.glb": {
+    "triangles": 216,
+    "render_vertices": 120,
+    "texture": [
+      512,
+      512
+    ],
+    "primitives": 1,
+    "materials": 1,
+    "bytes": 284840
+  },
+  "primaryberry_depleted_lod2.glb": {
+    "triangles": 96,
+    "render_vertices": 60,
+    "texture": [
+      512,
+      512
+    ],
+    "primitives": 1,
+    "materials": 1,
+    "bytes": 281712
+  },
+  "primaryberry_lod0.glb": {
+    "triangles": 924,
+    "render_vertices": 496,
+    "texture": [
+      512,
+      512
+    ],
+    "primitives": 1,
+    "materials": 1,
+    "bytes": 304228
+  },
+  "primaryberry_lod1.glb": {
+    "triangles": 414,
+    "render_vertices": 241,
+    "texture": [
+      512,
+      512
+    ],
+    "primitives": 1,
+    "materials": 1,
+    "bytes": 290856
+  },
+  "primaryberry_lod2.glb": {
+    "triangles": 184,
+    "render_vertices": 126,
+    "texture": [
+      512,
+      512
+    ],
+    "primitives": 1,
+    "materials": 1,
+    "bytes": 284872
+  }
+}

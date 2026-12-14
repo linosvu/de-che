@@ -10,6 +10,9 @@ obj/
 .vs/
 TestResults/
 
+# Local tools, Godot runtime downloads, logs and generated app data
+.tmp/
+
 # OS
 Thumbs.db
 .DS_Store

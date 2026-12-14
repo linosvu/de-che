@@ -1,0 +1,24 @@
+{
+  "building_type": "stable",
+  "display_name": "Chuồng Ngựa",
+  "age": "feudal",
+  "max_hp": 1200,
+  "armor": 0,
+  "line_of_sight": 12.0,
+  "cost": { "food": 0, "wood": 175, "gold": 0, "stone": 0 },
+  "build_time": 50,
+  "size_class": "medium",
+  "footprint": { "x": 6.0, "z": 6.0 },
+  "collision_size": { "x": 6.0, "y": 4.0, "z": 6.0 },
+  "interaction_radius": 2.0,
+  "population_cap": 0,
+  "drop_off": [],
+  "trains": ["scout_cavalry", "light_cavalry", "knight", "cavalier", "paladin"],
+  "researches": ["light_cavalry", "knight_upgrade", "paladin"],
+
+
+  "icon": "res://assets/ui/icons/stable.png",
+  "glb_path": "res://assets/buildings/stable/stable_lod0.glb",
+  "scene_path": "res://scenes/buildings/stable.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 4.0 }
+}

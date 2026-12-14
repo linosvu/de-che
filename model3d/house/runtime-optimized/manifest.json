@@ -1,0 +1,127 @@
+{
+  "source": "runtime-prepared/house_prepared.blend",
+  "footprint": [
+    4,
+    4
+  ],
+  "baseline": [
+    {
+      "lod": 0,
+      "file": "house_lod0.glb",
+      "triangles": 780,
+      "render_vertices": 1528,
+      "bytes": 54804,
+      "size": [
+        3.799999952316284,
+        2.812408447265625,
+        2.734440565109253
+      ],
+      "boundary_edges": 214,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    },
+    {
+      "lod": 1,
+      "file": "house_lod1.glb",
+      "triangles": 439,
+      "render_vertices": 739,
+      "bytes": 27508,
+      "size": [
+        3.799999952316284,
+        2.8125715255737305,
+        2.7404255867004395
+      ],
+      "boundary_edges": 217,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    },
+    {
+      "lod": 2,
+      "file": "house_lod2.glb",
+      "triangles": 204,
+      "render_vertices": 341,
+      "bytes": 13380,
+      "size": [
+        3.7187371253967285,
+        2.8182003498077393,
+        2.72886061668396
+      ],
+      "boundary_edges": 164,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    }
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "file": "house_lod0.glb",
+      "triangles": 607,
+      "render_vertices": 582,
+      "bytes": 23460,
+      "size": [
+        3.799999952316284,
+        2.8126466274261475,
+        2.734440565109253
+      ],
+      "boundary_edges": 201,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    },
+    {
+      "lod": 1,
+      "file": "house_lod1.glb",
+      "triangles": 310,
+      "render_vertices": 363,
+      "bytes": 14688,
+      "size": [
+        3.799999952316284,
+        2.812570571899414,
+        2.735560655593872
+      ],
+      "boundary_edges": 158,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    },
+    {
+      "lod": 2,
+      "file": "house_lod2.glb",
+      "triangles": 110,
+      "render_vertices": 206,
+      "bytes": 8464,
+      "size": [
+        3.7187371253967285,
+        2.8182477951049805,
+        2.7135331630706787
+      ],
+      "boundary_edges": 130,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 582,
+      "triangles": 607,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 363,
+      "triangles": 310,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 206,
+      "triangles": 110,
+      "team_mask_preserved": true
+    }
+  ]
+}

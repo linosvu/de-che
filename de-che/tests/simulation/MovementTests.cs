@@ -191,6 +191,32 @@ public class MovementTests
         public float SampleHeight(float x, float z) => 0f;
     }
 
+    // Góc navmesh thật ở đầu tường (x 0..1, z ≤ -2) sau khi bake agent 0,5: mép ngang z=-1,25, mép vát
+    // x+z=0, mép dọc x=1,75. Path bám đúng các mép đó; unit đứng sát mép, lệch ra ngoài vài mm.
+    private sealed class ChamferCornerPathService : IPathService
+    {
+        public SimVec3[]? ComputePath(SimVec3 from, SimVec3 to, float agentRadius) => new[]
+        {
+            new SimVec3(from.X, 0f, -1.25f), new SimVec3(1.25f, 0f, -1.25f), new SimVec3(1.75f, 0f, -1.75f),
+            new SimVec3(3.57f, 0f, -4.2f), to,
+        };
+        public SimVec3 FindNearestReachable(SimVec3 destination, float searchRadius = 4f) => destination;
+        public bool IsWalkable(SimVec3 p) => p.Z >= -1.30f || p.X >= 1.70f || p.X + p.Z >= -0.07f;
+        public float SampleHeight(float x, float z) => 0f;
+    }
+
+    [Fact]
+    public void UnitHuggingChamferedCornerKeepsMoving()
+    {
+        var (world, ticks) = NewGame(new ChamferCornerPathService());
+        int id = world.SpawnUnit(Villager(1, 1.068f, -1.257f));
+        var destination = new SimVec3(6.75f, 0f, -8.5f);
+        ticks.Enqueue(new MoveCommand(1, new[] { id }, destination));
+        Run(ticks, 120);
+        var unit = world.Units[id];
+        Assert.True(SimVec3.DistanceXZ(unit.Position, destination) < 0.5f, $"unit kẹt ở góc vát tại {unit.Position} ({unit.Behavior})");
+    }
+
     [Fact]
     public void GroupRouteSqueezesAndSlidesLanes()
     {
@@ -287,10 +313,102 @@ public class MovementTests
             Assert.Equal(UnitBehavior.Idle, unit.Behavior);
             Assert.True(SimVec3.DistanceXZ(unit.Position, destination) <= DestinationPlanner.MaxRadius + 0.5f);
         }
+        float minPair = float.MaxValue;
         for (int i = 0; i < ids.Length; i++)
             for (int j = i + 1; j < ids.Length; j++)
-                Assert.True(SimVec3.DistanceXZ(world.Units[ids[i]].Position, world.Units[ids[j]].Position) >= 2f * Radius - 0.1f);
+                minPair = Math.Min(minPair, SimVec3.DistanceXZ(world.Units[ids[i]].Position, world.Units[ids[j]].Position));
+        Assert.True(minPair >= 1.8f, $"nhóm 10 phải giữ spacing ~2 wu, được {minPair:0.00}");
         Assert.InRange(world.PathRequests, 1, ids.Length * 2);
+    }
+
+    // Kiểu AoE: tới đích nhóm đứng thành khối hàng × cột vuông góc hướng đi; unit tự đi vào ô
+    // (không dịch tức thời), không quay đầu ở gần đích và đứng yên rồi thì không bị đẩy.
+    [Fact]
+    public void GroupSettlesIntoFacingFormationWithoutJumps()
+    {
+        var (world, ticks) = NewGame();
+        var ids = SpawnGrid(world, 1, 20, -24f, -4f, 2f, 5);
+        var destination = new SimVec3(10f, 0f, 0f);
+        ticks.Enqueue(new MoveCommand(1, ids, destination));
+        var last = ids.ToDictionary(id => id, id => world.Units[id].Position);
+        var heading = new Dictionary<int, (float X, float Z)>();
+        float maxStep = 0f;
+        int reversals = 0;
+        for (int t = 0; t < 600 && !(t > 1 && ids.All(id => world.Units[id].Behavior == UnitBehavior.Idle)); t++)
+        {
+            Run(ticks, 1);
+            foreach (int id in ids)
+            {
+                var p = world.Units[id].Position;
+                float dx = p.X - last[id].X, dz = p.Z - last[id].Z;
+                float step = MathF.Sqrt(dx * dx + dz * dz);
+                maxStep = Math.Max(maxStep, step);
+                if (step > 0.02f)
+                {
+                    if (heading.TryGetValue(id, out var h) && h.X * dx + h.Z * dz < 0f && SimVec3.DistanceXZ(p, destination) < 6f)
+                        reversals++;
+                    heading[id] = (dx, dz);
+                }
+                last[id] = p;
+            }
+        }
+
+        Assert.All(ids, id => Assert.Equal(UnitBehavior.Idle, world.Units[id].Behavior));
+        Assert.True(maxStep <= 0.4f, $"có cú nhảy {maxStep:0.000} wu trong một tick");
+        Assert.True(reversals <= 2, $"{reversals} lần quay đầu gần đích");
+        var final = ids.Select(id => world.Units[id].Position).ToList();
+        float minPair = float.MaxValue;
+        for (int i = 0; i < final.Count; i++)
+            for (int j = i + 1; j < final.Count; j++)
+                minPair = Math.Min(minPair, SimVec3.DistanceXZ(final[i], final[j]));
+        // AoE/Req 5.4: ô đích ~2 wu; nhóm lớn có thể siết tối đa để vừa MaxRadius 4 wu.
+        Assert.True(minPair >= 1.4f, $"đứng sát nhau {minPair:0.00}");
+        // 20 unit → 5 cột × 4 hàng vuông góc hướng đi: chiếu lên hướng đi thì thành 4 cụm cách nhau một ô.
+        float sx = 10f - ids.Average(id => -24f + (id - ids[0]) % 5 * 2f), sz = 0f - ids.Average(id => -4f + (id - ids[0]) / 5 * 2f);
+        float norm = MathF.Sqrt(sx * sx + sz * sz);
+        var depth = final.Select(p => (p.X * sx + p.Z * sz) / norm).Order().ToList();
+        int rows = 1 + depth.Zip(depth.Skip(1), (a, b) => b - a).Count(gap => gap > 0.5f);
+        Assert.Equal(4, rows);
+        // Ô ngoài cùng của nhóm 20 có thể chạm mép MaxRadius khi spacing ~1.6.
+        Assert.All(final, p => Assert.True(SimVec3.DistanceXZ(p, destination) <= DestinationPlanner.MaxRadius + 0.75f));
+    }
+
+    [Fact]
+    public void SmallGroupSettlesWithAoESpacing()
+    {
+        var (world, ticks) = NewGame();
+        var ids = SpawnGrid(world, 1, 9, -20f, -2f, 1.2f, 3);
+        var destination = new SimVec3(8f, 0f, 0f);
+        ticks.Enqueue(new MoveCommand(1, ids, destination));
+        Run(ticks, 500);
+
+        Assert.All(ids, id => Assert.Equal(UnitBehavior.Idle, world.Units[id].Behavior));
+        var final = ids.Select(id => world.Units[id].Position).ToList();
+        float minPair = float.MaxValue;
+        for (int i = 0; i < final.Count; i++)
+            for (int j = i + 1; j < final.Count; j++)
+                minPair = Math.Min(minPair, SimVec3.DistanceXZ(final[i], final[j]));
+        Assert.True(minPair >= 1.8f, $"nhóm nhỏ phải giữ spacing ~2 wu, được {minPair:0.00}");
+        Assert.All(final, p => Assert.True(SimVec3.DistanceXZ(p, destination) <= DestinationPlanner.MaxRadius + 0.25f));
+    }
+
+    // Trước đây ô lệch bị SegmentClear chặn thì DefaultIfEmpty(center) gán cả nhóm một điểm → dồn cục.
+    [Fact]
+    public void BlockedIdealSlotsStillGetUniqueTargets()
+    {
+        var (world, ticks) = NewGame();
+        var ids = SpawnGrid(world, 1, 3, -12f, -1.2f, 1.2f, 3);
+        var destination = new SimVec3(0f, 0f, 0f);
+        ticks.Enqueue(new MoveCommand(1, ids, destination));
+        Run(ticks, 400);
+
+        Assert.All(ids, id => Assert.Equal(UnitBehavior.Idle, world.Units[id].Behavior));
+        var final = ids.Select(id => world.Units[id].Position).ToList();
+        float minPair = float.MaxValue;
+        for (int i = 0; i < final.Count; i++)
+            for (int j = i + 1; j < final.Count; j++)
+                minPair = Math.Min(minPair, SimVec3.DistanceXZ(final[i], final[j]));
+        Assert.True(minPair >= 1.8f, $"3 unit không được chồng: {minPair:0.00}");
     }
 
     // Nhóm rộng gặp tường: phải tỏa sang khoảng trống và qua cùng lúc, không xếp hàng một lối.
@@ -450,18 +568,18 @@ public class MovementTests
     {
         var (world, ticks) = NewGame(new BlockedRectPathService(5f, 15f, -5f, 5f));
         var ids = SpawnGrid(world, 1, 6, -10f, 0f, 1.2f, 3);
-        ticks.Enqueue(new MoveCommand(1, new[] { ids[0] }, new SimVec3(7f, 0f, 0f)));
+        // Đích sâu trong vùng chặn (5..15) → đứng mép gần nhất (x≈15) + một alert.
+        ticks.Enqueue(new MoveCommand(1, new[] { ids[0] }, new SimVec3(12f, 0f, 0f)));
         var first = Run(ticks, 1).Single();
 
         var alert = Assert.Single(first.Alerts);
         Assert.Equal(AlertEventType.PathBlocked, alert.Type);
         var chosen = world.Units[ids[0]].TargetPosition;
-        Assert.True(MathF.Abs(chosen.X - 4.99f) < 0.02f, $"đích chọn ({chosen.X:0.00},{chosen.Z:0.00})");
+        Assert.True(MathF.Abs(chosen.X - 15.01f) < 0.02f, $"đích chọn ({chosen.X:0.00},{chosen.Z:0.00})");
 
-        ticks.Enqueue(new MoveCommand(1, ids[1..], new SimVec3(10f, 0f, 0f)));
-        var group = Run(ticks, 1).Single();
-        Assert.Single(group.Alerts);
-        Assert.All(ids[1..], id => Assert.True(world.Units[id].TargetPosition.X < 5f));
+        ticks.Enqueue(new MoveCommand(1, ids[1..], new SimVec3(12f, 0f, 0f)));
+        Run(ticks, 1);
+        Assert.All(ids[1..], id => Assert.True(world.Units[id].TargetPosition.X > 14f));
     }
 
     private sealed class RecordingMovement : IMovementAlgorithm

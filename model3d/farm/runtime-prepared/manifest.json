@@ -1,0 +1,67 @@
+{
+  "footprint": [
+    6,
+    6
+  ],
+  "crop_rows": 4,
+  "path": "central gap",
+  "material": "opaque vertex color, no textures",
+  "lods": [
+    {
+      "lod": 0,
+      "file": "farm_lod0.glb",
+      "triangles": 234,
+      "render_vertices": 604,
+      "bytes": 21904,
+      "size": [
+        5.800000190734863,
+        5.800000190734863,
+        0.4000000059604645
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "farm_lod1.glb",
+      "triangles": 82,
+      "render_vertices": 212,
+      "bytes": 8464,
+      "size": [
+        5.800000190734863,
+        5.800000190734863,
+        0.3100000023841858
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "farm_lod2.glb",
+      "triangles": 18,
+      "render_vertices": 36,
+      "bytes": 2440,
+      "size": [
+        5.800000190734863,
+        5.800000190734863,
+        0.03500000014901161
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 604,
+      "triangles": 234,
+      "palette_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 212,
+      "triangles": 82,
+      "palette_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 36,
+      "triangles": 18,
+      "palette_preserved": true
+    }
+  ]
+}

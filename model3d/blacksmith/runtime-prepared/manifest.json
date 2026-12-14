@@ -1,0 +1,66 @@
+{
+  "footprint": [
+    6,
+    6
+  ],
+  "outdoor": true,
+  "alpha": "base=0 ember=.5 team=1",
+  "lods": [
+    {
+      "lod": 0,
+      "file": "blacksmith_lod0.glb",
+      "triangles": 656,
+      "render_vertices": 1304,
+      "bytes": 46864,
+      "size": [
+        4.300000190734863,
+        4.135000228881836,
+        3.009999990463257
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "blacksmith_lod1.glb",
+      "triangles": 476,
+      "render_vertices": 944,
+      "bytes": 34260,
+      "size": [
+        4.300000190734863,
+        4.135000228881836,
+        3.009999990463257
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "blacksmith_lod2.glb",
+      "triangles": 368,
+      "render_vertices": 728,
+      "bytes": 26696,
+      "size": [
+        4.300000190734863,
+        4.135000228881836,
+        3.009999990463257
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1304,
+      "triangles": 656,
+      "team_and_glow_masks_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 944,
+      "triangles": 476,
+      "team_and_glow_masks_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 728,
+      "triangles": 368,
+      "team_and_glow_masks_preserved": true
+    }
+  ]
+}

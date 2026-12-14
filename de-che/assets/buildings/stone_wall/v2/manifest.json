@@ -1,0 +1,129 @@
+{
+  "version": 2,
+  "modules": [
+    {
+      "file": "pier_intact_lod0.glb",
+      "triangles": 148
+    },
+    {
+      "file": "pier_intact_lod1.glb",
+      "triangles": 148
+    },
+    {
+      "file": "pier_intact_lod2.glb",
+      "triangles": 88
+    },
+    {
+      "file": "arm_intact_lod0.glb",
+      "triangles": 132
+    },
+    {
+      "file": "arm_intact_lod1.glb",
+      "triangles": 60
+    },
+    {
+      "file": "arm_intact_lod2.glb",
+      "triangles": 60
+    },
+    {
+      "file": "pier_damaged_lod0.glb",
+      "triangles": 100
+    },
+    {
+      "file": "pier_damaged_lod1.glb",
+      "triangles": 100
+    },
+    {
+      "file": "pier_damaged_lod2.glb",
+      "triangles": 40
+    },
+    {
+      "file": "arm_damaged_lod0.glb",
+      "triangles": 96
+    },
+    {
+      "file": "arm_damaged_lod1.glb",
+      "triangles": 48
+    },
+    {
+      "file": "arm_damaged_lod2.glb",
+      "triangles": 48
+    },
+    {
+      "file": "pier_rubble_lod0.glb",
+      "triangles": 60
+    },
+    {
+      "file": "pier_rubble_lod1.glb",
+      "triangles": 60
+    },
+    {
+      "file": "pier_rubble_lod2.glb",
+      "triangles": 28
+    },
+    {
+      "file": "arm_rubble_lod0.glb",
+      "triangles": 36
+    },
+    {
+      "file": "arm_rubble_lod1.glb",
+      "triangles": 24
+    },
+    {
+      "file": "arm_rubble_lod2.glb",
+      "triangles": 24
+    }
+  ],
+  "textures": 0,
+  "integration": "Stone wall V2: drag build, 8-way connections, capped ends, damage and rubble",
+  "validation": {
+    "godot_checks_passed": 19,
+    "simulation_passed": 856
+  },
+  "integration_files": [
+    {
+      "sha256": "876D02A0C9FF7EC66F5055059B23811D0A34CF4C566519135DDCE2B3E2011DE4",
+      "path": "de-che/core/commands/GameCommands.cs"
+    },
+    {
+      "sha256": "6FD81B87644B779EDBB8771AE764D276E7684B9958F104A1A7C81E0F8917D2B6",
+      "path": "de-che/core/systems/WallLine.cs"
+    },
+    {
+      "sha256": "2D2309A059132B84D0062FA57B503388501BB5E34286996BF4FA82D7CD82A389",
+      "path": "de-che/core/systems/PlacementSystem.cs"
+    },
+    {
+      "sha256": "A588C1087D8DD663AE25502528937F260D415DA8554D14E35D4E3E9D691D206D",
+      "path": "de-che/core/systems/ConstructionSystem.cs"
+    },
+    {
+      "sha256": "40A58E6AC7D38CB26FE68A00AC6D51C986D277BBB9BD2B0BB2DFC049271A5220",
+      "path": "de-che/core/simulation/WorldSimulation.cs"
+    },
+    {
+      "sha256": "697A54B1C88F9508B9CBE332057FEF34E4001BFAF7676A7928301648F13721F5",
+      "path": "de-che/nodes/SimulationManager.cs"
+    },
+    {
+      "sha256": "F5106DBCC8A20C51D63F209EEB4E88C2F569C4C9446DC70DC1C4929EFF62D132",
+      "path": "de-che/nodes/WorldRenderer.gd"
+    },
+    {
+      "sha256": "70FCED9DC68945FDFA38A0B60DE617017BD88BDBB23D481855EFCBE81C6087C3",
+      "path": "de-che/nodes/input/GameInputHandler.gd"
+    },
+    {
+      "sha256": "3DCD11B49776D6B1147830FE40F7656562B30D4140D5654A9DDAD0825CAF245A",
+      "path": "de-che/ui/hud/ActionBar.gd"
+    },
+    {
+      "sha256": "BAB6C42DCB901BBA5BF6110E538651878B2BA7C30D3929A374910D9F798EF1F1",
+      "path": "de-che/data/buildings/stone_wall.json"
+    },
+    {
+      "sha256": "7DC6AD99AEB10368A51D80E1F484C8F635EB7EE0FC30A9AE214C9927BF9449E0",
+      "path": "de-che/assets/buildings/stone_wall/v2/WallVisualsV2.gd"
+    }
+  ]
+}

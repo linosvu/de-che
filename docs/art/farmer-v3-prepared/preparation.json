@@ -1,0 +1,54 @@
+{
+  "file": "D:\\APP\\GAME1\\model3d\\farmer\\farmer_v3_prepared.blend",
+  "scale_factor": 1.7508547973169786,
+  "height": 1.75,
+  "texture": [
+    1024,
+    1024
+  ],
+  "packed": true,
+  "team_loops": 205,
+  "clips": {
+    "idle": {
+      "start": 1,
+      "end": 369,
+      "seconds": 15.333333333333334,
+      "max_ground_lift": 0.03303271532058716
+    },
+    "walk": {
+      "start": 1,
+      "end": 57,
+      "seconds": 2.3333333333333335,
+      "max_ground_lift": 0.046099163591861725
+    },
+    "run": {
+      "start": 1,
+      "end": 31,
+      "seconds": 1.25,
+      "max_ground_lift": 0.042171213775873184
+    },
+    "chop": {
+      "start": 1,
+      "end": 159,
+      "seconds": 6.583333333333333,
+      "max_ground_lift": 0.033660560846328735
+    }
+  },
+  "lods": [
+    {
+      "name": "Farmer_v3_LOD0",
+      "vertices": 544,
+      "triangles": 1084
+    },
+    {
+      "name": "Farmer_v3_LOD1",
+      "vertices": 175,
+      "triangles": 346
+    },
+    {
+      "name": "Farmer_v3_LOD2",
+      "vertices": 104,
+      "triangles": 204
+    }
+  ]
+}

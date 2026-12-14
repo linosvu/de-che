@@ -1,0 +1,18 @@
+{
+  "build": {
+    "duration": 1,
+    "key_poses": 32,
+    "loop_closed": true,
+    "added_spine_lean_degrees": [
+      18,
+      50
+    ],
+    "previous_added_spine_lean_degrees": [
+      5,
+      17
+    ]
+  },
+  "tool": "right-hand hammer attached to evaluated closed-fist center; free left hand clear of arc",
+  "shared_with": "repair",
+  "unchanged": "all resource clips and original meshes"
+}

@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | CreatERROR: .NET: Assemblies not found
+   at: initialize (modules/mono/mono_gd/gd_mono.cpp:650)
+
+================================================================
+CrashHandlerException: Program crashed with signal 11
+Engine version: Godot Engine v4.7.2.stable.mono.official (ed1daf0bf001b61586d9930840f2f1394092c079)
+Dumping the backtrace. Please include this when reporting the bug on: https://github.com/godotengine/godot/issues
+Load address: 7ff5dd7c0000
+
+[1] 7ff7218f4a61 (main+4134a61) - no debug info in PE/COFF executable
+[2] 7ffacdca4b92 (ntdll.dll+124b92) - no debug info in PE/COFF executable
+[3] 7ffacdce64ae (ntdll.dll+1664ae) - no debug info in PE/COFF executable
+[4] 7ffacdc44064 (ntdll.dll+c4064) - no debug info in PE/COFF executable
+[5] 7ffacdce5ded (ntdll.dll+165ded) - no debug info in PE/COFF executable
+[6] -1 (main+-7ff71d7c0001) - no debug info in PE/COFF executable
+-- END OF C++ BACKTRACE --
+================================================================

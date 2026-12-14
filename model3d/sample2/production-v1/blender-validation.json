@@ -1,0 +1,122 @@
+[
+  {
+    "lod": 0,
+    "clips": {
+      "rest": {
+        "samples": 1,
+        "max_foot_edge_stretch": 1.0000002620284218,
+        "max_adjacent_sample_motion_m": 0,
+        "ground_lift_min_m": 7.89346630991226e-08,
+        "ground_lift_max_m": 7.89346630991226e-08
+      },
+      "idle": {
+        "samples": 184,
+        "max_foot_edge_stretch": 1.4251416786709625,
+        "max_adjacent_sample_motion_m": 0.04046700311422529,
+        "ground_lift_min_m": -0.03027745823728322,
+        "ground_lift_max_m": -0.016428704465149553
+      },
+      "walk": {
+        "samples": 48,
+        "max_foot_edge_stretch": 1.1533344012159434,
+        "max_adjacent_sample_motion_m": 0.1803814229867793,
+        "ground_lift_min_m": -0.0013538826806031615,
+        "ground_lift_max_m": 8.509353991770781e-05
+      },
+      "run": {
+        "samples": 30,
+        "max_foot_edge_stretch": 1.3569214713685103,
+        "max_adjacent_sample_motion_m": 0.3199188791211604,
+        "ground_lift_min_m": -0.07122871768446393,
+        "ground_lift_max_m": -0.00926556207590704
+      },
+      "attack": {
+        "samples": 48,
+        "max_foot_edge_stretch": 1.1910927668026123,
+        "max_adjacent_sample_motion_m": 0.5883442759710197,
+        "ground_lift_min_m": -0.030009782271913976,
+        "ground_lift_max_m": -0.030009782271913976
+      }
+    }
+  },
+  {
+    "lod": 1,
+    "clips": {
+      "rest": {
+        "samples": 1,
+        "max_foot_edge_stretch": 1.0000001604006759,
+        "max_adjacent_sample_motion_m": 0,
+        "ground_lift_min_m": 0.00021998033065823852,
+        "ground_lift_max_m": 0.00021998033065823852
+      },
+      "idle": {
+        "samples": 184,
+        "max_foot_edge_stretch": 1.389786681147298,
+        "max_adjacent_sample_motion_m": 0.04067297239590944,
+        "ground_lift_min_m": -0.042346325662125595,
+        "ground_lift_max_m": -0.020081765124791998
+      },
+      "walk": {
+        "samples": 48,
+        "max_foot_edge_stretch": 1.127677316001517,
+        "max_adjacent_sample_motion_m": 0.17922551859273708,
+        "ground_lift_min_m": -0.012398807529138248,
+        "ground_lift_max_m": 0.00028917508515719973
+      },
+      "run": {
+        "samples": 30,
+        "max_foot_edge_stretch": 1.349601341416449,
+        "max_adjacent_sample_motion_m": 0.31624926098635425,
+        "ground_lift_min_m": -0.08632071946107299,
+        "ground_lift_max_m": -0.018687726535396455
+      },
+      "attack": {
+        "samples": 48,
+        "max_foot_edge_stretch": 1.147418620995366,
+        "max_adjacent_sample_motion_m": 0.5942471799560315,
+        "ground_lift_min_m": -0.042038378401748365,
+        "ground_lift_max_m": -0.042038378401748365
+      }
+    }
+  },
+  {
+    "lod": 2,
+    "clips": {
+      "rest": {
+        "samples": 1,
+        "max_foot_edge_stretch": 1.0000001186412224,
+        "max_adjacent_sample_motion_m": 0,
+        "ground_lift_min_m": -0.02092716036276172,
+        "ground_lift_max_m": -0.02092716036276172
+      },
+      "idle": {
+        "samples": 184,
+        "max_foot_edge_stretch": 1.2621744951383034,
+        "max_adjacent_sample_motion_m": 0.040508990655591985,
+        "ground_lift_min_m": -0.05689062595205303,
+        "ground_lift_max_m": -0.04026927152796728
+      },
+      "walk": {
+        "samples": 48,
+        "max_foot_edge_stretch": 1.0749097267506773,
+        "max_adjacent_sample_motion_m": 0.17138084431759154,
+        "ground_lift_min_m": -0.0348004501165363,
+        "ground_lift_max_m": -0.022437114720943212
+      },
+      "run": {
+        "samples": 30,
+        "max_foot_edge_stretch": 1.1670290126934078,
+        "max_adjacent_sample_motion_m": 0.313138970150983,
+        "ground_lift_min_m": -0.08557648719388797,
+        "ground_lift_max_m": -0.032500836797508315
+      },
+      "attack": {
+        "samples": 48,
+        "max_foot_edge_stretch": 1.1197778228993844,
+        "max_adjacent_sample_motion_m": 0.5700590475984175,
+        "ground_lift_min_m": -0.05651329160331574,
+        "ground_lift_max_m": -0.05651329160331574
+      }
+    }
+  }
+]

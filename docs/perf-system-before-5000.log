@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+BENCH config units_per_player=2500 map=debug map_size=512 players=2 measure=15.0
+BENCH units=5000
+BENCH units_requested=5000
+BENCH map_mode=debug
+BENCH players=2
+BENCH resources=0
+BENCH sim_buildings=0
+BENCH rendered_units=5000
+BENCH buildings=200
+BENCH frames=1153
+BENCH fps_avg=76.8370333070654
+BENCH fps_1pct_low=40.3074104290873
+BENCH frame_ms_p50=12.4245557785034
+BENCH frame_ms_p99=24.8093338012695
+BENCH frame_ms_max=138.891662597656
+BENCH frame_max_at_s=10.2938603333333
+BENCH frames_over_33ms=10
+BENCH frames_over_50ms=6
+BENCH tick_samples=300
+BENCH tick_ms_avg=14.3839733333333
+BENCH tick_ms_max=37.85
+BENCH emit_ms_avg=3.43123
+BENCH emit_ms_max=117.468
+BENCH nav_bake_ms=297
+BENCH path_queries=100
+BENCH paths_found=100
+BENCH path_total_ms=23.333
+BENCH path_frame_max_ms=3.387
+BENCH draw_calls_avg=39.561144839549
+BENCH draw_calls_max=61.0
+BENCH nodes_max=623.0
+BENCH static_mem_mb_max=113.478034973145
+BENCH gpu=NVIDIA GeForce RTX 5060
+BENCH cpu=12th Gen Intel(R) Core(TM) i5-12400F
+BENCH gate fps=true tick=true path=true

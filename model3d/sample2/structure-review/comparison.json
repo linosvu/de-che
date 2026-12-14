@@ -1,0 +1,46 @@
+{
+  "sample1_repaired": {
+    "vertices": 884,
+    "triangles": 1686,
+    "tri_faces": 1571,
+    "quad_faces": 6,
+    "ngons": 19,
+    "uv_islands": 73,
+    "uv_triangle_area_sum": 1.3267416825106546,
+    "uv_zero_area_triangles": 0,
+    "uv_bounds": [
+      [
+        0.001220703125,
+        0.001220703125
+      ],
+      [
+        0.99853515625,
+        0.99560546875
+      ]
+    ]
+  },
+  "sample2_original": {
+    "vertices": 1272,
+    "triangles": 2440,
+    "tri_faces": 382,
+    "quad_faces": 1029,
+    "ngons": 0,
+    "uv_islands": 41,
+    "uv_triangle_area_sum": 0.7343351021801965,
+    "uv_zero_area_triangles": 0,
+    "uv_bounds": [
+      [
+        0.0011599957942962646,
+        0.0011599957942962646
+      ],
+      [
+        0.99859619140625,
+        0.9888491630554199
+      ]
+    ]
+  },
+  "same_bone_names": true,
+  "same_parent_names": true,
+  "max_rest_head_distance": 0.019943023693630636,
+  "smart_uv_operator_history": "Cannot determine from UV layer name alone"
+}

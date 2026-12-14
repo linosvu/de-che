@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+GROUND_PLANE_FACES [(1.0, 0.0, 1.0), (-1.0, 0.0, 1.0), (1.0, 0.0, -1.0), (-1.0, 0.0, 1.0), (-1.0, 0.0, -1.0), (1.0, 0.0, -1.0)]
+GROUND_HEIGHTMAP_SAMPLE (-0.25, -0.25) (-0.25, 0.0, -0.25)
+GROUND_HEIGHTMAP_SAMPLE (0.25, 0.25) (0.25, 0.5, 0.25)
+GROUND_HEIGHTMAP_SAMPLE (0.25, -0.25) (0.25, 0.0, -0.25)
+WARNING: Property agent_height is ceiled to cell_height voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:367)
+WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.
+   at: generator_bake_from_source_geometry_data (modules/navigation_3d/3d/nav_mesh_generator_3d.cpp:370)
+GROUND_BANK_REPRO simulation_y=-1.30929052829742 rendered_ground=-0.05
+ERROR: TERRAIN_GROUNDING_CHECK FAIL: worker feet stay above the rendered bank
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scenes/benchmark/TerrainGroundingChecks.gd:10)
+       [1] _ready (res://scenes/benchmark/TerrainGroundingChecks.gd:57)
+TERRAIN_GROUNDING_CHECK FAIL checks=1

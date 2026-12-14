@@ -1,0 +1,80 @@
+{
+  "height": 1.77,
+  "source_triangles": 1085,
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 732,
+      "render_vertices": 1065,
+      "bytes": 61260,
+      "nonmanifold_edges": 0
+    },
+    {
+      "lod": 1,
+      "triangles": 418,
+      "render_vertices": 637,
+      "bytes": 37112,
+      "nonmanifold_edges": 0
+    },
+    {
+      "lod": 2,
+      "triangles": 214,
+      "render_vertices": 355,
+      "bytes": 21224,
+      "nonmanifold_edges": 0
+    }
+  ],
+  "godot_runtime_verified": true,
+  "source_backup": "source-original.blend",
+  "repaired_source": "source-repaired.blend",
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1065,
+      "triangles": 732,
+      "height": 1.7699999809265137,
+      "ground": 0.0,
+      "parts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mask_preserved": true,
+      "degenerate_triangles": 0
+    },
+    {
+      "lod": 1,
+      "vertices": 637,
+      "triangles": 418,
+      "height": 1.7699999809265137,
+      "ground": 0.0,
+      "parts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mask_preserved": true,
+      "degenerate_triangles": 0
+    },
+    {
+      "lod": 2,
+      "vertices": 355,
+      "triangles": 214,
+      "height": 1.7699999809265137,
+      "ground": 0.0,
+      "parts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mask_preserved": true,
+      "degenerate_triangles": 0
+    }
+  ]
+}

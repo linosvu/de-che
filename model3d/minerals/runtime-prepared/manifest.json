@@ -1,0 +1,307 @@
+{
+  "asset": "Mineral deposits v1",
+  "unit": "metres; Blender Z up, glTF Y up",
+  "footprint": [
+    4,
+    4
+  ],
+  "pivot": "local ground center; side-by-side offset is preview only",
+  "workflow": "shared stone geometry + alpha ore mask authored in Blender; palette chosen in Godot",
+  "mask": "COLOR_0.a = ore mask, NOT transparency; RGB = base gray albedo",
+  "gold_preview": "precolored fallback; same geometry hashes as stone; use stone meshes for the shared Godot shader",
+  "reference_note": "28 triangles / 16 vertices text in image was not treated as verified whole-cluster topology",
+  "integration": "staging only; active DeChe project unchanged; no FPS claim",
+  "objects": {
+    "Mineral_Stone_LOD0": {
+      "triangles": 194,
+      "blender_vertices": 117,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        3.591214179992676,
+        2.578658103942871,
+        3.188493251800537
+      ],
+      "rocks": 10,
+      "ore_faces": 51,
+      "render_vertices": 526,
+      "bytes": 19588,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "ore_mask_values": [
+        0.0,
+        1.0
+      ],
+      "geometry_hash": "e7c59cbef29516aa5fda888e226e3a8d9a28e98509d0f696577eca6cf1e3a9cf",
+      "file": "mineral_stone_lod0.glb"
+    },
+    "Mineral_Stone_LOD1": {
+      "triangles": 86,
+      "blender_vertices": 57,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        3.5639095306396484,
+        2.352348566055298,
+        3.1542749404907227
+      ],
+      "rocks": 7,
+      "ore_faces": 23,
+      "render_vertices": 238,
+      "bytes": 9720,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "ore_mask_values": [
+        0.0,
+        1.0
+      ],
+      "geometry_hash": "ffa98629938d1cb6909e831c9252fb3374916f1f230e32af5abaacd703b3bed6",
+      "file": "mineral_stone_lod1.glb"
+    },
+    "Mineral_Stone_LOD2": {
+      "triangles": 44,
+      "blender_vertices": 32,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        2.703333854675293,
+        2.095637083053589,
+        3.1382298469543457
+      ],
+      "rocks": 5,
+      "ore_faces": 11,
+      "render_vertices": 128,
+      "bytes": 5948,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "ore_mask_values": [
+        0.0,
+        1.0
+      ],
+      "geometry_hash": "4258d0464662226805d2766ed053e4fc9ed9ba43bc848ab9affb03b4dd79ad92",
+      "file": "mineral_stone_lod2.glb"
+    },
+    "Mineral_Gold_LOD0": {
+      "triangles": 194,
+      "blender_vertices": 117,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        3.591214179992676,
+        2.578658103942871,
+        3.188493251800537
+      ],
+      "rocks": 10,
+      "ore_faces": 51,
+      "render_vertices": 526,
+      "bytes": 19584,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "ore_mask_values": [
+        0.0,
+        1.0
+      ],
+      "geometry_hash": "e7c59cbef29516aa5fda888e226e3a8d9a28e98509d0f696577eca6cf1e3a9cf",
+      "file": "mineral_gold_lod0.glb"
+    },
+    "Mineral_Gold_LOD1": {
+      "triangles": 86,
+      "blender_vertices": 57,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        3.5639095306396484,
+        2.352348566055298,
+        3.1542749404907227
+      ],
+      "rocks": 7,
+      "ore_faces": 23,
+      "render_vertices": 238,
+      "bytes": 9716,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "ore_mask_values": [
+        0.0,
+        1.0
+      ],
+      "geometry_hash": "ffa98629938d1cb6909e831c9252fb3374916f1f230e32af5abaacd703b3bed6",
+      "file": "mineral_gold_lod1.glb"
+    },
+    "Mineral_Gold_LOD2": {
+      "triangles": 44,
+      "blender_vertices": 32,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        2.703333854675293,
+        2.095637083053589,
+        3.1382298469543457
+      ],
+      "rocks": 5,
+      "ore_faces": 11,
+      "render_vertices": 128,
+      "bytes": 5944,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "ore_mask_values": [
+        0.0,
+        1.0
+      ],
+      "geometry_hash": "4258d0464662226805d2766ed053e4fc9ed9ba43bc848ab9affb03b4dd79ad92",
+      "file": "mineral_gold_lod2.glb"
+    },
+    "Mineral_Stone_Depleted": {
+      "triangles": 24,
+      "blender_vertices": 18,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        3.5617144107818604,
+        1.0600066184997559,
+        0.1281478852033615
+      ],
+      "rocks": 3,
+      "ore_faces": 0,
+      "render_vertices": 72,
+      "bytes": 4036,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "ore_mask_values": [
+        0.0
+      ],
+      "geometry_hash": "6633f26d195d5acbdc535dad3a68e0980bc0b9d47ae29e32076689b9e0b21538",
+      "file": "mineral_stone_depleted.glb"
+    }
+  },
+  "roundtrip_validation": {
+    "Mineral_Stone_LOD0": {
+      "passed": true,
+      "vertex_alpha_mask_preserved": true
+    },
+    "Mineral_Stone_LOD1": {
+      "passed": true,
+      "vertex_alpha_mask_preserved": true
+    },
+    "Mineral_Stone_LOD2": {
+      "passed": true,
+      "vertex_alpha_mask_preserved": true
+    },
+    "Mineral_Gold_LOD0": {
+      "passed": true,
+      "vertex_alpha_mask_preserved": true
+    },
+    "Mineral_Gold_LOD1": {
+      "passed": true,
+      "vertex_alpha_mask_preserved": true
+    },
+    "Mineral_Gold_LOD2": {
+      "passed": true,
+      "vertex_alpha_mask_preserved": true
+    },
+    "Mineral_Stone_Depleted": {
+      "passed": true,
+      "vertex_alpha_mask_preserved": true
+    }
+  },
+  "godot_validation": {
+    "engine": "Godot 4.7.2 stable mono",
+    "import_passed": true,
+    "runtime_check": {
+      "lods": [
+        {
+          "ore_mask_preserved": true,
+          "vertices": 526
+        },
+        {
+          "ore_mask_preserved": true,
+          "vertices": 238
+        },
+        {
+          "ore_mask_preserved": true,
+          "vertices": 128
+        }
+      ],
+      "shader_uniforms": 5,
+      "shared_mesh": true
+    },
+    "gpu_renderers": [
+      "Compatibility / OpenGL 3.3",
+      "Forward+ / Vulkan 1.4"
+    ],
+    "gpu_capture": "mineral_godot_preview.png",
+    "manual_lods": true,
+    "textures": 0,
+    "active_deche_project_modified": false,
+    "fps_benchmark_performed": false
+  }
+}

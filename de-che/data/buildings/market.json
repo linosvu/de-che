@@ -1,0 +1,22 @@
+{
+  "building_type": "market",
+  "display_name": "Chợ",
+  "age": "feudal",
+  "max_hp": 1200,
+  "armor": 0,
+  "line_of_sight": 12.0,
+  "cost": { "food": 0, "wood": 150, "gold": 0, "stone": 0 },
+  "build_time": 45,
+  "size_class": "medium",
+  "footprint": { "x": 6.0, "z": 6.0 },
+  "collision_size": { "x": 6.0, "y": 3.5, "z": 6.0 },
+  "interaction_radius": 2.0,
+  "population_cap": 0,
+  "drop_off": [],
+  "trains": [],
+  "researches": [],
+  "icon": "res://assets/ui/icons/market.png",
+  "glb_path": "res://assets/buildings/market/market_lod0.glb",
+  "scene_path": "res://scenes/buildings/market.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 4.0 }
+}

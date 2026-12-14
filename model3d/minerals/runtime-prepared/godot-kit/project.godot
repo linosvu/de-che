@@ -1,0 +1,14 @@
+; Isolated asset preview only; this is not the DeChe game project.
+config_version=5
+
+[application]
+config/name="Minerals Asset Preview"
+run/main_scene="res://Preview.tscn"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=800
+
+[rendering]
+renderer/rendering_method="forward_plus"
+environment/defaults/default_clear_color=Color(0.12,0.13,0.14,1)

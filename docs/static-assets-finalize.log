@@ -1,0 +1,12 @@
+00:02.219  blend            | Read blend: "D:\APP\GAME1\model3d\home\runtime-prepared\town_center_prepared.blend"
+D:\APP\GAME1\model3d\tools\finalize_static_assets.py:38: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  temp=bpy.data.materials.new('Temporary_Position');temp.use_nodes=True;ns=temp.node_tree.nodes;links=temp.node_tree.links
+00:03.047  image.write      | ERROR OpenImageIO write failed: Could not open file "\.thumbnails\large\blender_2584_73ccfa77fd95196afe16e09743d72b3a.png.png"
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Saved as "town_center_prepared.blend"
+STATIC_FINALIZE [{"level": 0, "triangles": 7996, "filled_faces": 0, "patch_areas": [], "mask_pixels": 56877}, {"level": 1, "triangles": 1996, "filled_faces": 0, "patch_areas": [], "mask_pixels": 17770}, {"level": 2, "triangles": 596, "filled_faces": 0, "patch_areas": [], "mask_pixels": 6486}]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

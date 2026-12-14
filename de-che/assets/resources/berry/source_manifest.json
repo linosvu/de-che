@@ -1,0 +1,234 @@
+{
+  "version": 2,
+  "source_snapshot": "primary_berry_before_v2.blend",
+  "reference_scene_preserved": true,
+  "canopy": "one closed outer shell, five faceted lobes, no buried cluster shells",
+  "coordinates": "metres; Blender Z up; glTF Y up; ground-center pivot",
+  "material": "one opaque material; COLOR_0; no texture or UV; backface culling",
+  "lod0_berries": 11,
+  "lod1_berries": 11,
+  "lod2_berries": 6,
+  "integration": "staging only; Godot assets unchanged; no FPS claim or LOD distances assigned",
+  "comparison_v1": {
+    "triangles": 924,
+    "render_vertices": 496,
+    "lod0_bytes": 304228,
+    "texture": [
+      512,
+      512
+    ]
+  },
+  "collision_guide": {
+    "radius_m": 0.32,
+    "height_m": 0.36,
+    "exported_in_visual_glb": false
+  },
+  "objects": {
+    "PrimaryBerry_FacetedV2_LOD0": {
+      "triangles": 320,
+      "blender_vertices": 184,
+      "components": 12,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        1.1228020191192627,
+        1.1153864860534668,
+        0.7324347496032715
+      ],
+      "render_vertices": 427,
+      "bytes": 17996,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "file": "primaryberry_facetedv2_lod0.glb",
+      "berries": 11
+    },
+    "PrimaryBerry_FacetedV2_LOD1": {
+      "triangles": 148,
+      "blender_vertices": 98,
+      "components": 12,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        1.12392258644104,
+        1.1120002269744873,
+        0.7285516262054443
+      ],
+      "render_vertices": 208,
+      "bytes": 9952,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "file": "primaryberry_facetedv2_lod1.glb",
+      "berries": 11
+    },
+    "PrimaryBerry_FacetedV2_LOD2": {
+      "triangles": 78,
+      "blender_vertices": 53,
+      "components": 7,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        1.1356931924819946,
+        1.1393855810165405,
+        0.715890109539032
+      ],
+      "render_vertices": 100,
+      "bytes": 5756,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "file": "primaryberry_facetedv2_lod2.glb",
+      "berries": 6
+    },
+    "PrimaryBerry_FacetedV2_Depleted": {
+      "triangles": 100,
+      "blender_vertices": 52,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        1.0823638439178467,
+        1.0548596382141113,
+        0.6642431616783142
+      ],
+      "render_vertices": 196,
+      "bytes": 8584,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "file": "primaryberry_facetedv2_depleted.glb",
+      "berries": 0
+    },
+    "PrimaryBerry_FacetedV2_Depleted_LOD1": {
+      "triangles": 60,
+      "blender_vertices": 32,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        1.0823638439178467,
+        1.0548596382141113,
+        0.6704142689704895
+      ],
+      "render_vertices": 142,
+      "bytes": 6624,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "file": "primaryberry_facetedv2_depleted_lod1.glb",
+      "berries": 0
+    },
+    "PrimaryBerry_FacetedV2_Depleted_LOD2": {
+      "triangles": 30,
+      "blender_vertices": 17,
+      "components": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "bottom_z": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_metres": [
+        1.1356931924819946,
+        1.1231913566589355,
+        0.685886561870575
+      ],
+      "render_vertices": 64,
+      "bytes": 3940,
+      "textures": 0,
+      "materials": 1,
+      "primitives": 1,
+      "file": "primaryberry_facetedv2_depleted_lod2.glb",
+      "berries": 0
+    }
+  },
+  "fit_factor": [
+    1.2258552312850952,
+    1.2123609781265259,
+    1.1625196933746338
+  ],
+  "roundtrip_validation": {
+    "PrimaryBerry_FacetedV2_LOD0": {
+      "passed": true,
+      "render_vertices": 427,
+      "textures": 0
+    },
+    "PrimaryBerry_FacetedV2_LOD1": {
+      "passed": true,
+      "render_vertices": 208,
+      "textures": 0
+    },
+    "PrimaryBerry_FacetedV2_LOD2": {
+      "passed": true,
+      "render_vertices": 100,
+      "textures": 0
+    },
+    "PrimaryBerry_FacetedV2_Depleted": {
+      "passed": true,
+      "render_vertices": 196,
+      "textures": 0
+    },
+    "PrimaryBerry_FacetedV2_Depleted_LOD1": {
+      "passed": true,
+      "render_vertices": 142,
+      "textures": 0
+    },
+    "PrimaryBerry_FacetedV2_Depleted_LOD2": {
+      "passed": true,
+      "render_vertices": 64,
+      "textures": 0
+    }
+  },
+  "visual_checks": "Imported GLBs: beauty previews and all three LODs at identical 256px RTS framing; no engine FPS measured"
+}

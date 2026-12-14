@@ -1,0 +1,111 @@
+{
+  "asset": "Relic — original gilded bronze casket with teal gemstones",
+  "resource_type": "relic",
+  "footprint": [
+    1,
+    1
+  ],
+  "pivot": "ground center",
+  "coordinates": "metres; Blender Z up; glTF Y up",
+  "materials": 1,
+  "textures": 0,
+  "alpha": "opaque; all vertex alpha = 1",
+  "lods": [
+    {
+      "file": "relic_lod0.glb",
+      "triangles": 360,
+      "render_vertices": 756,
+      "bytes": 27632,
+      "lod": 0,
+      "blender_vertices": 242,
+      "size_metres": [
+        0.9399999976158142,
+        0.7200000286102295,
+        1.4600000381469727
+      ],
+      "mesh_health": {
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0
+      }
+    },
+    {
+      "file": "relic_lod1.glb",
+      "triangles": 192,
+      "render_vertices": 408,
+      "bytes": 15488,
+      "lod": 1,
+      "blender_vertices": 130,
+      "size_metres": [
+        0.9399999976158142,
+        0.7200000286102295,
+        1.4600000381469727
+      ],
+      "mesh_health": {
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0
+      }
+    },
+    {
+      "file": "relic_lod2.glb",
+      "triangles": 96,
+      "render_vertices": 216,
+      "bytes": 8764,
+      "lod": 2,
+      "blender_vertices": 66,
+      "size_metres": [
+        0.9399999976158142,
+        0.7200000286102295,
+        1.4600000381469727
+      ],
+      "mesh_health": {
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0
+      }
+    }
+  ],
+  "source_scene": "Relic_GildedCasket_v1",
+  "integration": "Integrated: StaticVisualCatalog + WorldRenderer sector MultiMesh; 64/22px LOD; neutral shared vertex-color material",
+  "blender_roundtrip": [
+    {
+      "lod": 0,
+      "triangles": 360,
+      "passed": true,
+      "opaque_vertex_colors_preserved": true
+    },
+    {
+      "lod": 1,
+      "triangles": 192,
+      "passed": true,
+      "opaque_vertex_colors_preserved": true
+    },
+    {
+      "lod": 2,
+      "triangles": 96,
+      "passed": true,
+      "opaque_vertex_colors_preserved": true
+    }
+  ],
+  "source_blend": "model3d/relic/runtime-prepared/relic_prepared.blend",
+  "runtime_directory": "de-che/assets/resources/relic",
+  "godot_validation": {
+    "death_drop": true,
+    "pickup_and_deposit": true,
+    "lods": [
+      0,
+      1,
+      2
+    ],
+    "reset": true,
+    "checks": 44,
+    "passed": true
+  }
+}

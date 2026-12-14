@@ -1,0 +1,169 @@
+STATIC_BUILD begin town_center
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\Linios\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache').
+18:49:38 | INFO: Data are loaded, start creating Blender stuff
+18:49:38 | INFO: Blender create Mesh node tripo_mesh_0df8edba-d177-4084-be01-aca5987425c4
+18:49:43 | INFO: glTF import finished in 4.18s
+STATIC_BUILD reduce town_center_ReductionBase 1993271 -> 59999 target 60000
+STATIC_BUILD reduce town_center_LOD0 59999 -> 8999 target 8000
+STATIC_BUILD reduce town_center_LOD0 8999 -> 7999 target 8000
+STATIC_BUILD bake_begin town_center 0 albedo 1024
+D:\APP\GAME1\model3d\tools\build_static_assets.py:67: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=bpy.data.materials.new(f'{key}_LOD{level}_Material');mat.use_nodes=True;mat.use_backface_culling=True
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done town_center 0 albedo
+STATIC_BUILD bake_begin town_center 0 normal 1024
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done town_center 0 normal
+STATIC_BUILD bake_begin town_center 0 team_mask 1024
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done town_center 0 team_mask
+STATIC_BUILD reduce town_center_LOD1 59999 -> 8999 target 2000
+STATIC_BUILD reduce town_center_LOD1 8999 -> 1999 target 2000
+STATIC_BUILD bake_begin town_center 1 albedo 512
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done town_center 1 albedo
+STATIC_BUILD bake_begin town_center 1 normal 512
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done town_center 1 normal
+STATIC_BUILD bake_begin town_center 1 team_mask 512
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done town_center 1 team_mask
+STATIC_BUILD reduce town_center_LOD2 59999 -> 8999 target 600
+STATIC_BUILD reduce town_center_LOD2 8999 -> 1349 target 600
+STATIC_BUILD reduce town_center_LOD2 1349 -> 599 target 600
+STATIC_BUILD bake_begin town_center 2 albedo 256
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done town_center 2 albedo
+STATIC_BUILD bake_begin town_center 2 normal 256
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done town_center 2 normal
+STATIC_BUILD bake_begin town_center 2 team_mask 256
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done town_center 2 team_mask
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+18:50:24 | INFO: Starting glTF 2.0 export
+18:50:24 | INFO: Extracting primitive: tripo_mesh_0df8edba-d177-4084-be01-aca5987425c4.002
+18:50:24 | INFO: Primitives created: 1
+18:50:24 | INFO: Finished glTF 2.0 export in 0.09157347679138184 s
+
+18:50:24 | INFO: Starting glTF 2.0 export
+18:50:24 | INFO: Extracting primitive: tripo_mesh_0df8edba-d177-4084-be01-aca5987425c4.003
+18:50:24 | INFO: Primitives created: 1
+18:50:24 | INFO: Finished glTF 2.0 export in 0.01262211799621582 s
+
+18:50:24 | INFO: Starting glTF 2.0 export
+18:50:24 | INFO: Extracting primitive: tripo_mesh_0df8edba-d177-4084-be01-aca5987425c4.004
+18:50:24 | INFO: Primitives created: 1
+18:50:24 | INFO: Finished glTF 2.0 export in 0.007067441940307617 s
+D:\APP\GAME1\model3d\tools\build_static_assets.py:100: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world=bpy.data.worlds.new('ReviewWorld');scene.world.use_nodes=True
+01:05.906  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\town_center-front.png'
+01:06.360  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\town_center-back.png'
+01:06.766  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\town_center-three_quarter.png'
+01:07.266  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\town_center-lods.png'
+01:07.281  image.write      | ERROR OpenImageIO write failed: Could not open file "\.thumbnails\large\blender_18184_73ccfa77fd95196afe16e09743d72b3a.png.png"
+
+Info: Saved as "town_center_prepared.blend"
+STATIC_BUILD asset_done {"asset": "town_center", "source": "model3d\\home\\castle tower 3d model.glb", "source_sha256": "1f767802fba2bf72b84493d2fb4258c41b5c20fe361b68216e2cbf1162308f53", "height": 7.8, "forward_gltf": "+Z", "origin": "ground center", "lods": [{"level": 0, "triangles": 7999, "vertices": 4002, "maps": {"albedo": "town_center_lod0_albedo.png", "normal": "town_center_lod0_normal.png", "team_mask": "town_center_lod0_team_mask.png"}, "glb": "town_center_lod0.glb", "bytes": 1745820, "dimensions": [5.295251846313477, 4.8628830909729, 7.800000190734863]}, {"level": 1, "triangles": 1999, "vertices": 1002, "maps": {"albedo": "town_center_lod1_albedo.png", "normal": "town_center_lod1_normal.png", "team_mask": "town_center_lod1_team_mask.png"}, "glb": "town_center_lod1.glb", "bytes": 619528, "dimensions": [5.295054912567139, 4.862802028656006, 7.800000190734863]}, {"level": 2, "triangles": 599, "vertices": 302, "maps": {"albedo": "town_center_lod2_albedo.png", "normal": "town_center_lod2_normal.png", "team_mask": "town_center_lod2_team_mask.png"}, "glb": "town_center_lod2.glb", "bytes": 236316, "dimensions": [5.296514987945557, 4.871639728546143, 7.800000190734863]}], "variants": [], "collision_note": "Use a simple proxy, never render-mesh collision.", "team_mask_note": "Separate grayscale texture for flag/banner/blue shield; preserve roof/stone/gold crest.", "integration_status": "Staging only; no game files changed."}
+STATIC_BUILD begin pine
+Extensions: writing cache failed ([WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\Linios\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache').
+18:50:45 | INFO: Data are loaded, start creating Blender stuff
+18:50:45 | INFO: Blender create Mesh node tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663
+18:50:49 | INFO: glTF import finished in 3.92s
+STATIC_BUILD reduce pine_ReductionBase 1937762 -> 60000 target 60000
+STATIC_BUILD reduce pine_LOD0 60000 -> 9000 target 1000
+STATIC_BUILD reduce pine_LOD0 9000 -> 1350 target 1000
+STATIC_BUILD reduce pine_LOD0 1350 -> 998 target 1000
+STATIC_BUILD bake_begin pine 0 albedo 1024
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done pine 0 albedo
+STATIC_BUILD bake_begin pine 0 normal 1024
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done pine 0 normal
+STATIC_BUILD reduce pine_LOD1 60000 -> 9000 target 300
+STATIC_BUILD reduce pine_LOD1 9000 -> 1350 target 300
+STATIC_BUILD reduce pine_LOD1 1350 -> 300 target 300
+STATIC_BUILD bake_begin pine 1 albedo 512
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done pine 1 albedo
+STATIC_BUILD bake_begin pine 1 normal 512
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done pine 1 normal
+STATIC_BUILD reduce pine_LOD2 60000 -> 9000 target 80
+STATIC_BUILD reduce pine_LOD2 9000 -> 1350 target 80
+STATIC_BUILD reduce pine_LOD2 1350 -> 200 target 80
+STATIC_BUILD reduce pine_LOD2 200 -> 80 target 80
+STATIC_BUILD bake_begin pine 2 albedo 256
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done pine 2 albedo
+STATIC_BUILD bake_begin pine 2 normal 256
+Info: Baking map saved to internal image, save it externally or pack it
+STATIC_BUILD bake_done pine 2 normal
+18:51:21 | INFO: Starting glTF 2.0 export
+18:51:21 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.002
+18:51:21 | INFO: Primitives created: 1
+18:51:22 | INFO: Finished glTF 2.0 export in 0.017069101333618164 s
+
+18:51:22 | INFO: Starting glTF 2.0 export
+18:51:22 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.003
+18:51:22 | INFO: Primitives created: 1
+18:51:22 | INFO: Finished glTF 2.0 export in 0.007344245910644531 s
+
+18:51:22 | INFO: Starting glTF 2.0 export
+18:51:22 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.004
+18:51:22 | INFO: Primitives created: 1
+18:51:22 | INFO: Finished glTF 2.0 export in 0.00530695915222168 s
+
+18:51:22 | INFO: Starting glTF 2.0 export
+18:51:22 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.005
+18:51:22 | INFO: Primitives created: 1
+18:51:22 | INFO: Finished glTF 2.0 export in 0.008363008499145508 s
+
+18:51:22 | INFO: Starting glTF 2.0 export
+18:51:22 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.006
+18:51:22 | INFO: Primitives created: 1
+18:51:22 | INFO: Finished glTF 2.0 export in 0.007788658142089844 s
+
+18:51:22 | INFO: Starting glTF 2.0 export
+18:51:22 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.007
+18:51:22 | INFO: Primitives created: 1
+18:51:22 | INFO: Finished glTF 2.0 export in 0.005827188491821289 s
+
+18:51:22 | INFO: Starting glTF 2.0 export
+18:51:22 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.008
+18:51:22 | INFO: Primitives created: 1
+18:51:22 | INFO: Finished glTF 2.0 export in 0.008353471755981445 s
+
+18:51:22 | INFO: Starting glTF 2.0 export
+18:51:22 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.009
+18:51:22 | INFO: Primitives created: 1
+18:51:22 | INFO: Finished glTF 2.0 export in 0.005393505096435547 s
+
+18:51:22 | INFO: Starting glTF 2.0 export
+18:51:22 | INFO: Extracting primitive: tripo_mesh_f8225b9a-22bb-4f75-8366-fbd64c6d2663.010
+18:51:22 | INFO: Primitives created: 1
+18:51:22 | INFO: Finished glTF 2.0 export in 0.005459785461425781 s
+D:\APP\GAME1\model3d\tools\build_static_assets.py:118: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  bark=bpy.data.materials.new('Stump_Bark');bark.diffuse_color=(.22,.115,.055,1);bark.use_nodes=True
+D:\APP\GAME1\model3d\tools\build_static_assets.py:120: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  cut=bpy.data.materials.new('Stump_Cut');cut.diffuse_color=(.62,.39,.17,1);cut.use_nodes=True
+
+18:51:22 | INFO: Starting glTF 2.0 export
+18:51:22 | INFO: Extracting primitive: Cone
+18:51:22 | INFO: Primitives created: 2
+18:51:22 | INFO: Finished glTF 2.0 export in 0.008350610733032227 s
+01:46.453  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\pine-front.png'
+01:46.875  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\pine-back.png'
+01:47.297  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\pine-three_quarter.png'
+01:47.781  render           | Saved: 'D:\APP\GAME1\docs\art\static-assets-prepared\pine-lods.png'
+01:47.797  image.write      | ERROR OpenImageIO write failed: Could not open file "\.thumbnails\large\blender_18184_2934a70f1db7bee3ab7ca270e9d0d5b9.png.png"
+
+Info: Saved as "pine_prepared.blend"
+STATIC_BUILD asset_done {"asset": "pine", "source": "model3d\\tree\\low-poly tree 3d model.glb", "source_sha256": "5af0b56d3d2c9427b71e4be52ccbd635b984c7015224e5d4a7b94d77bc337c10", "height": 4.0, "forward_gltf": "+Z", "origin": "ground center", "lods": [{"level": 0, "triangles": 998, "vertices": 501, "maps": {"albedo": "pine_lod0_albedo.png", "normal": "pine_lod0_normal.png"}, "glb": "pine_lod0.glb", "bytes": 1710804, "dimensions": [2.6277265548706055, 2.4254281520843506, 4.0]}, {"level": 1, "triangles": 300, "vertices": 152, "maps": {"albedo": "pine_lod1_albedo.png", "normal": "pine_lod1_normal.png"}, "glb": "pine_lod1.glb", "bytes": 568656, "dimensions": [2.649641275405884, 2.416813850402832, 4.0]}, {"level": 2, "triangles": 80, "vertices": 42, "maps": {"albedo": "pine_lod2_albedo.png", "normal": "pine_lod2_normal.png"}, "glb": "pine_lod2.glb", "bytes": 153876, "dimensions": [2.634265184402466, 2.242015838623047, 4.0]}], "variants": [{"variant": 1, "level": 0, "glb": "pine_variant1_lod0.glb", "triangles": 998, "dimensions": [2.247037887573242, 2.364406108856201, 4.480000019073486]}, {"variant": 1, "level": 1, "glb": "pine_variant1_lod1.glb", "triangles": 300, "dimensions": [2.238241195678711, 2.393561840057373, 4.480000019073486]}, {"variant": 1, "level": 2, "glb": "pine_variant1_lod2.glb", "triangles": 80, "dimensions": [2.1269688606262207, 2.4644312858581543, 4.480000019073486]}, {"variant": 2, "level": 0, "glb": "pine_variant2_lod0.glb", "triangles": 998, "dimensions": [2.8864638805389404, 2.349195957183838, 3.5199999809265137]}, {"variant": 2, "level": 1, "glb": "pine_variant2_lod1.glb", "triangles": 300, "dimensions": [2.8617866039276123, 2.3376142978668213, 3.5199999809265137]}, {"variant": 2, "level": 2, "glb": "pine_variant2_lod2.glb", "triangles": 80, "dimensions": [2.9729504585266113, 2.263038158416748, 3.5199999809265137]}], "stump": {"glb": "pine_stump.glb", "triangles": 36}, "collision_note": "Use a simple proxy, never render-mesh collision.", "team_mask_note": null, "integration_status": "Staging only; no game files changed."}
+STATIC_BUILD DONE
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+Unable to delete file
+Unable to delete file
+
+Blender quit

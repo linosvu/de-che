@@ -1,0 +1,12 @@
+{
+  "carry_wood_walk": {
+    "key_poses": 8,
+    "duration": 1.1666666666666667,
+    "loop_closed": true
+  },
+  "carry_wood_idle": {
+    "key_poses": 8,
+    "duration": 1.1666666666666667,
+    "loop_closed": true
+  }
+}

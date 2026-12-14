@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060
+
+PROFILE_SLOW_TICK tick=1 ms=46.604 index=0.000 tech+queue=0.000 ai+commands=0.000 gather+build=0.000 combat=0.000 movement=0.000 fog+win=0.000 diff=0.000 gc0=0 gc1=0 gc2=0
+PROFILE_SLOW_TICK tick=2 ms=43.638 index=0.044 tech+queue=0.035 ai+commands=1.644 gather+build=23.307 combat=0.015 movement=18.288 fog+win=0.038 diff=0.254 gc0=0 gc1=0 gc2=0
+WORKER_CHECK PASS wood=1215 food=1240 house=true ui_rebuilds=0 path_requests=151 frame_p99_ms=8.02000045776367 frame_max_ms=679.322998046875 tick_avg_ms=0.17030041666667 emit_avg_ms=0.41065166666667

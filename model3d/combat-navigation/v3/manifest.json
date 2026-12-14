@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-01",
+  "files": [
+    {
+      "path": "de-che/core/systems/CombatSystem.cs",
+      "sha256": "9B9D2F2DCC4A545F1428F61B3466F02C01FB9A4F2C2E6A7CBD149C4DDC73515F"
+    },
+    {
+      "path": "de-che/core/models/CombatIntent.cs",
+      "sha256": "8565C4F49B40D873A5D41EC5095589E9F99A61A1E2CE71E7DD54C3EEE254C28D"
+    },
+    {
+      "path": "de-che/core/simulation/WorldSimulation.cs",
+      "sha256": "D41C6BF3C36F750FF83CFEF4B8E9FE0294749D7AE90A64EFECF70F0568CA6ED2"
+    },
+    {
+      "path": "de-che/tests/simulation/DynamicWallCombatTests.cs",
+      "sha256": "AA861D231B286F0CBB4DBD7F41932FEE2E0A25074B499D982E7BF7A3021D9102"
+    }
+  ],
+  "version": 3,
+  "validation": {
+    "godot_attackmove": "PASS",
+    "simulation": 860,
+    "godot_ordered": "PASS"
+  }
+}

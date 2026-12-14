@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+BENCH config units_per_player=2500 map=random map_size=1024 players=2 measure=20.0
+BENCH units=5006
+BENCH units_requested=5000
+BENCH map_mode=random
+BENCH players=2
+BENCH resources=12000
+BENCH hud=true
+BENCH sim_buildings=4
+BENCH rendered_units=5006
+BENCH rendered_resources=12000
+BENCH pending_resources=0
+BENCH frame_clock=monotonic_wall_time
+BENCH buildings=0
+BENCH frames=2831
+BENCH fps_avg=140.60493805586
+BENCH fps_1pct_low=14.1900328962967
+BENCH frame_ms_p50=1.12000000476837
+BENCH frame_ms_p99=70.4720001220703
+BENCH frame_ms_max=316.031005859375
+BENCH frame_max_at_s=6.109991
+BENCH frames_over_33ms=229
+BENCH frames_over_50ms=70
+BENCH tick_samples=383
+BENCH tick_ms_avg=34.7108067885118
+BENCH tick_ms_max=110.571
+BENCH emit_ms_avg=3.14496866840731
+BENCH emit_ms_max=7.28
+BENCH nav_bake_ms=0
+BENCH path_queries=0
+BENCH paths_found=0
+BENCH path_total_ms=0.0
+BENCH path_frame_max_ms=0.0
+BENCH draw_calls_avg=128.403391027905
+BENCH draw_calls_max=151.0
+BENCH nodes_max=678.0
+BENCH static_mem_mb_max=146.494708061218
+BENCH gpu=NVIDIA GeForce RTX 5060
+BENCH cpu=12th Gen Intel(R) Core(TM) i5-12400F
+BENCH stage_index_ms=1.45485613577024
+BENCH stage_tech+queue_ms=0.0140088772846
+BENCH stage_ai+commands_ms=1.33224778067885
+BENCH stage_gather+build_ms=1.34253550913838
+BENCH stage_combat_ms=0.64572950391645
+BENCH stage_movement_ms=28.9192942558747
+BENCH stage_fog+win_ms=0.6762180156658
+BENCH stage_diff_ms=0.321027154047
+BENCH stage_movement_plan_ms=16.5012352480418
+BENCH stage_movement_follow_ms=3.80004490861619
+BENCH stage_movement_separate_ms=7.37537310704961
+BENCH stage_movement_recover_ms=0.41979007832898
+BENCH gate fps=true tick=false path=true
+BENCH capture_error=0
+ERROR: 7 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

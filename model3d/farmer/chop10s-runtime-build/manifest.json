@@ -1,0 +1,112 @@
+{
+  "version": "prepared-v3-vat",
+  "source": "model3d\\farmer\\farmer_v3_chop10s.blend",
+  "sha256": "f1106701eba04ac21c7fb81a3fd625cb488703804b7bdc7af715290bc36a7fb3",
+  "height": 1.75,
+  "origin": "feet",
+  "forward_gltf": "+Z",
+  "animation": "GPU VAT RGBAH; four source clips",
+  "vat_space": "Godot local Y-up, +Z forward",
+  "albedo": "farmer_albedo.jpg",
+  "vertex_contract": {
+    "COLOR_0.rgb": "linear fallback palette",
+    "UV0.xy": "albedo UV; negative U = tool ID (-1 hoe/-2 axe)",
+    "UV2.x": "VAT vertex column normalized",
+    "UV2.y": "team mask"
+  },
+  "clips": {
+    "rest": {
+      "offset": 0,
+      "frames": 1,
+      "duration": 1.0
+    },
+    "idle": {
+      "offset": 1,
+      "frames": 184,
+      "duration": 15.333333333333334
+    },
+    "walk": {
+      "offset": 185,
+      "frames": 48,
+      "duration": 2.3333333333333335
+    },
+    "run": {
+      "offset": 233,
+      "frames": 24,
+      "duration": 1.25
+    },
+    "chop": {
+      "offset": 257,
+      "frames": 96,
+      "duration": 10.0
+    }
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 1132,
+      "vertices_authoring": 576,
+      "vertices_exported": 1645,
+      "bytes": 93872,
+      "vat_width": 576,
+      "vat_height": 706,
+      "normal_offset": 353,
+      "vat_bytes": 3253248,
+      "uses_albedo": true,
+      "bounds_min": [
+        -0.6240668296813965,
+        0.0,
+        -0.6837411522865295
+      ],
+      "bounds_max": [
+        0.7073081731796265,
+        1.8677184581756592,
+        1.0643336772918701
+      ]
+    },
+    {
+      "level": 1,
+      "triangles": 346,
+      "vertices_authoring": 175,
+      "vertices_exported": 667,
+      "bytes": 38272,
+      "vat_width": 175,
+      "vat_height": 706,
+      "normal_offset": 353,
+      "vat_bytes": 988400,
+      "uses_albedo": false,
+      "bounds_min": [
+        -0.517099916934967,
+        0.0,
+        -0.6790963411331177
+      ],
+      "bounds_max": [
+        0.6079834699630737,
+        1.7865544557571411,
+        0.8975844383239746
+      ]
+    },
+    {
+      "level": 2,
+      "triangles": 204,
+      "vertices_authoring": 104,
+      "vertices_exported": 435,
+      "bytes": 25356,
+      "vat_width": 104,
+      "vat_height": 706,
+      "normal_offset": 353,
+      "vat_bytes": 587392,
+      "uses_albedo": false,
+      "bounds_min": [
+        -0.517099916934967,
+        4.677495279992172e-09,
+        -0.6757895350456238
+      ],
+      "bounds_max": [
+        0.6012462377548218,
+        1.7865544557571411,
+        0.8824124932289124
+      ]
+    }
+  ]
+}

@@ -6,6 +6,12 @@ public record ResourceNodeState
     public ResourceType Type { get; init; }
     public SimVec3 Position { get; init; }
     public int Amount { get; init; }
+    // Positive: map-authored patch. Negative: inferred once for legacy maps.
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public int WorksiteId { get; init; }
+    // Kích thước footprint trên mặt XZ. Tầm thu thập đo tới cạnh, không đo tới tâm.
+    public float FootprintX { get; init; } = 1f;
+    public float FootprintZ { get; init; } = 1f;
 }
 
 public record ResourceCost(int Food = 0, int Wood = 0, int Gold = 0, int Stone = 0);
@@ -53,5 +59,6 @@ public record AlertEvent
     public SimVec3 WorldPosition { get; init; }
     public ResourceType? ResourceType { get; init; }
     public int EntityId { get; init; } = -1;
+    public int PlayerId { get; init; } = -1;
     public string Message { get; init; } = "";
 }

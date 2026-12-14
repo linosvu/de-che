@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "height": 1.75,
+  "origin": "feet",
+  "forward_gltf": "+Z",
+  "reference": "docs/art/farmer-model-sheet-v1.png",
+  "texture_count": 0,
+  "vertex_contract": {
+    "COLOR_0.rgb": "linear albedo",
+    "TEXCOORD_1.y": "team mask (Blender V = 1-mask)",
+    "TEXCOORD_1.x": "0 body, 1/2 legs, 3/4 arms, 5 hoe, 6 axe"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "file": "villager_lod0.glb",
+      "triangles": 800,
+      "vertices_authoring": 452,
+      "surfaces": 1,
+      "vertices_exported": 1496,
+      "bytes": 84048
+    },
+    {
+      "level": 1,
+      "file": "villager_lod1.glb",
+      "triangles": 340,
+      "vertices_authoring": 206,
+      "surfaces": 1,
+      "vertices_exported": 660,
+      "bytes": 37804
+    },
+    {
+      "level": 2,
+      "file": "villager_lod2.glb",
+      "triangles": 220,
+      "vertices_authoring": 140,
+      "surfaces": 1,
+      "vertices_exported": 440,
+      "bytes": 25644
+    }
+  ]
+}

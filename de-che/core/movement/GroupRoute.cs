@@ -26,7 +26,7 @@ public sealed class GroupRoute
 
     public float Length => _cumulative[^1];
 
-    public static GroupRoute Build(SimVec3[] path, IPathService paths, float radius)
+    public static GroupRoute Build(SimVec3[] path, IPathService paths, float radius, bool profileClearance = true)
     {
         var points = path.Length == 0 ? new[] { SimVec3.Zero } : path;
         if (points.Length == 1)
@@ -38,15 +38,23 @@ public sealed class GroupRoute
         int samples = Math.Max(1, (int)MathF.Ceiling(cumulative[^1] / SampleStep) + 1);
         var left = new float[samples];
         var right = new float[samples];
-        for (int i = 0; i < samples; i++)
+        if (profileClearance)
         {
-            float s = Math.Min(cumulative[^1], i * SampleStep);
-            FrameAt(points, cumulative, s, out var origin, out var tangent, out var normal);
-            left[i] = Probe(paths, origin, normal, radius);
-            right[i] = Probe(paths, origin, new SimVec3(-normal.X, 0f, -normal.Z), radius);
+            for (int i = 0; i < samples; i++)
+            {
+                float s = Math.Min(cumulative[^1], i * SampleStep);
+                FrameAt(points, cumulative, s, out var origin, out var tangent, out var normal);
+                left[i] = Probe(paths, origin, normal, radius);
+                right[i] = Probe(paths, origin, new SimVec3(-normal.X, 0f, -normal.Z), radius);
+            }
+            Smooth(left);
+            Smooth(right);
         }
-        Smooth(left);
-        Smooth(right);
+        else
+        {
+            Array.Fill(left, MaxClearance);
+            Array.Fill(right, MaxClearance);
+        }
         return new GroupRoute(points, cumulative, left, right);
     }
 
@@ -95,6 +103,43 @@ public sealed class GroupRoute
             }
         }
         return best;
+    }
+
+    // Hướng đoạn cuối có độ dài; tuyến suy biến thành một điểm thì trả vector 0.
+    public SimVec3 EndDirection()
+    {
+        for (int i = _points.Length - 1; i > 0; i--)
+        {
+            float len = _cumulative[i] - _cumulative[i - 1];
+            if (len > 1e-3f)
+                return new SimVec3((_points[i].X - _points[i - 1].X) / len, 0f, (_points[i].Z - _points[i - 1].Z) / len);
+        }
+        return SimVec3.Zero;
+    }
+
+    // Độ dài cung của đỉnh đầu tiên sau s và đỉnh cuối cùng không quá s.
+    public float VertexAfter(float s)
+    {
+        foreach (float c in _cumulative)
+            if (c > s + 1e-3f)
+                return c;
+        return Length;
+    }
+
+    public float VertexBefore(float s)
+    {
+        float best = 0f;
+        foreach (float c in _cumulative)
+            if (c <= s + 1e-3f)
+                best = c;
+        return best;
+    }
+
+    public int RemainingStart(float s)
+    {
+        for (int i = 0; i < _points.Length; i++)
+            if (_cumulative[i] >= s - 1e-3f) return i;
+        return _points.Length;
     }
 
     public SimVec3[] Remaining(float s, SimVec3 final)

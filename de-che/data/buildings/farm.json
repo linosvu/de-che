@@ -1,0 +1,23 @@
+{
+  "building_type": "farm",
+  "display_name": "Ruộng",
+  "age": "bronze",
+  "max_hp": 480,
+  "armor": 0,
+  "line_of_sight": 2.0,
+  "cost": { "food": 0, "wood": 35, "gold": 0, "stone": 0 },
+  "build_time": 15,
+  "size_class": "small",
+  "footprint": { "x": 6.0, "z": 6.0 },
+  "collision_size": { "x": 6.0, "y": 0.6, "z": 6.0 },
+  "interaction_radius": 1.0,
+  "population_cap": 0,
+  "drop_off": [],
+  "trains": [],
+  "researches": [],
+  "food_source": { "per_tick": 1, "amount": 250 },
+  "icon": "res://assets/ui/icons/farm.png",
+  "glb_path": "res://assets/buildings/farm/farm_lod0.glb",
+  "scene_path": "res://scenes/buildings/farm.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 4.0 }
+}

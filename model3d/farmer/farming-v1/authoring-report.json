@@ -1,0 +1,9 @@
+{
+  "farm": {
+    "duration": 1.5,
+    "key_poses": 32,
+    "loop_closed": true
+  },
+  "grip": "evaluated closed-hand mesh centers; left support, right guide",
+  "carry": "reuse approved carry pose and sack; distinct grain attachment"
+}

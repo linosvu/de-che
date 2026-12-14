@@ -6,4 +6,10 @@
     <RootNamespace>DeChe.Core</RootNamespace>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
+  <!-- Godot chạy từ editor/console luôn nạp cấu hình Debug. Core simulation là đường nóng (3000 unit)
+       nên tối ưu cả trong Debug; lớp node Godot (DeChe.csproj) vẫn giữ Debug để gỡ lỗi. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <Optimize>true</Optimize>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
 </Project>

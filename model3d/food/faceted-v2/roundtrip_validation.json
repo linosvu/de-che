@@ -1,0 +1,32 @@
+{
+  "PrimaryBerry_FacetedV2_LOD0": {
+    "passed": true,
+    "render_vertices": 427,
+    "textures": 0
+  },
+  "PrimaryBerry_FacetedV2_LOD1": {
+    "passed": true,
+    "render_vertices": 208,
+    "textures": 0
+  },
+  "PrimaryBerry_FacetedV2_LOD2": {
+    "passed": true,
+    "render_vertices": 100,
+    "textures": 0
+  },
+  "PrimaryBerry_FacetedV2_Depleted": {
+    "passed": true,
+    "render_vertices": 196,
+    "textures": 0
+  },
+  "PrimaryBerry_FacetedV2_Depleted_LOD1": {
+    "passed": true,
+    "render_vertices": 142,
+    "textures": 0
+  },
+  "PrimaryBerry_FacetedV2_Depleted_LOD2": {
+    "passed": true,
+    "render_vertices": 64,
+    "textures": 0
+  }
+}

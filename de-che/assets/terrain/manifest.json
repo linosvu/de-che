@@ -1,0 +1,24 @@
+{
+  "generator_seed": 83017,
+  "world_tile_metres": 8,
+  "tiles": {
+    "grass": {
+      "size": 512,
+      "boundary_gradient_mean": 0.005616243054324105,
+      "interior_gradient_mean": 0.00622509814690704,
+      "periodic_lattice": true
+    },
+    "dirt": {
+      "size": 512,
+      "boundary_gradient_mean": 0.004867068508035769,
+      "interior_gradient_mean": 0.009105984986896095,
+      "periodic_lattice": true
+    },
+    "sand": {
+      "size": 512,
+      "boundary_gradient_mean": 0.003459351665052441,
+      "interior_gradient_mean": 0.006108528726497145,
+      "periodic_lattice": true
+    }
+  }
+}

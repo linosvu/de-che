@@ -16,7 +16,7 @@
   "trains": [],
   "researches": [],
   "icon": "res://assets/ui/icons/house.png",
-  "glb_path": "res://assets/buildings/house/house.glb",
+  "glb_path": "res://assets/buildings/house/house_lod0.glb",
   "scene_path": "res://scenes/buildings/house.tscn",
   "exit_offset": { "x": 0.0, "y": 0.0, "z": 3.0 }
 }

@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="0f4929a4-6c1a-481a-9cf9-ea6719693d11" name="Linios@LINOS 2026-11-01 18:51:21" runUser="Linos\Linios" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-01T18:51:21.9940665+07:00" queuing="2026-11-01T18:51:21.9940671+07:00" start="2026-11-01T18:51:20.0437391+07:00" finish="2026-11-01T18:51:23.0810607+07:00" />
+  <TestSettings name="default" id="72873c4b-3b8b-4cb6-9cd4-9d326e8235a5">
+    <Deployment runDeploymentRoot="Linios_LINOS_2026-11-01_18_51_21" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="07cc40c0-7323-49ce-be43-3aa3e067349d" testId="a4954e07-fb08-f1b1-aa73-be5cafe25170" testName="DeChe.Core.Tests.GatheringOptimizationTests.RecoveryQueueRetainsOlderDueRequestsAndHonorsCancellation" computerName="LINOS" duration="00:00:00.0183144" startTime="2026-11-01T18:51:20.9015441+07:00" endTime="2026-11-01T18:51:20.9287262+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="07cc40c0-7323-49ce-be43-3aa3e067349d" />
+    <UnitTestResult executionId="8a4d3f3f-7844-4012-88da-416a2faa0b3b" testId="c1ed379a-1ae7-ed46-3d62-30e8254248a5" testName="DeChe.Core.Tests.GatheringOptimizationTests.CachedGeometryReusesWorkButReevaluatesTargetAndPenalty" computerName="LINOS" duration="00:00:00.0030750" startTime="2026-11-01T18:51:23.0106196+07:00" endTime="2026-11-01T18:51:23.0134901+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a4d3f3f-7844-4012-88da-416a2faa0b3b" />
+    <UnitTestResult executionId="2653e7e5-dd16-4a5f-b856-e76f68f3b1c9" testId="d2f54e12-397d-e7f0-8474-86cb0e3f4c61" testName="DeChe.Core.Tests.GatheringOptimizationTests.ColdGeometryBudgetDefersAndContinuesInsteadOfRestarting" computerName="LINOS" duration="00:00:00.0481093" startTime="2026-11-01T18:51:20.9388190+07:00" endTime="2026-11-01T18:51:20.9769918+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2653e7e5-dd16-4a5f-b856-e76f68f3b1c9" />
+    <UnitTestResult executionId="4429eed2-c43a-47c4-813f-5b4e0426eefe" testId="eab4e35c-3576-02ec-c6dc-081a008d716d" testName="DeChe.Core.Tests.GatheringOptimizationTests.BurstRecoveryBoundsPlanningAndReusesAcceptedApproaches(count: 100)" computerName="LINOS" duration="00:00:00.1675012" startTime="2026-11-01T18:51:20.9776660+07:00" endTime="2026-11-01T18:51:21.1454448+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4429eed2-c43a-47c4-813f-5b4e0426eefe">
+      <Output>
+        <StdOut>workers=100 ticks=38 reused=100 max_searches=12 max_goal_build_cells=7018 tick_p95_ms=8.440 tick_p99_ms=83.318 tick_max_ms=83.318</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c7c7ab87-55f9-4b1e-a580-79c71f6dce00" testId="3f347a3b-5d4a-f9de-7210-1a64ae55fbbb" testName="DeChe.Core.Tests.GatheringOptimizationTests.BurstRecoveryBoundsPlanningAndReusesAcceptedApproaches(count: 1000)" computerName="LINOS" duration="00:00:01.6964771" startTime="2026-11-01T18:51:21.1457455+07:00" endTime="2026-11-01T18:51:22.8413971+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c7c7ab87-55f9-4b1e-a580-79c71f6dce00">
+      <Output>
+        <StdOut>workers=1000 ticks=113 reused=1000 max_searches=12 max_goal_build_cells=18997 tick_p95_ms=25.000 tick_p99_ms=41.987 tick_max_ms=100.139</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="36ead8a7-e942-4d2f-9840-226fde83d2b3" testId="022f79f0-5fa6-8342-6628-4e5792976261" testName="DeChe.Core.Tests.GatheringOptimizationTests.BurstRecoveryBoundsPlanningAndReusesAcceptedApproaches(count: 300)" computerName="LINOS" duration="00:00:00.1690396" startTime="2026-11-01T18:51:22.8419033+07:00" endTime="2026-11-01T18:51:23.0103961+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="36ead8a7-e942-4d2f-9840-226fde83d2b3">
+      <Output>
+        <StdOut>workers=300 ticks=55 reused=300 max_searches=12 max_goal_build_cells=17545 tick_p95_ms=11.527 tick_p99_ms=12.953 tick_max_ms=12.953</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="DeChe.Core.Tests.GatheringOptimizationTests.BurstRecoveryBoundsPlanningAndReusesAcceptedApproaches(count: 1000)" storage="d:\app\game1\de-che\tests\simulation\bin\debug\net10.0\deche.core.tests.dll" id="3f347a3b-5d4a-f9de-7210-1a64ae55fbbb">
+      <Execution id="c7c7ab87-55f9-4b1e-a580-79c71f6dce00" />
+      <TestMethod codeBase="D:\APP\GAME1\de-che\tests\simulation\bin\Debug\net10.0\DeChe.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DeChe.Core.Tests.GatheringOptimizationTests" name="BurstRecoveryBoundsPlanningAndReusesAcceptedApproaches" />
+    </UnitTest>
+    <UnitTest name="DeChe.Core.Tests.GatheringOptimizationTests.CachedGeometryReusesWorkButReevaluatesTargetAndPenalty" storage="d:\app\game1\de-che\tests\simulation\bin\debug\net10.0\deche.core.tests.dll" id="c1ed379a-1ae7-ed46-3d62-30e8254248a5">
+      <Execution id="8a4d3f3f-7844-4012-88da-416a2faa0b3b" />
+      <TestMethod codeBase="D:\APP\GAME1\de-che\tests\simulation\bin\Debug\net10.0\DeChe.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DeChe.Core.Tests.GatheringOptimizationTests" name="CachedGeometryReusesWorkButReevaluatesTargetAndPenalty" />
+    </UnitTest>
+    <UnitTest name="DeChe.Core.Tests.GatheringOptimizationTests.BurstRecoveryBoundsPlanningAndReusesAcceptedApproaches(count: 300)" storage="d:\app\game1\de-che\tests\simulation\bin\debug\net10.0\deche.core.tests.dll" id="022f79f0-5fa6-8342-6628-4e5792976261">
+      <Execution id="36ead8a7-e942-4d2f-9840-226fde83d2b3" />
+      <TestMethod codeBase="D:\APP\GAME1\de-che\tests\simulation\bin\Debug\net10.0\DeChe.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DeChe.Core.Tests.GatheringOptimizationTests" name="BurstRecoveryBoundsPlanningAndReusesAcceptedApproaches" />
+    </UnitTest>
+    <UnitTest name="DeChe.Core.Tests.GatheringOptimizationTests.BurstRecoveryBoundsPlanningAndReusesAcceptedApproaches(count: 100)" storage="d:\app\game1\de-che\tests\simulation\bin\debug\net10.0\deche.core.tests.dll" id="eab4e35c-3576-02ec-c6dc-081a008d716d">
+      <Execution id="4429eed2-c43a-47c4-813f-5b4e0426eefe" />
+      <TestMethod codeBase="D:\APP\GAME1\de-che\tests\simulation\bin\Debug\net10.0\DeChe.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DeChe.Core.Tests.GatheringOptimizationTests" name="BurstRecoveryBoundsPlanningAndReusesAcceptedApproaches" />
+    </UnitTest>
+    <UnitTest name="DeChe.Core.Tests.GatheringOptimizationTests.RecoveryQueueRetainsOlderDueRequestsAndHonorsCancellation" storage="d:\app\game1\de-che\tests\simulation\bin\debug\net10.0\deche.core.tests.dll" id="a4954e07-fb08-f1b1-aa73-be5cafe25170">
+      <Execution id="07cc40c0-7323-49ce-be43-3aa3e067349d" />
+      <TestMethod codeBase="D:\APP\GAME1\de-che\tests\simulation\bin\Debug\net10.0\DeChe.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DeChe.Core.Tests.GatheringOptimizationTests" name="RecoveryQueueRetainsOlderDueRequestsAndHonorsCancellation" />
+    </UnitTest>
+    <UnitTest name="DeChe.Core.Tests.GatheringOptimizationTests.ColdGeometryBudgetDefersAndContinuesInsteadOfRestarting" storage="d:\app\game1\de-che\tests\simulation\bin\debug\net10.0\deche.core.tests.dll" id="d2f54e12-397d-e7f0-8474-86cb0e3f4c61">
+      <Execution id="2653e7e5-dd16-4a5f-b856-e76f68f3b1c9" />
+      <TestMethod codeBase="D:\APP\GAME1\de-che\tests\simulation\bin\Debug\net10.0\DeChe.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DeChe.Core.Tests.GatheringOptimizationTests" name="ColdGeometryBudgetDefersAndContinuesInsteadOfRestarting" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a4954e07-fb08-f1b1-aa73-be5cafe25170" executionId="07cc40c0-7323-49ce-be43-3aa3e067349d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c1ed379a-1ae7-ed46-3d62-30e8254248a5" executionId="8a4d3f3f-7844-4012-88da-416a2faa0b3b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2f54e12-397d-e7f0-8474-86cb0e3f4c61" executionId="2653e7e5-dd16-4a5f-b856-e76f68f3b1c9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eab4e35c-3576-02ec-c6dc-081a008d716d" executionId="4429eed2-c43a-47c4-813f-5b4e0426eefe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f347a3b-5d4a-f9de-7210-1a64ae55fbbb" executionId="c7c7ab87-55f9-4b1e-a580-79c71f6dce00" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="022f79f0-5fa6-8342-6628-4e5792976261" executionId="36ead8a7-e942-4d2f-9840-226fde83d2b3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)&#xD;
+[xUnit.net 00:00:00.21]   Discovering: DeChe.Core.Tests&#xD;
+[xUnit.net 00:00:00.36]   Discovered:  DeChe.Core.Tests&#xD;
+[xUnit.net 00:00:00.39]   Starting:    DeChe.Core.Tests&#xD;
+[xUnit.net 00:00:02.53]   Finished:    DeChe.Core.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

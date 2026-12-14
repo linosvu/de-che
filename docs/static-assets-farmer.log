@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+FARMER_ASSET lod=0 triangles=1132 gpu_vertices=1645 min_y=-0.000000 max_y=1.750000
+FARMER_ASSET lod=1 triangles=346 gpu_vertices=667 min_y=-0.000000 max_y=1.750000
+FARMER_ASSET lod=2 triangles=204 gpu_vertices=435 min_y=-0.000000 max_y=1.750000
+FARMER_LOD distance=18.0 level=0 render_size=(1920.0, 1080.0)
+FARMER_LOD distance=70.0 level=1 render_size=(1920.0, 1080.0)
+FARMER_LOD distance=140.0 level=2 render_size=(1920.0, 1080.0)
+FARMER_CHECK PASS

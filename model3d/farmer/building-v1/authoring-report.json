@@ -1,0 +1,10 @@
+{
+  "build": {
+    "duration": 1,
+    "key_poses": 32,
+    "loop_closed": true
+  },
+  "tool": "right-hand hammer attached to evaluated closed-fist center; free left hand clear of arc",
+  "shared_with": "repair",
+  "unchanged": "all approved clips and original meshes"
+}

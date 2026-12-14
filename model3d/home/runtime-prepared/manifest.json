@@ -1,0 +1,135 @@
+{
+  "asset": "town_center",
+  "source": "model3d\\home\\castle tower 3d model.glb",
+  "source_sha256": "1f767802fba2bf72b84493d2fb4258c41b5c20fe361b68216e2cbf1162308f53",
+  "height": 7.8,
+  "forward_gltf": "+Z",
+  "origin": "ground center",
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 7996,
+      "vertices": 4000,
+      "maps": {
+        "albedo": "town_center_lod0_albedo.png",
+        "normal": "town_center_lod0_normal.png",
+        "team_mask": "town_center_lod0_team_mask.png"
+      },
+      "glb": "town_center_lod0.glb",
+      "bytes": 1733612,
+      "dimensions": [
+        5.295251846313477,
+        4.8628830909729,
+        7.800000190734863
+      ]
+    },
+    {
+      "level": 1,
+      "triangles": 1996,
+      "vertices": 1000,
+      "maps": {
+        "albedo": "town_center_lod1_albedo.png",
+        "normal": "town_center_lod1_normal.png",
+        "team_mask": "town_center_lod1_team_mask.png"
+      },
+      "glb": "town_center_lod1.glb",
+      "bytes": 615232,
+      "dimensions": [
+        5.295054912567139,
+        4.862802028656006,
+        7.800000190734863
+      ]
+    },
+    {
+      "level": 2,
+      "triangles": 596,
+      "vertices": 300,
+      "maps": {
+        "albedo": "town_center_lod2_albedo.png",
+        "normal": "town_center_lod2_normal.png",
+        "team_mask": "town_center_lod2_team_mask.png"
+      },
+      "glb": "town_center_lod2.glb",
+      "bytes": 234668,
+      "dimensions": [
+        5.296514987945557,
+        4.871639728546143,
+        7.800000190734863
+      ]
+    }
+  ],
+  "variants": [],
+  "collision_note": "Use a simple proxy, never render-mesh collision.",
+  "team_mask_note": "Separate grayscale texture for flag/banner/blue shield; preserve roof/stone/gold crest.",
+  "integration_status": "Staging only; no game files changed.",
+  "collision": {
+    "type": "box",
+    "size": [
+      8,
+      8,
+      8
+    ],
+    "center": [
+      0,
+      4,
+      0
+    ],
+    "in_visual_glb": false
+  },
+  "validation": [
+    {
+      "name": "town_center_LOD0",
+      "triangles": 7996,
+      "vertices": 4000,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "min_z": 0.0,
+      "finite": true,
+      "uv_layers": 1
+    },
+    {
+      "name": "town_center_LOD1",
+      "triangles": 1996,
+      "vertices": 1000,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "min_z": 0.0,
+      "finite": true,
+      "uv_layers": 1
+    },
+    {
+      "name": "town_center_LOD2",
+      "triangles": 596,
+      "vertices": 300,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "min_z": 0.0,
+      "finite": true,
+      "uv_layers": 1
+    }
+  ],
+  "exports": [
+    {
+      "file": "town_center_lod0.glb",
+      "bytes": 1733612,
+      "surfaces": 1,
+      "triangles": 7996,
+      "gpu_vertices": 6544
+    },
+    {
+      "file": "town_center_lod1.glb",
+      "bytes": 615232,
+      "surfaces": 1,
+      "triangles": 1996,
+      "gpu_vertices": 2012
+    },
+    {
+      "file": "town_center_lod2.glb",
+      "bytes": 234668,
+      "surfaces": 1,
+      "triangles": 596,
+      "gpu_vertices": 765
+    }
+  ],
+  "mask_method": "Albedo color key + rebaked low-mesh world position; flag/banner/shield only."
+}

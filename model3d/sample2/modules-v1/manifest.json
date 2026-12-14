@@ -1,0 +1,105 @@
+{
+  "source": "model3d/sample2/foot-fix/sample2-feet-corrected.blend",
+  "modules": [
+    {
+      "slot": "Arm_L",
+      "object": "S2_Arm_L",
+      "vertices": 108,
+      "faces": 103,
+      "triangles": 198,
+      "boundary_edges_at_seams": 18
+    },
+    {
+      "slot": "Arm_R",
+      "object": "S2_Arm_R",
+      "vertices": 108,
+      "faces": 104,
+      "triangles": 198,
+      "boundary_edges_at_seams": 18
+    },
+    {
+      "slot": "Belt",
+      "object": "S2_Belt",
+      "vertices": 82,
+      "faces": 72,
+      "triangles": 133,
+      "boundary_edges_at_seams": 27
+    },
+    {
+      "slot": "Boot_L",
+      "object": "S2_Boot_L",
+      "vertices": 160,
+      "faces": 172,
+      "triangles": 316,
+      "boundary_edges_at_seams": 0
+    },
+    {
+      "slot": "Boot_R",
+      "object": "S2_Boot_R",
+      "vertices": 160,
+      "faces": 171,
+      "triangles": 316,
+      "boundary_edges_at_seams": 0
+    },
+    {
+      "slot": "Hair",
+      "object": "S2_Hair",
+      "vertices": 103,
+      "faces": 143,
+      "triangles": 202,
+      "boundary_edges_at_seams": 0
+    },
+    {
+      "slot": "Hand_L",
+      "object": "S2_Hand_L",
+      "vertices": 78,
+      "faces": 83,
+      "triangles": 146,
+      "boundary_edges_at_seams": 8
+    },
+    {
+      "slot": "Hand_R",
+      "object": "S2_Hand_R",
+      "vertices": 78,
+      "faces": 84,
+      "triangles": 146,
+      "boundary_edges_at_seams": 8
+    },
+    {
+      "slot": "Head",
+      "object": "S2_Head",
+      "vertices": 91,
+      "faces": 101,
+      "triangles": 165,
+      "boundary_edges_at_seams": 15
+    },
+    {
+      "slot": "Pants",
+      "object": "S2_Pants",
+      "vertices": 142,
+      "faces": 148,
+      "triangles": 280,
+      "boundary_edges_at_seams": 0
+    },
+    {
+      "slot": "Torso",
+      "object": "S2_Torso",
+      "vertices": 239,
+      "faces": 225,
+      "triangles": 418,
+      "boundary_edges_at_seams": 62
+    }
+  ],
+  "total_triangles": 2518,
+  "sum_module_vertices": 1349,
+  "source_vertices": 1271,
+  "bones": 65,
+  "walk_frames_verified": 57,
+  "max_animated_assembly_error": 0,
+  "max_weight_difference": 0,
+  "max_uv_difference": 0,
+  "shared_seam_vertices": 78,
+  "boundary_caps_added": false,
+  "game_updated": false,
+  "lods_split": false
+}

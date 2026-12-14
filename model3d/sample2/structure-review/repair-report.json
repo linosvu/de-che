@@ -1,0 +1,144 @@
+{
+  "before": {
+    "vertices": 1272,
+    "faces": 1411,
+    "triangles": 2440,
+    "boundary_edges": 104,
+    "multi_face_edges": 12,
+    "wire_edges": 0,
+    "loose_vertices": 0,
+    "degenerate_faces": 0
+  },
+  "after": {
+    "vertices": 1271,
+    "faces": 1406,
+    "triangles": 2518,
+    "boundary_edges": 0,
+    "multi_face_edges": 0,
+    "wire_edges": 0,
+    "loose_vertices": 0,
+    "degenerate_faces": 0
+  },
+  "welded_vertices": 0,
+  "removed_excess_faces": [
+    {
+      "center": [
+        0.022054094821214676,
+        -0.010009732097387314,
+        0.9664713144302368
+      ],
+      "area": 3.620451388997026e-05
+    },
+    {
+      "center": [
+        0.05428061634302139,
+        -0.043212853372097015,
+        0.5838215351104736
+      ],
+      "area": 0.00016880228940863162
+    },
+    {
+      "center": [
+        0.024658216163516045,
+        -0.050415005534887314,
+        0.5843505263328552
+      ],
+      "area": 0.0002069686452159658
+    },
+    {
+      "center": [
+        0.0739746168255806,
+        -0.016967730596661568,
+        0.5843505263328552
+      ],
+      "area": 0.00021360846585594118
+    },
+    {
+      "center": [
+        0.08154296875,
+        0.02722172439098358,
+        0.5850829482078552
+      ],
+      "area": 0.00024216687597800046
+    },
+    {
+      "center": [
+        -0.0819091796875,
+        0.026733413338661194,
+        0.5849608778953552
+      ],
+      "area": 0.00025480485055595636
+    },
+    {
+      "center": [
+        -0.027343735098838806,
+        -0.05114743858575821,
+        0.5844725966453552
+      ],
+      "area": 0.0002591984812170267
+    },
+    {
+      "center": [
+        -0.0761718675494194,
+        -0.015747055411338806,
+        0.5844725966453552
+      ],
+      "area": 0.0002958766999654472
+    },
+    {
+      "center": [
+        -0.0649414137005806,
+        0.05944826453924179,
+        0.5849608778953552
+      ],
+      "area": 0.00030668405815958977
+    },
+    {
+      "center": [
+        0.0649413987994194,
+        0.05993656441569328,
+        0.5850829482078552
+      ],
+      "area": 0.00032993595232255757
+    },
+    {
+      "center": [
+        0.025390613824129105,
+        0.07678225636482239,
+        0.5844725966453552
+      ],
+      "area": 0.0004593897610902786
+    },
+    {
+      "center": [
+        -0.025146497413516045,
+        0.07678225636482239,
+        0.5844725966453552
+      ],
+      "area": 0.00046356813982129097
+    }
+  ],
+  "cap_faces_added": 7,
+  "wire_edges_removed_after_face_cleanup": 12,
+  "existing_faces_reoriented": 0,
+  "bones": 65,
+  "unweighted_vertices": 0,
+  "scale_unchanged": true,
+  "decimation": false,
+  "animation_added": false,
+  "game_updated": false,
+  "validation": {
+    "surviving_source_faces": 1399,
+    "changed_existing_uv_corners": 0,
+    "max_weight_difference": 0.0,
+    "checked_walk_frames": 57,
+    "max_original_vs_repaired_deformation_difference": 2.9802322387695312e-08,
+    "finite_poses": true,
+    "components": 6,
+    "negative_volume_components": 0,
+    "bones": 65,
+    "active_action": "Sample2_Checked_walk.001",
+    "new_animation_created": false,
+    "note": "Copied original action to isolate repair scene; no added motion"
+  }
+}

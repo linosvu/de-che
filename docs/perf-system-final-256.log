@@ -1,0 +1,68 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+BENCH config units_per_player=2500 map=random map_size=256 players=2 measure=30.0
+BENCH measurement_start_s=4.537091 scene_ready_s=3.526028
+BENCH long_frame_ms=120.885 at=4.657976 tick=60 process_ms=58.666
+BENCH long_frame_ms=114.44 at=4.772416 tick=61 process_ms=132.882
+BENCH long_frame_ms=107.145 at=4.879561 tick=62 process_ms=132.882
+BENCH long_frame_ms=104.994 at=4.984555 tick=63 process_ms=132.882
+BENCH long_frame_ms=109.177 at=5.093732 tick=64 process_ms=132.882
+BENCH long_frame_ms=112.972 at=5.206704 tick=65 process_ms=132.882
+BENCH units_displaced_over_1wu=2118
+BENCH scene_ready_s=3.526028
+BENCH startup_max_frame_ms=1008.665
+BENCH measurement_seconds=30.0111119613647
+BENCH simulation_ticks_per_second=19.8926317948018
+BENCH units=5004
+BENCH units_requested=5000
+BENCH map_mode=random
+BENCH players=2
+BENCH resources=12000
+BENCH hud=true
+BENCH sim_buildings=2
+BENCH rendered_units=5004
+BENCH rendered_resources=12000
+BENCH pending_resources=0
+BENCH frame_clock=monotonic_wall_time
+BENCH buildings=0
+BENCH frames=10254
+BENCH fps_avg=341.673444596143
+BENCH fps_1pct_low=38.8590980436075
+BENCH frame_ms_p50=1.50499999523163
+BENCH frame_ms_p99=25.7339992523193
+BENCH frame_ms_max=120.88500213623
+BENCH frame_max_at_s=4.657976
+BENCH frames_over_33ms=31
+BENCH frames_over_50ms=8
+BENCH tick_samples=597
+BENCH tick_ms_avg=16.3915175879397
+BENCH tick_ms_max=52.42
+BENCH emit_ms_avg=2.61307872696817
+BENCH emit_ms_max=6.65
+BENCH nav_bake_ms=0
+BENCH path_queries=0
+BENCH paths_found=0
+BENCH path_total_ms=0.0
+BENCH path_frame_max_ms=0.0
+BENCH draw_calls_avg=140.61810025356
+BENCH draw_calls_max=161.0
+BENCH nodes_max=190.0
+BENCH static_mem_mb_max=156.833450317383
+BENCH gpu=NVIDIA GeForce RTX 5060
+BENCH cpu=12th Gen Intel(R) Core(TM) i5-12400F
+BENCH stage_index_ms=1.28176750418761
+BENCH stage_tech+queue_ms=0.01254020100503
+BENCH stage_ai+commands_ms=1.27428693467336
+BENCH stage_gather+build_ms=1.49896398659967
+BENCH stage_combat_ms=0.3468405360134
+BENCH stage_movement_ms=11.0255085427136
+BENCH stage_fog+win_ms=0.64607068676717
+BENCH stage_diff_ms=0.30066566164154
+BENCH stage_movement_plan_ms=3.30422680067002
+BENCH stage_movement_follow_ms=1.29476264656616
+BENCH stage_movement_separate_ms=5.36497788944724
+BENCH stage_movement_recover_ms=0.31150201005025
+BENCH strict_gate frame_p99=false realtime=true
+BENCH gate fps=true tick=false path=true
+BENCH capture_error=0

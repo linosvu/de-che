@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+BENCH config units_per_player=2500 map=random map_size=1024 players=2 measure=15.0
+BENCH units=5006
+BENCH units_requested=5000
+BENCH map_mode=random
+BENCH players=2
+BENCH resources=2073
+BENCH hud=true
+BENCH sim_buildings=3
+BENCH rendered_units=5006
+BENCH rendered_resources=256
+BENCH pending_resources=1817
+BENCH frame_clock=monotonic_wall_time
+BENCH buildings=0
+BENCH frames=1
+BENCH fps_avg=0.01693068280849
+BENCH fps_1pct_low=0.01693068280849
+BENCH frame_ms_p50=59064.36328125
+BENCH frame_ms_p99=59064.36328125
+BENCH frame_ms_max=59064.36328125
+BENCH frame_max_at_s=59.920191
+BENCH frames_over_33ms=1
+BENCH frames_over_50ms=1
+BENCH tick_samples=0
+BENCH tick_ms_avg=0.0
+BENCH tick_ms_max=0.0
+BENCH emit_ms_avg=0.0
+BENCH emit_ms_max=0.0
+BENCH nav_bake_ms=0
+BENCH path_queries=0
+BENCH paths_found=0
+BENCH path_total_ms=0.0
+BENCH path_frame_max_ms=0.0
+BENCH draw_calls_avg=112.0
+BENCH draw_calls_max=112.0
+BENCH nodes_max=151.0
+BENCH static_mem_mb_max=125.023366928101
+BENCH gpu=NVIDIA GeForce RTX 5060
+BENCH cpu=12th Gen Intel(R) Core(TM) i5-12400F
+BENCH gate fps=false tick=true path=true
+ERROR: 7 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

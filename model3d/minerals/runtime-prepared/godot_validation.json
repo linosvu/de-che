@@ -1,0 +1,31 @@
+{
+  "engine": "Godot 4.7.2 stable mono",
+  "import_passed": true,
+  "runtime_check": {
+    "lods": [
+      {
+        "ore_mask_preserved": true,
+        "vertices": 526
+      },
+      {
+        "ore_mask_preserved": true,
+        "vertices": 238
+      },
+      {
+        "ore_mask_preserved": true,
+        "vertices": 128
+      }
+    ],
+    "shader_uniforms": 5,
+    "shared_mesh": true
+  },
+  "gpu_renderers": [
+    "Compatibility / OpenGL 3.3",
+    "Forward+ / Vulkan 1.4"
+  ],
+  "gpu_capture": "mineral_godot_preview.png",
+  "manual_lods": true,
+  "textures": 0,
+  "active_deche_project_modified": false,
+  "fps_benchmark_performed": false
+}

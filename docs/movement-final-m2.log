@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+SCENARIO 1 một unit PASS (idle=true lệch=0.000)
+  path_requests=1 units=1 ticks=126
+SCENARIO 2 vòng qua vật cản PASS (idle=true xuyên_tường=0 ngoài_4wu=0)
+  path_requests=2 units=10 ticks=357
+SCENARIO 3 50 unit qua khe PASS (idle=true chưa_qua=0 alert_kẹt=0)
+  path_requests=2 units=50 ticks=478
+SCENARIO 4 hai nhóm 50 ngược chiều PASS (idle=true chưa_tới=0 alert_kẹt=0)
+  path_requests=5 units=100 ticks=601
+SCENARIO 5 lệnh mới thay path trong cùng tick PASS (lệch_đích_mới=0.000)
+SCENARIO 6 đích không tới được PASS (alert=2 idle=true ngoài_chuồng=true cách_khối=2.50)
+SCENARIO 7 nhóm qua khoảng trống theo một tuyến PASS (spread=1.81 wait=48 inside=0 qua=10/10 far=0)
+  path_requests=2 units=10 ticks=550
+SCENARIO 8 góc gấp wall + block PASS (qua=20/20 inside=0 idle_som=0 far=0 hash=true order=true)
+  path_requests=2 units=20 ticks=478
+SCENARIO 9 nhóm theo một tuyến qua khe Playground PASS (dat)
+SCENARIO 10 chuỗi lệnh trên bản sao Playground PASS (lâu_nhất=656 tick bước_max=0.230 trôi_khi_đứng=0.000 xếp_hình=139 tick đảo_hướng_đích=4 đảo_hướng_đường=21)
+GATE max_visual_deviation=0.230 ok=true
+GATE path_requests_bounded=true
+GATE max_tick_jump=0.230 ok=true #29 (19.36377, 0.5, 51.89002)->(19.47494, 0.5, 52.09137) tick=513
+SCENARIO ALL PASS (0 kịch bản lỗi)

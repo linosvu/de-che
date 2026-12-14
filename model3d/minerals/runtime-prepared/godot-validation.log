@@ -1,0 +1,35 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+.NET: Initializing module...
+Found hostfxr: C:/Program Files/dotnet/host/fxr/10.0.14/hostfxr.dll
+.NET: hostfxr initialized
+.NET: GodotPlugins initialized
+.NET: Failed to load project assembly
+CORE API HASH: 3677103882
+EDITOR API HASH: 1629494564
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://Preview.tscn remapped: res://Preview.tscn
+Loading resource: res://preview.gd remapped: res://preview.gd
+Loading resource: res://assets/resources/minerals/ore_cluster_lod0.glb remapped: res://assets/resources/minerals/ore_cluster_lod0.glb
+Loading resource: res://.godot/imported/ore_cluster_lod0.glb-f5d7b3e0dcad80e225ac1776ca9aa69f.scn remapped: res://.godot/imported/ore_cluster_lod0.glb-f5d7b3e0dcad80e225ac1776ca9aa69f.scn
+Completed load for: 'res://assets/resources/minerals/ore_cluster_lod0.glb' remapped 'res://assets/resources/minerals/ore_cluster_lod0.glb' at thread -1
+Loading resource: res://assets/resources/minerals/ore_cluster_lod1.glb remapped: res://assets/resources/minerals/ore_cluster_lod1.glb
+Loading resource: res://.godot/imported/ore_cluster_lod1.glb-e47f44c56e434fd493f0a7c6ad46546a.scn remapped: res://.godot/imported/ore_cluster_lod1.glb-e47f44c56e434fd493f0a7c6ad46546a.scn
+Completed load for: 'res://assets/resources/minerals/ore_cluster_lod1.glb' remapped 'res://assets/resources/minerals/ore_cluster_lod1.glb' at thread -1
+Loading resource: res://assets/resources/minerals/ore_cluster_lod2.glb remapped: res://assets/resources/minerals/ore_cluster_lod2.glb
+Loading resource: res://.godot/imported/ore_cluster_lod2.glb-6fcdd84a9d3e2904cb1d8c64cd15d4d9.scn remapped: res://.godot/imported/ore_cluster_lod2.glb-6fcdd84a9d3e2904cb1d8c64cd15d4d9.scn
+Completed load for: 'res://assets/resources/minerals/ore_cluster_lod2.glb' remapped 'res://assets/resources/minerals/ore_cluster_lod2.glb' at thread -1
+Loading resource: res://assets/resources/minerals/stone.tres remapped: res://assets/resources/minerals/stone.tres
+Loading resource: res://assets/resources/minerals/ore.gdshader remapped: res://assets/resources/minerals/ore.gdshader
+Completed load for: 'res://assets/resources/minerals/ore.gdshader' remapped 'res://assets/resources/minerals/ore.gdshader' at thread -1
+Completed load for: 'res://assets/resources/minerals/stone.tres' remapped 'res://assets/resources/minerals/stone.tres' at thread -1
+Loading resource: res://assets/resources/minerals/gold.tres remapped: res://assets/resources/minerals/gold.tres
+Completed load for: 'res://assets/resources/minerals/gold.tres' remapped 'res://assets/resources/minerals/gold.tres' at thread -1
+Completed load for: 'res://preview.gd' remapped 'res://preview.gd' at thread -1
+Completed load for: 'res://Preview.tscn' remapped 'res://Preview.tscn' at thread -1
+MINERAL_IMPORT_CHECK {"lods":[{"ore_mask_preserved":true,"vertices":526},{"ore_mask_preserved":true,"vertices":238},{"ore_mask_preserved":true,"vertices":128}],"shader_uniforms":5,"shared_mesh":true}

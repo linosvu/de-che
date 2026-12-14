@@ -1,0 +1,82 @@
+{
+  "source": "model3d/house/runtime-optimized/house_optimized.blend",
+  "footprint": [
+    6,
+    6
+  ],
+  "weapons": [
+    "spear",
+    "sword",
+    "shield"
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "file": "barracks_lod0.glb",
+      "triangles": 823,
+      "render_vertices": 998,
+      "bytes": 38044,
+      "size": [
+        4.75,
+        3.727755308151245,
+        3.418050765991211
+      ],
+      "boundary_edges": 201,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    },
+    {
+      "lod": 1,
+      "file": "barracks_lod1.glb",
+      "triangles": 490,
+      "render_vertices": 717,
+      "bytes": 27052,
+      "size": [
+        4.75,
+        3.727755308151245,
+        3.419703483581543
+      ],
+      "boundary_edges": 158,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    },
+    {
+      "lod": 2,
+      "file": "barracks_lod2.glb",
+      "triangles": 242,
+      "render_vertices": 464,
+      "bytes": 17512,
+      "size": [
+        4.648421287536621,
+        3.722755193710327,
+        3.391916275024414
+      ],
+      "boundary_edges": 130,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 998,
+      "triangles": 823,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 717,
+      "triangles": 490,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 464,
+      "triangles": 242,
+      "team_mask_preserved": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "unit_type": "monk",
+  "display_name": "Tu SÄ©",
+  "age": "castle",
+  "armor_class": "infantry",
+  "max_hp": 30,
+  "damage": 0,
+  "armor": 0,
+  "attack_range": 0.0,
+  "speed": 1.4,
+  "cooldown": 2.0,
+  "line_of_sight": 22.0,
+  "damage_bonus": {},
+  "cost": { "food": 0, "wood": 0, "gold": 100, "stone": 0 },
+  "train_time": 51,
+  "population": 1,
+  "carry_capacity": 1,
+  "gather_per_tick": 1,
+  "can_attack": false,
+  "is_gatherer": false,
+  "collision_radius": 0.4,
+  "collision_height": 1.75,
+  "icon": "res://assets/ui/icons/monk.png",
+  "glb_paths": {
+    "lod0": "res://assets/units/monk/monk_lod0.glb",
+    "lod1": "res://assets/units/monk/monk_lod1.glb",
+    "lod2": "res://assets/units/monk/monk_lod2.glb"
+  },
+  "scene_path": "res://scenes/units/monk.tscn",
+  "animations": {
+    "anim_idle": { "fps": 24, "loop": true },
+    "anim_walk": { "fps": 24, "loop": true },
+    "anim_gather": { "fps": 24, "loop": true },
+    "anim_death": { "fps": 24, "loop": false }
+  }
+}

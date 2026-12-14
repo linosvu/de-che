@@ -1,0 +1,282 @@
+{
+  "asset": "pine",
+  "source": "model3d\\tree\\low-poly tree 3d model.glb",
+  "source_sha256": "5af0b56d3d2c9427b71e4be52ccbd635b984c7015224e5d4a7b94d77bc337c10",
+  "height": 4.0,
+  "forward_gltf": "+Z",
+  "origin": "ground center",
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 998,
+      "vertices": 501,
+      "maps": {
+        "albedo": "pine_lod0_pine_lod0_albedo.png",
+        "normal": "pine_lod0_pine_lod0_normal.png"
+      },
+      "glb": "pine_lod0.glb",
+      "bytes": 1710804,
+      "dimensions": [
+        2.6277265548706055,
+        2.4254281520843506,
+        4.0
+      ]
+    },
+    {
+      "level": 1,
+      "triangles": 300,
+      "vertices": 152,
+      "maps": {
+        "albedo": "pine_lod1_pine_lod1_albedo.png",
+        "normal": "pine_lod1_pine_lod1_normal.png"
+      },
+      "glb": "pine_lod1.glb",
+      "bytes": 568656,
+      "dimensions": [
+        2.649641275405884,
+        2.416813850402832,
+        4.0
+      ]
+    },
+    {
+      "level": 2,
+      "triangles": 80,
+      "vertices": 42,
+      "maps": {
+        "albedo": "pine_lod2_pine_lod2_albedo.png",
+        "normal": "pine_lod2_pine_lod2_normal.png"
+      },
+      "glb": "pine_lod2.glb",
+      "bytes": 153876,
+      "dimensions": [
+        2.634265184402466,
+        2.242015838623047,
+        4.0
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "yaw": 0,
+      "index": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "yaw": 0.55,
+      "index": 1,
+      "scale": [
+        0.9,
+        1.12,
+        1.02
+      ]
+    },
+    {
+      "yaw": -0.45,
+      "index": 2,
+      "scale": [
+        1.12,
+        0.88,
+        0.94
+      ]
+    }
+  ],
+  "stump": {
+    "glb": "pine_stump.glb",
+    "triangles": 36,
+    "surfaces": 1
+  },
+  "collision_note": "Use a simple proxy, never render-mesh collision.",
+  "team_mask_note": null,
+  "integration_status": "Integrated in Deche; one MultiMesh per sector, variants via instance transforms",
+  "collision": {
+    "type": "cylinder",
+    "radius": 0.4,
+    "height": 1,
+    "center": [
+      0,
+      0.5,
+      0
+    ],
+    "footprint": [
+      1,
+      1
+    ],
+    "in_visual_glb": false
+  },
+  "validation": [
+    {
+      "name": "pine_LOD0",
+      "triangles": 998,
+      "vertices": 501,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "min_z": 0.0,
+      "finite": true,
+      "uv_layers": 1
+    },
+    {
+      "name": "pine_LOD1",
+      "triangles": 300,
+      "vertices": 152,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "min_z": 0.0,
+      "finite": true,
+      "uv_layers": 1
+    },
+    {
+      "name": "pine_LOD2",
+      "triangles": 80,
+      "vertices": 42,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "min_z": 0.0,
+      "finite": true,
+      "uv_layers": 1
+    }
+  ],
+  "exports": [
+    {
+      "file": "pine_lod0.glb",
+      "bytes": 1710804,
+      "surfaces": 1,
+      "triangles": 998,
+      "gpu_vertices": 1172
+    },
+    {
+      "file": "pine_lod1.glb",
+      "bytes": 568656,
+      "surfaces": 1,
+      "triangles": 300,
+      "gpu_vertices": 394
+    },
+    {
+      "file": "pine_lod2.glb",
+      "bytes": 153876,
+      "surfaces": 1,
+      "triangles": 80,
+      "gpu_vertices": 102
+    },
+    {
+      "file": "pine_stump.glb",
+      "bytes": 4140,
+      "surfaces": 1,
+      "triangles": 36,
+      "gpu_vertices": 60
+    },
+    {
+      "file": "pine_variant1_lod0.glb",
+      "bytes": 1710820,
+      "surfaces": 1,
+      "triangles": 998,
+      "gpu_vertices": 1172
+    },
+    {
+      "file": "pine_variant1_lod1.glb",
+      "bytes": 568684,
+      "surfaces": 1,
+      "triangles": 300,
+      "gpu_vertices": 394
+    },
+    {
+      "file": "pine_variant1_lod2.glb",
+      "bytes": 153900,
+      "surfaces": 1,
+      "triangles": 80,
+      "gpu_vertices": 102
+    },
+    {
+      "file": "pine_variant2_lod0.glb",
+      "bytes": 1710824,
+      "surfaces": 1,
+      "triangles": 998,
+      "gpu_vertices": 1172
+    },
+    {
+      "file": "pine_variant2_lod1.glb",
+      "bytes": 568688,
+      "surfaces": 1,
+      "triangles": 300,
+      "gpu_vertices": 394
+    },
+    {
+      "file": "pine_variant2_lod2.glb",
+      "bytes": 153900,
+      "surfaces": 1,
+      "triangles": 80,
+      "gpu_vertices": 102
+    }
+  ],
+  "prepared_variants": [
+    {
+      "variant": 1,
+      "level": 0,
+      "glb": "pine_variant1_lod0.glb",
+      "triangles": 998,
+      "dimensions": [
+        2.247037887573242,
+        2.364406108856201,
+        4.480000019073486
+      ]
+    },
+    {
+      "variant": 1,
+      "level": 1,
+      "glb": "pine_variant1_lod1.glb",
+      "triangles": 300,
+      "dimensions": [
+        2.238241195678711,
+        2.393561840057373,
+        4.480000019073486
+      ]
+    },
+    {
+      "variant": 1,
+      "level": 2,
+      "glb": "pine_variant1_lod2.glb",
+      "triangles": 80,
+      "dimensions": [
+        2.1269688606262207,
+        2.4644312858581543,
+        4.480000019073486
+      ]
+    },
+    {
+      "variant": 2,
+      "level": 0,
+      "glb": "pine_variant2_lod0.glb",
+      "triangles": 998,
+      "dimensions": [
+        2.8864638805389404,
+        2.349195957183838,
+        3.5199999809265137
+      ]
+    },
+    {
+      "variant": 2,
+      "level": 1,
+      "glb": "pine_variant2_lod1.glb",
+      "triangles": 300,
+      "dimensions": [
+        2.8617866039276123,
+        2.3376142978668213,
+        3.5199999809265137
+      ]
+    },
+    {
+      "variant": 2,
+      "level": 2,
+      "glb": "pine_variant2_lod2.glb",
+      "triangles": 80,
+      "dimensions": [
+        2.9729504585266113,
+        2.263038158416748,
+        3.5199999809265137
+      ]
+    }
+  ]
+}

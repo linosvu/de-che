@@ -1,0 +1,87 @@
+{
+  "before": {
+    "vertices": 886,
+    "faces": 1575,
+    "triangles": 1575,
+    "boundary_edges": 175,
+    "multi_face_edges": 9,
+    "wire_edges": 0,
+    "loose_vertices": 0,
+    "degenerate_faces": 0
+  },
+  "after": {
+    "vertices": 884,
+    "faces": 1596,
+    "triangles": 1686,
+    "boundary_edges": 0,
+    "multi_face_edges": 0,
+    "wire_edges": 0,
+    "loose_vertices": 0,
+    "degenerate_faces": 0
+  },
+  "welded_vertices": 2,
+  "removed_excess_faces": [
+    {
+      "center": [
+        0.05737306922674179,
+        0.03458656743168831,
+        0.8901370763778687
+      ],
+      "area": 0.0001717594132060185
+    },
+    {
+      "center": [
+        -0.05737302452325821,
+        0.0345865935087204,
+        0.8901370763778687
+      ],
+      "area": 0.0001717595587251708
+    },
+    {
+      "center": [
+        0.048583999276161194,
+        0.022705061361193657,
+        0.8911136388778687
+      ],
+      "area": 0.00017993093933910131
+    },
+    {
+      "center": [
+        0.04874676093459129,
+        0.025146467611193657,
+        0.8800458908081055
+      ],
+      "area": 0.00032872165320441127
+    },
+    {
+      "center": [
+        -0.04858396202325821,
+        0.022705083712935448,
+        0.8911136388778687
+      ],
+      "area": 0.00017993059009313583
+    }
+  ],
+  "cap_faces_added": 26,
+  "wire_edges_removed_after_face_cleanup": 2,
+  "existing_faces_reoriented": 1,
+  "bones": 65,
+  "unweighted_vertices": 0,
+  "scale_unchanged": true,
+  "decimation": false,
+  "animation_added": false,
+  "game_updated": false,
+  "validation": {
+    "connected_components": 20,
+    "negative_signed_volume_components": 0,
+    "temporary_pose_moved_vertices": 359,
+    "temporary_pose_finite": true,
+    "pose_restored": true,
+    "actions_count": 0,
+    "uv_layers": [
+      "UVMap"
+    ],
+    "max_weight_influences": 4,
+    "weight_sum_min": 1.0
+  }
+}

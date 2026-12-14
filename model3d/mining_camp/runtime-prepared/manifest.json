@@ -1,0 +1,64 @@
+{
+  "footprint": [
+    4,
+    4
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "file": "mining_camp_lod0.glb",
+      "triangles": 606,
+      "render_vertices": 1242,
+      "bytes": 44572,
+      "size": [
+        3.450000047683716,
+        3.255000114440918,
+        2.549999952316284
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "mining_camp_lod1.glb",
+      "triangles": 516,
+      "render_vertices": 1070,
+      "bytes": 38528,
+      "size": [
+        3.450000047683716,
+        3.255000114440918,
+        2.549999952316284
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "mining_camp_lod2.glb",
+      "triangles": 374,
+      "render_vertices": 796,
+      "bytes": 28900,
+      "size": [
+        3.440000057220459,
+        3.255000114440918,
+        2.549999952316284
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1242,
+      "triangles": 606,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 1070,
+      "triangles": 516,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 796,
+      "triangles": 374,
+      "team_mask_preserved": true
+    }
+  ]
+}

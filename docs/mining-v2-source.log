@@ -1,0 +1,10 @@
+11:10:52 - tripo_addon - [task.py:21] - INFO - WebSocket server started on port 60600
+BlenderMCP addon registered
+[Tripo3D] Log file: C:\Users\Linios\AppData\Local\Packages\sandbox.{7233b739-e13c-4e9f-9996-0a53833c79c8}\AC\Temp\tripo3d_blender_bridge.log
+MINING_V2_GRIP {"version": "mining-v2", "before": {"hand_span_x": {"min": -0.1903541013598442, "max": -0.009793773293495178}, "elbow_span_x": {"min": 0.12038824707269669, "max": 0.1996738463640213}, "forearm_clearance": {"min": 0.0151939839834846, "max": 0.158978276611308}, "grip_spacing": {"min": 0.08353958514324243, "max": 0.3215676436230673}}, "after": {"hand_span_x": {"min": 0.17569991946220398, "max": 0.20031532645225525}, "elbow_span_x": {"min": 0.3478274941444397, "max": 0.5264792740345001}, "forearm_clearance": {"min": 0.19671242876100048, "max": 0.30650245726020525}, "grip_spacing": {"min": 0.19671242876100048, "max": 0.3275646437434879}}, "sampled_frames": 96, "key_poses": 32, "grip_anchor": "evaluated closed-hand mesh centers, not wrist heads", "unchanged": "all geometry, non-mining actions, mining timing and economy", "reference": "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf05232810/pdf05232810dpi300.pdf"}
+11:10:53 - tripo_addon - [task.py:27] - INFO - WebSocket server stop requested
+11:10:55 - tripo_addon - [task.py:35] - WARNING - WebSocket thread did not exit cleanly (timeout)
+BlenderMCP addon unregistered
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

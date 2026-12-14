@@ -1,0 +1,22 @@
+{
+  "building_type": "lumber_camp",
+  "display_name": "Trại Gỗ",
+  "age": "bronze",
+  "max_hp": 600,
+  "armor": 0,
+  "line_of_sight": 12.0,
+  "cost": { "food": 0, "wood": 100, "gold": 0, "stone": 0 },
+  "build_time": 35,
+  "size_class": "small",
+  "footprint": { "x": 4.0, "z": 4.0 },
+  "collision_size": { "x": 4.0, "y": 2.5, "z": 4.0 },
+  "interaction_radius": 1.0,
+  "population_cap": 0,
+  "drop_off": ["wood"],
+  "trains": [],
+  "researches": ["lumber_upgrade"],
+  "icon": "res://assets/ui/icons/lumber_camp.png",
+  "glb_path": "res://assets/buildings/lumber_camp/lumber_camp_lod0.glb",
+  "scene_path": "res://scenes/buildings/lumber_camp.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 2.0 }
+}

@@ -1,0 +1,12 @@
+10:39:16 - tripo_addon - [task.py:21] - INFO - WebSocket server started on port 60600
+D:\APP\GAME1\model3d\tools\prepare_berry_v1.py:109: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=bpy.data.materials.new('BerryV1_BasketPalette');mat.use_nodes=True
+BlenderMCP addon registered
+[Tripo3D] Log file: C:\Users\Linios\AppData\Local\Packages\sandbox.{fd3a14f5-87b9-4134-a7c8-a32a8c1d8360}\AC\Temp\tripo3d_blender_bridge.log
+BERRY_V1_SOURCE {"berry_pick": {"key_poses": 16, "duration": 2.0, "loop_closed": true}, "carry_berry_walk": {"key_poses": 8, "duration": 1.1666666666666667, "loop_closed": true}, "carry_berry_idle": {"key_poses": 8, "duration": 1.1666666666666667, "loop_closed": true}}
+10:39:17 - tripo_addon - [task.py:27] - INFO - WebSocket server stop requested
+10:39:19 - tripo_addon - [task.py:35] - WARNING - WebSocket thread did not exit cleanly (timeout)
+BlenderMCP addon unregistered
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

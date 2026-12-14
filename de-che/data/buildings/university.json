@@ -1,0 +1,24 @@
+{
+  "building_type": "university",
+  "display_name": "Đại Học",
+  "age": "castle",
+  "max_hp": 1200,
+  "armor": 0,
+  "line_of_sight": 12.0,
+  "cost": { "food": 0, "wood": 200, "gold": 0, "stone": 0 },
+  "build_time": 40,
+  "size_class": "large",
+  "footprint": { "x": 6.0, "z": 6.0 },
+  "collision_size": { "x": 6.0, "y": 4.0, "z": 6.0 },
+  "interaction_radius": 2.0,
+  "population_cap": 0,
+  "drop_off": [],
+  "trains": [],
+  "researches": ["siege_engineers", "fortified_wall"],
+
+
+  "icon": "res://assets/ui/icons/university.png",
+  "glb_path": "res://assets/buildings/university/university_lod0.glb",
+  "scene_path": "res://scenes/buildings/university.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 4.0 }
+}

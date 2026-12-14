@@ -1,0 +1,45 @@
+uniform vec4 team_color : source_color = vec4(0.2,0.45,0.95,1.0);
+uniform float crowd_time = 0.0;
+uniform sampler2D animation_texture : filter_nearest, repeat_disable;
+uniform sampler2D albedo_texture : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform bool use_albedo = false;
+uniform vec3 idle_clip;
+uniform vec3 walk_clip;
+uniform vec3 run_clip;
+uniform vec3 chop_clip;
+uniform int normal_offset = 353;
+varying float team_mask;
+void vertex() {
+    team_mask = step(0.5,UV2.y);
+    float moving = abs(INSTANCE_CUSTOM.x);
+    bool running = INSTANCE_CUSTOM.x < 0.0;
+    float phase = INSTANCE_CUSTOM.y;
+    vec3 clip = idle_clip;
+    float rate = 1.0;
+    float clip_time = crowd_time;
+    if (moving > 0.05) {
+        clip = running ? run_clip : walk_clip;
+        rate = clamp(moving / (running ? 2.0 : 1.0),0.5,1.5);
+    } else if (INSTANCE_CUSTOM.z > 0.5) {
+        clip = chop_clip;
+        if (INSTANCE_CUSTOM.z < 1.5 && INSTANCE_CUSTOM.w > 1.5 && phase < 0.0) {
+            // Work begins on arrival, not at a random position in the global loop.
+            clip_time = max(0.0,crowd_time + phase + 1.0);
+            phase = 0.0;
+        }
+    }
+    if (phase < 0.0) phase = 0.0;
+    float frame = fract(clip_time*rate/clip.z + phase)*clip.y;
+    int row_a = int(clip.x)+int(floor(frame));
+    int row_b = int(clip.x)+int(mod(floor(frame)+1.0,clip.y));
+    int column = int(clamp(floor(UV2.x*float(textureSize(animation_texture,0).x)),0.0,float(textureSize(animation_texture,0).x-1)));
+    float blend = fract(frame);
+    VERTEX = mix(texelFetch(animation_texture,ivec2(column,row_a),0).xyz,
+                 texelFetch(animation_texture,ivec2(column,row_b),0).xyz,blend);
+    NORMAL = normalize(mix(texelFetch(animation_texture,ivec2(column,row_a+normal_offset),0).xyz,
+                           texelFetch(animation_texture,ivec2(column,row_b+normal_offset),0).xyz,blend));
+    if (UV.x < -0.5 && abs(INSTANCE_CUSTOM.w+UV.x)>0.25) {
+        VERTEX = vec3(0.0);
+    }
+}
+

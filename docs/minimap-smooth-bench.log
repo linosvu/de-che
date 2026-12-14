@@ -1,0 +1,63 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+BENCH config units_per_player=2500 map=random map_size=256 players=2 measure=10.0
+BENCH measurement_start_s=3.685793 scene_ready_s=2.684389
+BENCH long_frame_ms=152.729 at=3.838522 tick=48 process_ms=68.999
+BENCH units_displaced_over_1wu=1377
+BENCH scene_ready_s=2.684389
+BENCH startup_max_frame_ms=981.318
+BENCH measurement_seconds=10.0350630093813
+BENCH simulation_ticks_per_second=20.0297696000608
+BENCH units=5006
+BENCH units_requested=5000
+BENCH map_mode=random
+BENCH players=2
+BENCH resources=12000
+BENCH hud=true
+BENCH sim_buildings=2
+BENCH rendered_units=5006
+BENCH rendered_resources=12000
+BENCH pending_resources=0
+BENCH frame_clock=monotonic_wall_time
+BENCH buildings=0
+BENCH frames=2549
+BENCH fps_avg=254.009366719179
+BENCH fps_1pct_low=36.8269877264915
+BENCH frame_ms_p50=2.27600002288818
+BENCH frame_ms_p99=27.1539993286133
+BENCH frame_ms_max=152.72900390625
+BENCH frame_max_at_s=3.838522
+BENCH frames_over_33ms=12
+BENCH frames_over_50ms=2
+BENCH tick_samples=201
+BENCH tick_ms_avg=16.0945472636816
+BENCH tick_ms_max=35.781
+BENCH emit_ms_avg=2.69283084577114
+BENCH emit_ms_max=24.056
+BENCH nav_bake_ms=0
+BENCH path_queries=0
+BENCH paths_found=0
+BENCH path_total_ms=0.0
+BENCH path_frame_max_ms=0.0
+BENCH draw_calls_avg=145.18870145155
+BENCH draw_calls_max=161.0
+BENCH nodes_max=190.0
+BENCH static_mem_mb_max=156.535778045654
+BENCH viewport_size=(1152.0, 648.0)
+BENCH gpu=NVIDIA GeForce RTX 5060
+BENCH cpu=12th Gen Intel(R) Core(TM) i5-12400F
+BENCH stage_index_ms=1.25827562189055
+BENCH stage_tech+queue_ms=0.01274925373134
+BENCH stage_ai+commands_ms=1.2480447761194
+BENCH stage_gather+build_ms=1.59851293532338
+BENCH stage_combat_ms=0.98091492537313
+BENCH stage_movement_ms=10.1024054726368
+BENCH stage_fog+win_ms=0.60606019900498
+BENCH stage_diff_ms=0.28294776119403
+BENCH stage_movement_plan_ms=2.98419452736318
+BENCH stage_movement_follow_ms=1.22106218905473
+BENCH stage_movement_separate_ms=4.87836517412935
+BENCH stage_movement_recover_ms=0.30868656716418
+BENCH strict_gate frame_p99=false realtime=true
+BENCH gate fps=true tick=true path=true

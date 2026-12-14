@@ -1,0 +1,286 @@
+diff --git a/model3d/performance/idle-gather-v1/before/de-che/core/systems/GatheringPlanner.cs b/model3d/performance/idle-gather-v1/integration-snapshot/de-che/core/systems/GatheringPlanner.cs
+index 0b4addb..85e1c4d 100644
+--- a/model3d/performance/idle-gather-v1/before/de-che/core/systems/GatheringPlanner.cs
++++ b/model3d/performance/idle-gather-v1/integration-snapshot/de-che/core/systems/GatheringPlanner.cs
+@@ -13,7 +13,12 @@ public sealed class GatheringPlanner
+     private readonly Dictionary<int, (ResourceNodeState Node, SimVec3 Point, WalkabilityGrid? Grid, long Revision)> _approaches = new();
+     public int ReusedApproaches { get; private set; }
+     public bool HasUrgentOrders { get; private set; }
+-    public void PrioritizeOrder() => HasUrgentOrders = true;
++    private bool _newOrder;
++    public void PrioritizeOrder()
++    {
++        HasUrgentOrders = _newOrder = true;
++        Workspace.ClearSearches();
++    }
+     public void RememberApproach(int id, ResourceNodeState node, SimVec3 point, WalkabilityGrid? grid) =>
+         _approaches[id] = (node, point, grid, grid?.Revision ?? 0);
+     public bool TakeApproach(int id, ResourceNodeState node, WalkabilityGrid? grid, out SimVec3 point)
+@@ -27,7 +32,10 @@ public sealed class GatheringPlanner
+     public int Visits { get; private set; }
+     public int LastSearchVisits { get; private set; }
+     public const int MaxSearchesPerTick = 12;
++    // Expensive unreachable searches continue next tick rather than consume
++    // a full frame and restart from their first cell forever.
+     public const int MaxVisitsPerTick = 80_000;
++    public const int BackgroundVisitsPerTick = 8_000;
+     private readonly SpatialHashGrid _claims = new(2);
+ 
+     public void BeginTick(int tick, IEnumerable<UnitState> units)
+@@ -36,7 +44,9 @@ public sealed class GatheringPlanner
+         Searches = Visits = 0;
+         ReusedApproaches = 0;
+         HasUrgentOrders = false;
++        _newOrder = false;
+         Workspace.BeginTick();
++        Workspace.PruneSearches(units);
+         _approaches.Clear();
+         _claims.Clear();
+         _newClaims.Clear();
+@@ -55,7 +65,8 @@ public sealed class GatheringPlanner
+         Func<ResourceNodeState, float>? radius = null, bool reserveWork = true, Func<SimVec3, float>? extraPenalty = null)
+     {
+         LastSearchVisits = 0;
+-        if (Searches >= MaxSearchesPerTick || Visits >= MaxVisitsPerTick)
++        int visitBudget = _newOrder ? MaxVisitsPerTick : BackgroundVisitsPerTick;
++        if (Searches >= MaxSearchesPerTick || Visits >= visitBudget || !Workspace.CanSearch(unit.UnitId))
+         {
+             point = unit.Position;
+             status = ResourceSearchStatus.Deferred;
+@@ -74,7 +85,8 @@ public sealed class GatheringPlanner
+             return cost + count * 2f;
+         }
+         var found = ResourceSearch.Find(candidates, unit, type, unit.GatherAnchor, float.PositiveInfinity,
+-            null, grid, out point, out status, out int visits, Math.Min(40_000, MaxVisitsPerTick - Visits), Penalty, radius, Workspace);
++            null, grid, out point, out status, out int visits, Math.Min(40_000, visitBudget - Visits), Penalty, radius, Workspace,
++            searchSlice: _newOrder ? 40_000 : 4_000);
+         LastSearchVisits = visits;
+         Visits += visits;
+         if (found is not null && reserveWork)
+diff --git a/model3d/performance/idle-gather-v1/before/de-che/core/systems/ResourceSearch.cs b/model3d/performance/idle-gather-v1/integration-snapshot/de-che/core/systems/ResourceSearch.cs
+index 8250554..132d495 100644
+--- a/model3d/performance/idle-gather-v1/before/de-che/core/systems/ResourceSearch.cs
++++ b/model3d/performance/idle-gather-v1/integration-snapshot/de-che/core/systems/ResourceSearch.cs
+@@ -21,7 +21,7 @@ public static class ResourceSearch
+         ResourceType type, SimVec3 anchor, float radius, int? exclude, WalkabilityGrid? grid, out SimVec3 approach,
+         out ResourceSearchStatus status, out int visits, int maxVisits = MaxVisits,
+         Func<SimVec3, float>? penalty = null, Func<ResourceNodeState, float>? interactionRadius = null,
+-        ResourceSearchWorkspace? workspace = null)
++        ResourceSearchWorkspace? workspace = null, int searchSlice = 4_000)
+     {
+         approach = worker.Position;
+         visits = 0;
+@@ -29,7 +29,7 @@ public static class ResourceSearch
+         var candidates = resources.Where(n => n.Type == type && n.Amount != 0 && n.ResourceId != exclude
+             && ResourceSystem.DistanceToFootprint(anchor, n.Position, n.FootprintX, n.FootprintZ) <= radius)
+             .OrderBy(n => n.ResourceId).ToArray();
+-        if (candidates.Length == 0) return null;
++        if (candidates.Length == 0) { workspace?.FinishSearch(worker.UnitId); return null; }
+         status = ResourceSearchStatus.Unreachable;
+         if (grid is null)
+         {
+@@ -41,7 +41,8 @@ public static class ResourceSearch
+             return nearest;
+         }
+         int pad = Math.Max(0, (int)MathF.Ceiling(worker.AgentRadius / grid.CellSize));
+-        if (!GridPathfinder.FindNearestClear(grid, worker.Position, pad, 6, out int sx, out int sz)) return null;
++        if (!GridPathfinder.FindNearestClear(grid, worker.Position, pad, 6, out int sx, out int sz))
++        { workspace?.FinishSearch(worker.UnitId); return null; }
+         var goals = new Dictionary<int, WorkGoal>();
+         int minX = grid.Width, maxX = 0, minZ = grid.Depth, maxZ = 0;
+         foreach (var node in candidates)
+@@ -68,27 +69,53 @@ public static class ResourceSearch
+                 minZ = Math.Min(minZ, z); maxZ = Math.Max(maxZ, z);
+             }
+         }
+-        if (goals.Count == 0) return null;
++        if (goals.Count == 0) { workspace?.FinishSearch(worker.UnitId); return null; }
+         float Heuristic(int x, int z)
+         {
+             int dx = x < minX ? minX - x : Math.Max(0, x - maxX);
+             int dz = z < minZ ? minZ - z : Math.Max(0, z - maxZ);
+             return (Math.Max(dx, dz) + Math.Min(dx, dz) * 0.41421356f) * grid.CellSize;
+         }
+-        var open = new PriorityQueue<int, (float Estimate, float Cost, int Index)>();
+-        var costs = new Dictionary<int, float>();
+         int start = sz * grid.Width + sx;
+-        costs[start] = 0;
+-        open.Enqueue(start, (Heuristic(sx, sz), 0, start));
++        ResourceSearchWorkspace.SearchJob? job = null;
++        if (workspace is not null)
++        {
++            var signature = goals.Select(g => new ResourceSearchWorkspace.SearchGoal(g.Key,g.Value.Node.ResourceId,g.Value.Point,g.Value.FinalLeg)).ToArray();
++            if (!workspace.TrySearch(worker.UnitId,start,pad,signature,out job))
++            { status = ResourceSearchStatus.Deferred; return null; }
++            maxVisits = Math.Min(maxVisits,searchSlice);
++        }
++        var scratch = job?.Buffer ?? new ResourceSearchWorkspace.SearchBuffer();
++        var open = scratch.Open;
++        if (job is null || !job.Initialized)
++        {
++            scratch.Begin(grid.Width * grid.Depth);
++            scratch.Visit(start, 0);
++            open.Enqueue(start, (Heuristic(sx, sz), 0, start));
++            if (job is not null) job.Initialized = true;
++        }
+         ResourceNodeState? best = null;
+         float bestCost = float.PositiveInfinity;
+         SimVec3 bestPoint = approach;
++        // Crowding/preference can change while a search waits. Re-score all
++        // reached goals using this call's penalties and current resource state.
++        if (job is not null)
++            foreach (var reached in job.Reached)
++                if (goals.TryGetValue(reached.Key,out var goal))
++                {
++                    float score = reached.Value + goal.FinalLeg + (penalty?.Invoke(goal.Point) ?? 0);
++                    if (score < bestCost)
++                    { bestCost = score; best = goal.Node; bestPoint = goal.Point; }
++                }
+         while (open.TryDequeue(out int current, out var priority))
+         {
+-            if (priority.Cost > costs[current]) continue;
++            if (priority.Cost > scratch.Cost(current)) continue;
+             if (best is not null && priority.Estimate >= bestCost) break;
+             if (visits >= maxVisits)
+             {
++                // This cell was popped but not expanded; retain it for the
++                // next slice so no branches are lost at a budget boundary.
++                if (job is not null) open.Enqueue(current,priority);
+                 status = ResourceSearchStatus.Deferred;
+                 return null;
+             }
+@@ -96,6 +123,7 @@ public static class ResourceSearch
+             int cx = current % grid.Width, cz = current / grid.Width;
+             if (goals.TryGetValue(current, out var goal))
+             {
++                if (job is not null) job.Reached[current] = priority.Cost;
+                 var point = goal.Point;
+                 float score = priority.Cost + goal.FinalLeg + (penalty?.Invoke(point) ?? 0);
+                 if (score < bestCost)
+@@ -115,8 +143,8 @@ public static class ResourceSearch
+                     if (dx != 0 && dz != 0 && (!grid.IsCellClear(cx + dx, cz, pad) || !grid.IsCellClear(cx, cz + dz, pad))) continue;
+                     int next = z * grid.Width + x;
+                     float cost = priority.Cost + grid.CellSize * (dx == 0 || dz == 0 ? 1 : 1.41421356f);
+-                    if (costs.TryGetValue(next, out float previous) && previous <= cost) continue;
+-                    costs[next] = cost;
++                    if (scratch.Cost(next) <= cost) continue;
++                    scratch.Visit(next, cost);
+                     open.Enqueue(next, (cost + Heuristic(x, z), cost, next));
+                 }
+         }
+@@ -125,6 +153,7 @@ public static class ResourceSearch
+             status = ResourceSearchStatus.Found;
+             approach = bestPoint;
+         }
++        workspace?.FinishSearch(worker.UnitId);
+         return best;
+     }
+ 
+diff --git a/model3d/performance/idle-gather-v1/before/de-che/core/systems/ResourceSearchWorkspace.cs b/model3d/performance/idle-gather-v1/integration-snapshot/de-che/core/systems/ResourceSearchWorkspace.cs
+index 554b937..acffeee 100644
+--- a/model3d/performance/idle-gather-v1/before/de-che/core/systems/ResourceSearchWorkspace.cs
++++ b/model3d/performance/idle-gather-v1/integration-snapshot/de-che/core/systems/ResourceSearchWorkspace.cs
+@@ -7,6 +7,82 @@ public readonly record struct ResourceApproach(int Cell, SimVec3 Point, float Fi
+ // Geometry only: crowding penalties and the winning target are never cached.
+ public sealed class ResourceSearchWorkspace
+ {
++    // Search scores are scratch, not cached decisions. Generation stamps avoid
++    // rebuilding an 80,000-entry hash table every tick for waiting workers.
++    internal sealed class SearchBuffer
++    {
++        private const int Shift = 10;
++        private const int Mask = (1 << Shift) - 1;
++        private sealed class Page
++        {
++            public readonly float[] Costs = new float[1 << Shift];
++            public readonly int[] Stamps = new int[1 << Shift];
++        }
++        private Page?[] _pages = [];
++        private int _generation;
++        public readonly PriorityQueue<int, (float Estimate, float Cost, int Index)> Open = new();
++        public void Begin(int cells)
++        {
++            int count = (cells + Mask) >> Shift;
++            if (_pages.Length != count) _pages = new Page?[count];
++            if (_generation == int.MaxValue)
++            {
++                foreach (var page in _pages) if (page is not null) Array.Clear(page.Stamps);
++                _generation = 0;
++            }
++            _generation++;
++            Open.Clear();
++        }
++        public float Cost(int index)
++        {
++            var page = _pages[index >> Shift];
++            int offset = index & Mask;
++            return page is not null && page.Stamps[offset] == _generation
++                ? page.Costs[offset] : float.PositiveInfinity;
++        }
++        public void Visit(int index, float cost)
++        {
++            var page = _pages[index >> Shift] ??= new Page();
++            int offset = index & Mask;
++            page.Stamps[offset] = _generation;
++            page.Costs[offset] = cost;
++        }
++    }
++    internal readonly record struct SearchGoal(int Cell, int Node, SimVec3 Point, float FinalLeg);
++    internal sealed class SearchJob(int start, int pad, SearchGoal[] goals)
++    {
++        public int Start { get; } = start;
++        public int Pad { get; } = pad;
++        public SearchGoal[] Goals { get; } = goals;
++        public SearchBuffer Buffer { get; } = new();
++        public Dictionary<int,float> Reached { get; } = new();
++        public bool Initialized;
++    }
++    private readonly Dictionary<int,SearchJob> _searches = new();
++    internal bool CanSearch(int worker) => _searches.Count < 4 || _searches.ContainsKey(worker);
++    internal void ClearSearches() => _searches.Clear();
++    internal void PruneSearches(IEnumerable<UnitState> units)
++    {
++        if (_searches.Count == 0) return;
++        var waiting = units.Where(u => u.Behavior == UnitBehavior.Idle).Select(u => u.UnitId).ToHashSet();
++        foreach (int id in _searches.Keys.Where(id => !waiting.Contains(id)).ToArray()) _searches.Remove(id);
++    }
++    internal bool TrySearch(int worker, int start, int pad, SearchGoal[] goals, out SearchJob job)
++    {
++        if (_searches.TryGetValue(worker, out var previous))
++        {
++            if (previous.Start == start && previous.Pad == pad && previous.Goals.AsSpan().SequenceEqual(goals))
++            { job = previous; return true; }
++            _searches.Remove(worker);
++        }
++        // Bound persistent frontier memory, not just work done in one tick.
++        // New explicit orders clear stale background searches in the planner.
++        if (_searches.Count >= 4) { job = null!; return false; }
++        job = new SearchJob(start,pad,goals);
++        _searches[worker] = job;
++        return true;
++    }
++    internal void FinishSearch(int worker) => _searches.Remove(worker);
+     public const int MaxGoalBuildCellsPerTick = 40_000;
+     public int GoalBuildCells { get; private set; }
+     public int CacheHits { get; private set; }
+@@ -24,6 +100,7 @@ public sealed class ResourceSearchWorkspace
+     public void BeginTick() { GoalBuildCells = CacheHits = 0; }
+     public void Clear()
+     {
++        _searches.Clear();
+         foreach (var entry in _entries.Values) entry.Source.Dispose();
+         _entries.Clear();
+     }
+diff --git a/model3d/performance/idle-gather-v1/before/de-che/core/systems/ResourceSystem.cs b/model3d/performance/idle-gather-v1/integration-snapshot/de-che/core/systems/ResourceSystem.cs
+index bbf3d9d..3d87470 100644
+--- a/model3d/performance/idle-gather-v1/before/de-che/core/systems/ResourceSystem.cs
++++ b/model3d/performance/idle-gather-v1/integration-snapshot/de-che/core/systems/ResourceSystem.cs
+@@ -531,7 +531,7 @@ public static class ResourceSystem
+ 
+     private static UnitState Waiting(UnitState unit, GatheringPlanner planner, ResourceSearchStatus status) =>
+         Idle(unit) with { GatherRetryTick = planner.Tick + (status == ResourceSearchStatus.Deferred
+-            ? (planner.LastSearchVisits == 0 ? 1 : 8 + unit.UnitId % 7) : 20 + unit.UnitId % 7) };
++            ? 1 : 20 + unit.UnitId % 7) };
+ 
+     // Keep the accepted endpoint for this interaction leg. Recomputing the closest
+     // edge from the worker's changing position (or comparing it to a snapped grid

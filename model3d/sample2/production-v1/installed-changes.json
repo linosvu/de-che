@@ -1,0 +1,30 @@
+[
+  {
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_lod0_vat.res",
+    "sha256": "A5BCA0D2EAA9B37DE080CCA3675D7C6AFC47D41EFAD438755F6632B635F5DAC2"
+  },
+  {
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_lod1_vat.res",
+    "sha256": "7E289291E20ADB3824FC7866EEF59D2EFD89823D4F75E44215E6DB4339C5A1F4"
+  },
+  {
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militia_lod2_vat.res",
+    "sha256": "F7D230CD357DB140241C09D2628358BB625E1A96A98323D6F8F9E3077AE23F30"
+  },
+  {
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\MilitiaAssetData.gd",
+    "sha256": "C88D71D7EFEAAE210C15D90FB4EEFC174BF1FE948A9E0F7D38B9F0124661DB54"
+  },
+  {
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militiaman_lod0.glb",
+    "sha256": "E4E2C39040FA16BA78FBE9A5A4F681EB4085E25292933C5C406BD7D6FA3B7CBB"
+  },
+  {
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militiaman_lod1.glb",
+    "sha256": "6AEB0A8864A4417ED0895BDCEA29AD112C186FE79B34C9820C91FC707692C3A8"
+  },
+  {
+    "path": "D:\\APP\\GAME1\\de-che\\assets\\units\\militiaman\\militiaman_lod2.glb",
+    "sha256": "2FD58135AD917534ECFE96EF71C7489AA6CCE0BBE2AA8F3B89AD80BD86F6D87C"
+  }
+]

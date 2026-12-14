@@ -1,0 +1,16 @@
+{
+  "sample1_repaired": {
+    "positive_overlap_triangle_pairs": 2690,
+    "sum_pair_intersection_area": 0.7881569398185144,
+    "max_pair_area": 0.04515126716772716,
+    "area_tolerance": 1e-08,
+    "note": "Pair-area sum is not unique overlap coverage; stacked UV may be intentional"
+  },
+  "sample2_original": {
+    "positive_overlap_triangle_pairs": 8,
+    "sum_pair_intersection_area": 9.41911477913282e-05,
+    "max_pair_area": 2.456365197202326e-05,
+    "area_tolerance": 1e-08,
+    "note": "Pair-area sum is not unique overlap coverage; stacked UV may be intentional"
+  }
+}

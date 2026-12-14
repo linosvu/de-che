@@ -1,0 +1,65 @@
+{
+  "footprint": [
+    6,
+    6
+  ],
+  "godot_runtime_verified": false,
+  "lods": [
+    {
+      "lod": 0,
+      "file": "siege_workshop_lod0.glb",
+      "triangles": 648,
+      "render_vertices": 1248,
+      "bytes": 45004,
+      "size": [
+        4.960000038146973,
+        4.875,
+        3.4800000190734863
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "siege_workshop_lod1.glb",
+      "triangles": 576,
+      "render_vertices": 1128,
+      "bytes": 40732,
+      "size": [
+        4.960000038146973,
+        4.875,
+        3.4800000190734863
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "siege_workshop_lod2.glb",
+      "triangles": 372,
+      "render_vertices": 744,
+      "bytes": 27216,
+      "size": [
+        4.960000038146973,
+        4.875,
+        3.4800000190734863
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1248,
+      "triangles": 648,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 1128,
+      "triangles": 576,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 744,
+      "triangles": 372,
+      "team_mask_preserved": true
+    }
+  ]
+}

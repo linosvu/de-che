@@ -1,0 +1,22 @@
+{
+  "building_type": "gate",
+  "display_name": "Cổng Thành",
+  "age": "castle",
+  "max_hp": 1200,
+  "armor": 6,
+  "line_of_sight": 12.0,
+  "cost": { "food": 0, "wood": 0, "gold": 0, "stone": 30 },
+  "build_time": 30,
+  "size_class": "medium",
+  "footprint": { "x": 8.0, "z": 2.0 },
+  "collision_size": { "x": 8.0, "y": 4.0, "z": 2.0 },
+  "interaction_radius": 1.5,
+  "population_cap": 0,
+  "drop_off": [],
+  "trains": [],
+  "researches": [],
+  "icon": "res://assets/ui/icons/gate.png",
+  "glb_path": "res://assets/buildings/gate/gate.glb",
+  "scene_path": "res://scenes/buildings/gate.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 2.0 }
+}

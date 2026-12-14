@@ -1,9 +1,10 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scenes/m2/Playground.gd" id="1_play"]
 [ext_resource type="Script" path="res://nodes/WorldRenderer.gd" id="2_rend"]
 [ext_resource type="Script" path="res://nodes/camera/CameraController.gd" id="3_cam"]
 [ext_resource type="Script" path="res://nodes/input/GameInputHandler.gd" id="4_input"]
+[ext_resource type="Script" path="res://nodes/visuals/TerrainVisual.gd" id="5_terrain"]
 
 [sub_resource type="NavigationMesh" id="NavMesh_play"]
 geometry_parsed_geometry_type = 1
@@ -60,6 +61,7 @@ collision_mask = 0
 [node name="Mesh" type="MeshInstance3D" parent="NavRegion/Ground"]
 mesh = SubResource("PlaneMesh_ground")
 surface_material_override/0 = SubResource("Mat_ground")
+script = ExtResource("5_terrain")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavRegion/Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -118,7 +120,7 @@ script = ExtResource("3_cam")
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig"]
 current = true
-fov = 50.0
+fov = 30.0
 far = 1000.0
 
 [node name="GameInputHandler" type="Node" parent="."]

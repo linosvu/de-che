@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/benchmark/SpawnGroundingChecks.gd" id="1"]
+
+[node name="SpawnGroundingChecks" type="Node"]
+script = ExtResource("1")

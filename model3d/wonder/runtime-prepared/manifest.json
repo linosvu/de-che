@@ -1,0 +1,122 @@
+{
+  "asset": "Wonder, original Vietnamese-inspired ceremonial hall",
+  "historical_replica": false,
+  "footprint": [
+    10,
+    10
+  ],
+  "coordinate_system": "metres; Blender Z up; glTF Y up",
+  "pivot": "ground center",
+  "materials": 1,
+  "mesh_primitives": 1,
+  "textures": 0,
+  "team_mask": "HousePalette alpha / COLOR_0.a, not transparency",
+  "lods": [
+    {
+      "file": "wonder_lod0.glb",
+      "triangles": 2664,
+      "render_vertices": 5310,
+      "bytes": 187180,
+      "lod": 0,
+      "size_metres": [
+        9.350000381469727,
+        8.982500076293945,
+        9.979999542236328
+      ],
+      "mesh_health": {
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0
+      }
+    },
+    {
+      "file": "wonder_lod1.glb",
+      "triangles": 2152,
+      "render_vertices": 4304,
+      "bytes": 151912,
+      "lod": 1,
+      "size_metres": [
+        9.350000381469727,
+        8.982500076293945,
+        9.979999542236328
+      ],
+      "mesh_health": {
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0
+      }
+    },
+    {
+      "file": "wonder_lod2.glb",
+      "triangles": 812,
+      "render_vertices": 1644,
+      "bytes": 58748,
+      "lod": 2,
+      "size_metres": [
+        9.350000381469727,
+        8.982500076293945,
+        9.979999542236328
+      ],
+      "mesh_health": {
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_edges": 0,
+        "zero_area_faces": 0,
+        "loose_vertices": 0
+      }
+    }
+  ],
+  "blender_roundtrip": [
+    {
+      "lod": 0,
+      "passed": true,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "passed": true,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "passed": true,
+      "team_mask_preserved": true
+    }
+  ],
+  "integration": "staging only; DeChe assets and gameplay unchanged",
+  "godot_validation": {
+    "engine": "4.7.2 stable mono",
+    "renderer": "Forward+ Vulkan",
+    "lod_checks": [
+      {
+        "lod": 0,
+        "team_mask": true,
+        "triangles": 2664,
+        "vertices": 5310
+      },
+      {
+        "lod": 1,
+        "team_mask": true,
+        "triangles": 2152,
+        "vertices": 4304
+      },
+      {
+        "lod": 2,
+        "team_mask": true,
+        "triangles": 812,
+        "vertices": 1644
+      }
+    ],
+    "gpu_captures_passed": true,
+    "team_colors": [
+      "blue",
+      "red"
+    ],
+    "game_integration": false,
+    "fps_benchmark": false
+  }
+}

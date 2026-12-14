@@ -1,0 +1,8 @@
+{
+  "mine": {
+    "duration": 1,
+    "key_poses": 16,
+    "loop_closed": true
+  },
+  "ore_carry": "reuse approved berry carry pose; distinct ore sack and gold/stone color"
+}

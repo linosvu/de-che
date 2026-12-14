@@ -1,0 +1,23 @@
+{
+  "building_type": "town_center",
+  "display_name": "Nhà Chính",
+  "age": "bronze",
+  "max_hp": 2400,
+  "armor": 3,
+  "line_of_sight": 16.0,
+  "attack": { "damage": 5, "range": 12.0, "cooldown": 2.0 },
+  "cost": { "food": 0, "wood": 200, "gold": 0, "stone": 150 },
+  "build_time": 150,
+  "size_class": "large",
+  "footprint": { "x": 8.0, "z": 8.0 },
+  "collision_size": { "x": 8.0, "y": 8.0, "z": 8.0 },
+  "interaction_radius": 2.0,
+  "population_cap": 10,
+  "drop_off": ["food", "wood", "gold", "stone"],
+  "trains": ["villager"],
+  "researches": ["wheelbarrow", "hand_cart"],
+  "icon": "res://assets/ui/icons/town_center.png",
+  "glb_path": "res://assets/buildings/town_center/town_center.glb",
+  "scene_path": "res://scenes/buildings/town_center.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 5.0 }
+}

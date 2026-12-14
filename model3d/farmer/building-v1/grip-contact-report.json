@@ -1,0 +1,19 @@
+{
+  "samples": 96,
+  "max_palm_to_shaft_centerline_metres": 0.008911804119029346,
+  "min_visible_palm_span_x_metres": 0.48695366084575653,
+  "unchanged_actions": [
+    "berry_pick",
+    "carry_berry_idle",
+    "carry_berry_walk",
+    "carry_wood_idle",
+    "carry_wood_walk",
+    "chop",
+    "farm",
+    "idle",
+    "mine",
+    "run",
+    "walk"
+  ],
+  "all_source_mesh_geometry_unchanged": true
+}

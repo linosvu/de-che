@@ -1,0 +1,147 @@
+{
+  "version": "farming-v1",
+  "source": "model3d\\farmer\\farming-v1\\farmer_farming_v1.blend",
+  "sha256": "6de54173a49311568bf1cf4f832aa8813b190defda5e270bd58bcdc05ffbabdd",
+  "height": 1.75,
+  "origin": "feet",
+  "forward_gltf": "+Z",
+  "animation": "GPU VAT; approved wood/berry/mining plus two-handed hoe farming and grain carry",
+  "vat_space": "Godot local Y-up, +Z forward",
+  "albedo": "farmer_albedo.jpg",
+  "vertex_contract": {
+    "COLOR_0.rgb": "linear fallback palette",
+    "UV0.xy": "albedo UV; negative U attachment ID: 1 hoe, 2 axe, 3 logs, 4 basket, 5 berries; 10 farming hoe, 11 grain stalks; 7 pickaxe, 8 ore sack, 9 ore chunks",
+    "UV2.x": "VAT vertex column normalized",
+    "UV2.y": "team mask"
+  },
+  "clips": {
+    "rest": {
+      "offset": 0,
+      "frames": 1,
+      "duration": 1.0
+    },
+    "idle": {
+      "offset": 1,
+      "frames": 184,
+      "duration": 15.333333333333334
+    },
+    "walk": {
+      "offset": 185,
+      "frames": 48,
+      "duration": 2.3333333333333335
+    },
+    "run": {
+      "offset": 233,
+      "frames": 24,
+      "duration": 1.25
+    },
+    "chop": {
+      "offset": 257,
+      "frames": 96,
+      "duration": 10.0
+    },
+    "carry_wood_walk": {
+      "offset": 353,
+      "frames": 24,
+      "duration": 1.1666666666666667
+    },
+    "carry_wood_idle": {
+      "offset": 377,
+      "frames": 8,
+      "duration": 1.1666666666666667
+    },
+    "berry_pick": {
+      "offset": 385,
+      "frames": 48,
+      "duration": 2.0
+    },
+    "carry_berry_walk": {
+      "offset": 433,
+      "frames": 24,
+      "duration": 1.1666666666666667
+    },
+    "carry_berry_idle": {
+      "offset": 457,
+      "frames": 8,
+      "duration": 1.1666666666666667
+    },
+    "mine": {
+      "offset": 465,
+      "frames": 24,
+      "duration": 1.0
+    },
+    "farm": {
+      "offset": 489,
+      "frames": 36,
+      "duration": 1.5
+    }
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 1456,
+      "vertices_authoring": 784,
+      "vertices_exported": 2353,
+      "bytes": 132636,
+      "vat_width": 784,
+      "vat_height": 1050,
+      "normal_offset": 525,
+      "vat_bytes": 6585600,
+      "uses_albedo": true,
+      "bounds_min": [
+        -0.726037859916687,
+        0.0,
+        -0.6837411522865295
+      ],
+      "bounds_max": [
+        0.7073082327842712,
+        1.9400001764297485,
+        1.0643335580825806
+      ]
+    },
+    {
+      "level": 1,
+      "triangles": 592,
+      "vertices_authoring": 346,
+      "vertices_exported": 1229,
+      "bytes": 69000,
+      "vat_width": 346,
+      "vat_height": 1050,
+      "normal_offset": 525,
+      "vat_bytes": 2906400,
+      "uses_albedo": false,
+      "bounds_min": [
+        -0.7595075368881226,
+        0.0,
+        -0.6790962815284729
+      ],
+      "bounds_max": [
+        0.6079834699630737,
+        1.940000057220459,
+        0.9295122027397156
+      ]
+    },
+    {
+      "level": 2,
+      "triangles": 414,
+      "vertices_authoring": 257,
+      "vertices_exported": 943,
+      "bytes": 53056,
+      "vat_width": 257,
+      "vat_height": 1050,
+      "normal_offset": 525,
+      "vat_bytes": 2158800,
+      "uses_albedo": false,
+      "bounds_min": [
+        -0.7595075368881226,
+        0.0,
+        -0.6757895350456238
+      ],
+      "bounds_max": [
+        0.601246178150177,
+        1.940000057220459,
+        0.9295122027397156
+      ]
+    }
+  ]
+}

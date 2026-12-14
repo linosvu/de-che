@@ -1,0 +1,26 @@
+[
+  {
+    "lod": 0,
+    "triangles": 1099,
+    "vertices": 1277,
+    "height": 1.7699999809265137,
+    "one_material": true,
+    "degenerate_triangles": 0
+  },
+  {
+    "lod": 1,
+    "triangles": 1056,
+    "vertices": 678,
+    "height": 1.7699999809265137,
+    "one_material": true,
+    "degenerate_triangles": 0
+  },
+  {
+    "lod": 2,
+    "triangles": 955,
+    "vertices": 613,
+    "height": 1.7699999809265137,
+    "one_material": true,
+    "degenerate_triangles": 0
+  }
+]

@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+WORKER_CHECK PASS wood=1329 food=1240 house=true ui_rebuilds=0 path_requests=156 frame_p99_ms=7.72100019454956 frame_max_ms=24.1490001678467 tick_avg_ms=0.13619458333333 emit_avg_ms=0.41406416666667

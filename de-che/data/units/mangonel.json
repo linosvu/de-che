@@ -1,0 +1,35 @@
+{
+  "unit_type": "mangonel",
+  "display_name": "Máy Bắn Mangonel",
+  "age": "castle",
+  "armor_class": "siege",
+  "max_hp": 50,
+  "damage": 40,
+  "armor": 0,
+  "attack_range": 14.0,
+  "speed": 1.2,
+  "cooldown": 6.0,
+  "line_of_sight": 18.0,
+  "damage_bonus": { "building": 35 },
+  "cost": { "food": 0, "wood": 160, "gold": 135, "stone": 0 },
+  "train_time": 46,
+  "population": 1,
+  "carry_capacity": 0,
+  "can_attack": true,
+  "is_gatherer": false,
+  "collision_radius": 0.95,
+  "collision_height": 2.0,
+  "icon": "res://assets/ui/icons/mangonel.png",
+  "glb_paths": {
+    "lod0": "res://assets/units/mangonel/mangonel_lod0.glb",
+    "lod1": "res://assets/units/mangonel/mangonel_lod1.glb",
+    "lod2": "res://assets/units/mangonel/mangonel_lod2.glb"
+  },
+  "scene_path": "res://scenes/units/mangonel.tscn",
+  "animations": {
+    "anim_idle": { "fps": 24, "loop": true },
+    "anim_walk": { "fps": 24, "loop": true },
+    "anim_attack": { "fps": 24, "loop": false, "impact_frame": 12 },
+    "anim_death": { "fps": 24, "loop": false }
+  }
+}

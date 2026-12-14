@@ -1,0 +1,234 @@
+{
+  "source": "primary_berry_source.blend",
+  "original_triangles": 970,
+  "original_texture": [
+    4096,
+    4096
+  ],
+  "texture": [
+    512,
+    512
+  ],
+  "texture_256": "optional comparison; not the default",
+  "coordinate_system": "Blender Z up; glTF Y up; metres; pivot at ground",
+  "collision_guide": {
+    "radius": 0.32,
+    "height": 0.36
+  },
+  "integration": "staging only; no Godot files changed; LOD distances require engine validation",
+  "objects": {
+    "PrimaryBerry_LOD0": {
+      "vertices": 496,
+      "triangles": 924,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "inconsistent_edges": 0,
+      "components": 17,
+      "materials": 1,
+      "size_metres": [
+        1.1228020191192627,
+        1.1153864860534668,
+        0.7324346899986267
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bottom_z": 0.0,
+      "file": "primaryberry_lod0.glb",
+      "bytes": 304228
+    },
+    "PrimaryBerry_LOD1": {
+      "vertices": 241,
+      "triangles": 414,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "inconsistent_edges": 0,
+      "components": 17,
+      "materials": 1,
+      "size_metres": [
+        1.1129006147384644,
+        1.118591070175171,
+        0.7427862286567688
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bottom_z": 0.0,
+      "file": "primaryberry_lod1.glb",
+      "bytes": 290856
+    },
+    "PrimaryBerry_LOD2": {
+      "vertices": 126,
+      "triangles": 184,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "inconsistent_edges": 0,
+      "components": 17,
+      "materials": 1,
+      "size_metres": [
+        1.090427279472351,
+        1.1133266687393188,
+        0.749878466129303
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bottom_z": 0.0,
+      "file": "primaryberry_lod2.glb",
+      "bytes": 284872
+    },
+    "PrimaryBerry_Depleted": {
+      "vertices": 252,
+      "triangles": 480,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "inconsistent_edges": 0,
+      "components": 6,
+      "materials": 1,
+      "size_metres": [
+        0.9688159227371216,
+        1.0299999713897705,
+        0.6599999666213989
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bottom_z": 0.0,
+      "file": "primaryberry_depleted.glb",
+      "bytes": 291696
+    },
+    "PrimaryBerry_Depleted_LOD1": {
+      "vertices": 120,
+      "triangles": 216,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "inconsistent_edges": 0,
+      "components": 6,
+      "materials": 1,
+      "size_metres": [
+        0.9860179424285889,
+        1.016847848892212,
+        0.6572216153144836
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bottom_z": 0.0,
+      "file": "primaryberry_depleted_lod1.glb",
+      "bytes": 284840
+    },
+    "PrimaryBerry_Depleted_LOD2": {
+      "vertices": 60,
+      "triangles": 96,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "loose_vertices": 0,
+      "zero_area_faces": 0,
+      "inconsistent_edges": 0,
+      "components": 6,
+      "materials": 1,
+      "size_metres": [
+        0.9791033267974854,
+        1.0149390697479248,
+        0.6358354091644287
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bottom_z": 0.0,
+      "file": "primaryberry_depleted_lod2.glb",
+      "bytes": 281712
+    }
+  },
+  "export_validation": {
+    "primaryberry_depleted.glb": {
+      "triangles": 480,
+      "render_vertices": 252,
+      "texture": [
+        512,
+        512
+      ],
+      "primitives": 1,
+      "materials": 1,
+      "bytes": 291696
+    },
+    "primaryberry_depleted_lod1.glb": {
+      "triangles": 216,
+      "render_vertices": 120,
+      "texture": [
+        512,
+        512
+      ],
+      "primitives": 1,
+      "materials": 1,
+      "bytes": 284840
+    },
+    "primaryberry_depleted_lod2.glb": {
+      "triangles": 96,
+      "render_vertices": 60,
+      "texture": [
+        512,
+        512
+      ],
+      "primitives": 1,
+      "materials": 1,
+      "bytes": 281712
+    },
+    "primaryberry_lod0.glb": {
+      "triangles": 924,
+      "render_vertices": 496,
+      "texture": [
+        512,
+        512
+      ],
+      "primitives": 1,
+      "materials": 1,
+      "bytes": 304228
+    },
+    "primaryberry_lod1.glb": {
+      "triangles": 414,
+      "render_vertices": 241,
+      "texture": [
+        512,
+        512
+      ],
+      "primitives": 1,
+      "materials": 1,
+      "bytes": 290856
+    },
+    "primaryberry_lod2.glb": {
+      "triangles": 184,
+      "render_vertices": 126,
+      "texture": [
+        512,
+        512
+      ],
+      "primitives": 1,
+      "materials": 1,
+      "bytes": 284872
+    }
+  },
+  "roundtrip_import": "passed: LOD0 496 vertices; packed albedo512; preview from imported GLB"
+}

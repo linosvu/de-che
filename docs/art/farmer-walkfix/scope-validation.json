@@ -1,0 +1,11 @@
+{
+  "idle": [],
+  "walk": [
+    "('pose.bones[\"mixamorig:LeftForeArm\"].rotation_quaternion', 0)",
+    "('pose.bones[\"mixamorig:LeftForeArm\"].rotation_quaternion', 1)",
+    "('pose.bones[\"mixamorig:LeftForeArm\"].rotation_quaternion', 2)",
+    "('pose.bones[\"mixamorig:LeftForeArm\"].rotation_quaternion', 3)"
+  ],
+  "run": [],
+  "chop": []
+}

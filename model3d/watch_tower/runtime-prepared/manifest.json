@@ -1,0 +1,64 @@
+{
+  "footprint": [
+    2,
+    2
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "file": "watch_tower_lod0.glb",
+      "triangles": 258,
+      "render_vertices": 520,
+      "bytes": 19376,
+      "size": [
+        1.9600000381469727,
+        1.9600000381469727,
+        5.53000020980835
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "watch_tower_lod1.glb",
+      "triangles": 234,
+      "render_vertices": 472,
+      "bytes": 17696,
+      "size": [
+        1.9600000381469727,
+        1.9600000381469727,
+        5.53000020980835
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "watch_tower_lod2.glb",
+      "triangles": 186,
+      "render_vertices": 376,
+      "bytes": 14336,
+      "size": [
+        1.9600000381469727,
+        1.9600000381469727,
+        5.53000020980835
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 520,
+      "triangles": 258,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 472,
+      "triangles": 234,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 376,
+      "triangles": 186,
+      "team_mask_preserved": true
+    }
+  ]
+}

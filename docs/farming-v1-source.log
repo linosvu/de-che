@@ -1,0 +1,11 @@
+11:30:48 - tripo_addon - [task.py:21] - INFO - WebSocket server started on port 60600
+<mining-helpers>:83: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+BlenderMCP addon registered
+[Tripo3D] Log file: C:\Users\Linios\AppData\Local\Packages\sandbox.{81afa2ee-3ecf-4ee8-a880-a95a0355bd94}\AC\Temp\tripo3d_blender_bridge.log
+FARMING_V1_SOURCE {"farm": {"duration": 1.5, "key_poses": 32, "loop_closed": true}, "grip": "evaluated closed-hand mesh centers; left support, right guide", "carry": "reuse approved carry pose and sack; distinct grain attachment"}
+11:30:49 - tripo_addon - [task.py:27] - INFO - WebSocket server stop requested
+11:30:51 - tripo_addon - [task.py:35] - WARNING - WebSocket thread did not exit cleanly (timeout)
+BlenderMCP addon unregistered
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

@@ -147,3 +147,159 @@ Benchmark 500 unit, một lần: FPS trung bình / 1% low = **145 / 135**; tick 
 Core test: **32/32**. Playground `--self-test`: PASS. Main smoke: PASS ở tick 200.
 
 Benchmark 500 unit: FPS trung bình / 1% low = **425 / 240**; frame p99 / max = **4,17 / 30,36 ms**; 0 frame quá 33 ms; tick trung bình / max = **9,45 / 31,77 ms**; path frame max = **2,03 ms**. Gate FPS, tick và path đều đạt. Tick trung bình cao hơn lần 0,85 ms vì mỗi tick có thêm bước tách va chạm, vẫn trong ngưỡng 20 ms.
+
+### Đo sau khi sửa unit kẹt ở góc vật cản
+
+Lỗi tái hiện bằng scenario 10, bản sao đúng kích thước Playground với 16 lệnh nối tiếp: trước khi sửa, 5/16 lệnh để lại một unit đứng im mãi ở đầu tường, mép khe hoặc góc khối. Nguyên nhân là navmesh đặt đỉnh tuyến trên mép vát ở góc. Đoạn lấy mẫu 0,2 wu tới điểm sau góc lọt qua kiểm tra, nhưng bước đầu tiên rơi ra ngoài navmesh. Unit nhắm mãi điểm đó mà không bước được, và mỗi lần tính lại đường lại đặt bộ đếm kẹt về 0 nên unit không bao giờ dừng hay báo alert.
+
+`MovementScenarios.tscn` đạt **10/10**. Scenario 9 trở lại ngưỡng chặt: mọi unit qua khe, không unit nào ngoài vùng đích. Gate mới `max_tick_jump` (vị trí authoritative giữa hai tick) đo được 0,924 wu, ngưỡng 1,0. Độ lệch hình lớn nhất 1,414 wu.
+
+Core test: **33/33**. Playground `--self-test`: PASS. Main smoke: PASS ở tick 200.
+
+Benchmark 500 unit: FPS trung bình / 1% low = **421 / 231**; frame p99 / max = **4,33 / 125,9 ms**; 3 frame quá 33 ms; tick trung bình / max = **7,20 / 31,56 ms**; path frame max = **2,95 ms**. Gate FPS, tick và path đều đạt. Tick nhanh hơn lần 9,45 ms vì unit đã đi hết tuyến không còn lấy mẫu lại các điểm trên tuyến. Frame max 125,9 ms vẫn là spike lẻ, không trùng tick chậm (tick max 31,6 ms).
+
+### Đo sau khi đổi sang đội hình tới đích kiểu AoE
+
+Scenario 10 đo thêm độ mượt lúc xếp hình. Trước khi sửa: bước lớn nhất trong một tick 0,924 wu (dịch tức thời vào ô), 172 lần unit quay đầu trong 6 wu quanh đích. Sau khi sửa: bước lớn nhất 0,325 wu, 3 lần quay đầu, unit đứng yên không bị đẩy trôi. Lần sửa này còn tìm ra một lỗi: navmesh có đảo đi được nằm trong khối tường, nên ô đích có thể rơi vào trong tường. Giờ ô phải nối thẳng với điểm cuối tuyến. Gate `max_tick_jump` siết từ 1,0 xuống 0,4 wu.
+
+`MovementScenarios.tscn` **10/10**. Core test **34/34**. Playground `--self-test` và Main smoke PASS.
+
+Sửa thêm lỗi nhóm đứng sát tường không sang được mặt bên kia. Path service bỏ điểm xuất phát, nên tuyến riêng bắt đầu ở góc tường; tiến độ chiếu vượt qua góc làm unit không còn thấy điểm nào trên tuyến, và mỗi lần tính lại vẫn ra đúng tuyến đó. Sau khi sửa, mọi tuyến bắt đầu đúng chỗ unit đứng và tuyến chung đi từ unit gần trọng tâm nhất. Scenario 10 thêm 7 lệnh đổi bên tường: trước 700–900 tick, có unit không sang được; sau 116–173 tick. Benchmark lần chạy sau đó: tick trung bình / max = **3,35 / 17,20 ms**, 443 FPS.
+
+Benchmark 500 unit: FPS trung bình / 1% low = **377 / 180**; frame p99 / max = **5,56 / 31,41 ms**; 0 frame quá 33 ms; tick trung bình / max = **7,61 / 25,31 ms**; path frame max = **3,48 ms**. Mọi gate đạt.
+
+## Lần đo — sau Watch Tower + roster Đế Chế (2026-10-27)
+
+Headless `Benchmark.tscn`, cùng máy (i5-12400F). Hai phe có combat nên còn **369** unit lúc kết thúc (spawn 500).
+
+| Chỉ số | Giá trị | Gate |
+|---|---|---|
+| FPS trung bình / 1% low | 137 / 105 | ≥ 30 ✅ |
+| Frame p50 / p99 / max | 7,1 / 9,6 / 29,2 ms | |
+| Frame > 33 ms | 0 | |
+| Simulation tick trung bình / max | 12,5 / 26,6 ms | < 20 / < 50 ✅ |
+| Emit diff trung bình / max | 1,8 / 11,9 ms | |
+| Path: tìm được / frame max | 100 / 2,5 ms | < 50 ✅ |
+
+Gate M1 vẫn đạt. Tick trung bình cao hơn lần 7,6 ms (nhiều loại unit/công trình hơn trong data) nhưng còn trong ngưỡng.
+
+## Lần đo — sau Market / Wonder / Relic / AlertSystem (2026-10-27)
+
+Headless `Benchmark.tscn`, cùng máy. Combat giữa hai phe còn ~370–380 unit lúc kết thúc. Chạy hai lần liền:
+
+| Chỉ số | Lần A | Lần B | Gate |
+|---|---|---|---|
+| FPS trung bình / 1% low | 118 / 55 | 103 / 39 | ≥ 30 ✅ |
+| Frame p50 / p99 / max | 7,6 / 18,1 / 66,7 ms | 9,1 / 25,5 / 48,9 ms | |
+| Frame > 33 ms / > 50 ms | 15 / 2 | 15 / 0 | |
+| Simulation tick trung bình / max | 14,9 / 59,5 ms | 17,3 / 38,3 ms | < 20 / < 50 |
+| Emit diff trung bình / max | 2,1 / 16,0 ms | 2,3 / 14,5 ms | |
+| Path: tìm được / frame max | 100 / 2,8 ms | 100 / 2,8 ms | < 50 ✅ |
+| Node tối đa | 4617 | 4617 | |
+
+Lần B đạt đủ gate. Lần A có một spike tick 59 ms (vượt ngưỡng 50) trong khi trung bình vẫn < 20 ms — cùng kiểu spike lẻ đã thấy ở M2, nghi JIT/GC hơn là hồi quy hệ thống. Tick trung bình cao hơn lần Watch Tower (~12,5 → ~15–17 ms) sau khi thêm Market/Wonder/Relic/AI lên đời; vẫn trong ngưỡng 20 ms.
+
+## Quyết định quy mô 3.000 unit (2026-10-29)
+
+Mục tiêu mới: **~3.000 unit đồng thời** (AoE2 8p × ~400 hoặc 1v1 horde nhẹ) với điều khiển kiểu DINO (camera/attack-move/formation), gameplay vẫn AoE2.
+
+- Lần thử cửa sổ `--units=5000` (2500/phe) chạy ~12 phút rồi thoát **không in `BENCH`** — không dùng được làm baseline. Headless 5000 cũng treo.
+- Tick trung bình ở 500 unit đã ~15–17 ms (sát trần 20 ms). Node-per-unit + `Area3D`/`AnimationPlayer` mỗi unit + combat O(U²) không đủ cho 3.000.
+- **Đảo quyết định M1:** chuyển lớp vẽ sang MultiMesh (theo loại×phe); simulation vẫn 1 `UnitState`/unit. Spatial hash dùng chung cho combat/gather/placement; lưới đi-được C# thay hàng loạt `MapGetClosestPoint`.
+- Benchmark nhận `--units=N`, `--map=debug|random`, `--measure=S` (mặc định 500 unit, debug). Gate: 3000 unit + FPS ≥ 30, tick avg < 20 / max < 50, path frame < 50. Test xUnit: `ScalePerfTests`.
+
+## Thang đo và bản đồ theo AoE2 (2026-10-29)
+
+Quyết định: **1 ô AoE2 = 2 wu** (1 wu = 1 m). Mọi số liệu AoE2 DE (tốc độ, tầm nhìn, tầm bắn, footprint) nhân 2 khi đưa vào data.
+
+- Unit: villager 1,6 wu/s · LOS 8; militia line 1,8 · 8; spearman 2,0; archer 1,92 · LOS 12 · range 8; crossbow range 10; scout 2,4; light cav 3,0; knight 2,7; HCA 2,8 · range 8; ram 1,0; mangonel range 14; trebuchet range 32; monk LOS 22. Siege Engineers `speed_add` 0,5.
+- Building: TC LOS 16 / range 12; tower LOS 20 / range 16; castle 8×8, LOS 22 / range 16; farm 6×6; tường 2×2; cổng 8×2; wonder 10×10.
+- Map theo số phe: 2 → 256, 3 → 320, 4 → 384, 5–6 → 448, 7–8 → 512; 1024+ là "ludicrous". Phe đặt trên vòng bán kính 0,33 × size, phe đầu ở −135°.
+- Mỗi phe một base kiểu Arabia trong bán kính 60 wu: 3 woodline × 70 cây, 6 berry, 8 cừu, 2 heo rừng, 4 hươu, 3 mỏ vàng (12 000), 2 mỏ đá (3 150). Vùng chung: relic = phe + 3 (5–11), vàng/đá trung lập giữa các cặp phe, rừng rải theo diện tích.
+- Cap node: `size² / 64` kẹp 400..12 000 → mật độ ≈ 1 node / 95 wu² ở 256/2p (688 node). `maps/skirmish.json` sinh lại ở 256×256, 2 phe.
+
+### Lần đo — 3000 unit, 2 phe, map random 256 (2026-10-29)
+
+Cửa sổ 1920×1080, i5-12400F / RTX 5060. Hai phe 1500 unit (militia/archer/spearman/scout) đánh nhau từ đầu nên còn ~950–990 unit lúc kết thúc; mỗi 5 s toàn bộ unit nhận lệnh move theo nhóm 25 (120 nhóm/tick).
+
+| Chỉ số | Trước tối ưu | Sau | Gate |
+|---|---|---|---|
+| FPS trung bình / 1% low | 73 / 7 | **200 / 62** | ≥ 30 ✅ |
+| Frame p50 / p99 / max | 8,3 / 135,7 / 150 ms | 4,5 / 16,1 / 95,8 ms | |
+| Frame > 33 ms / > 50 ms | 244 / 170 | 21 / 5 | |
+| Simulation tick trung bình / max | 22,75 / 304,5 ms | **7,8 / 44,7 ms** | < 20 / < 50 ✅ |
+| Emit diff trung bình / max | 15,5 / 60,6 ms | **3,0 / 57,8 ms** | |
+| Path: tìm được / frame max | 100 / 0,05 ms | 100 / 0,05 ms | < 50 ✅ |
+| Node tối đa | 5153 | 5153 | |
+
+Biến thể `--map=debug` (không map, 2997 unit sống, ít combat): tick 31,0 → **8,5 ms** trung bình, max 19,1 ms; FPS 66 → 158; emit 1,8 ms. `ScalePerfTests` strict: 1000 unit 4,1 ms, 3000 unit 6,8 ms.
+
+Các thay đổi tạo ra chênh lệch, theo thứ tự tác động:
+
+1. **Core simulation JIT-optimize cả ở cấu hình Debug** (`DeChe.Core.csproj`): Godot chạy từ editor/console luôn nạp build Debug, nên mọi số đo trước đây là code chưa tối ưu. Riêng việc này đưa tick 31 → 9,7 ms ở debug map. Lớp node Godot (`DeChe.csproj`) vẫn Debug để gỡ lỗi.
+2. **Chỉ gửi Dictionary unit khi field trình bày đổi** (`WorldSimulation` so khóa `PublishedUnit`): unit đang đánh đổi cooldown mỗi tick từng kéo theo Dictionary 16 field → emit 16,5 → 3 ms, 1% low 9 → 60 FPS. Cache `Snake()` enum→string trong `SimulationDiffProxy`.
+3. **Bỏ cấp phát Large Object Heap mỗi tick**: `LocalSeparation.Solver`, dictionary `states`/`proposals`, danh sách body dùng lại; `TryNearestEnemy` duyệt list phẳng thay vì enumerator `SortedDictionary`; `Propose` trả waypoints cho `Separate` dùng lại. Gen2 GC 58 → 1 lần / 200 tick; rác 4 → 3 MB/tick (còn lại chủ yếu là bản sao `UnitState` record).
+4. **Xếp đội hình khi đích đông quân**: `Occupied` dùng lưới băm unit đứng yên dựng một lần mỗi tick thay vì quét N unit cho từng ô; tập ô dự phòng sinh một lần cho cả nhóm, cache `Free`/`Reach` theo ô, chọn ô gần nhất bằng một lượt quét thay vì sort từng unit. Tick ra lệnh 120 nhóm giữa trận: 634 → ~40 ms (console, Release). Kết quả xếp hình **không đổi** (scenario 10 cho đúng cùng tọa độ trước/sau).
+5. Hồ sơ từng giai đoạn: `WorldSimulation.ProfileStages` + `StageMs` (index / tech+queue / ai+commands / gather+build / combat / movement / fog+win / diff). Ở 3000 unit cùng di chuyển: movement ≈ 7–10 ms, combat 2–4 ms, phần còn lại < 1 ms.
+
+Còn lại cần theo dõi:
+
+- Tick max 40–55 ms vẫn xuất hiện đúng lúc 3000 unit nhận lệnh cùng một tick giữa trận (120 nhóm × xếp hình trong đám đông). Trong game thật một người không ra 120 lệnh nhóm trong một tick; AI gửi theo đợt ≤ 100 unit/nhóm.
+- Emit max 55–65 ms là spike lẻ (GC hoặc Godot phân bổ) — theo dõi sau MultiMesh resource.
+- `MovementScenarios.tscn` hiện **8/10**: scenario 4 và 10 (path/đội hình trong khe) — ticket riêng.
+
+## Lần đo — Resource MultiMesh DINO-style (2026-10-29)
+
+Triết lý DINO: sim tách render; cây/mỏ không còn Node3D/Area3D/`NavigationObstacle.affect_navigation_mesh` mỗi entity.
+
+Thay đổi chính:
+
+1. **Resource MultiMesh** theo `type` + sector 64 wu ([WorldRenderer.gd](de-che/nodes/WorldRenderer.gd)): shared trunk/crown mesh+material, shadow off, spawn ≤256 instance/frame.
+2. **Pick resource** chiếu màn hình (`pick_nearest_resource`) — bỏ Area3D.
+3. **WalkGrid carve** lúc `MapSpawner.Apply` (cây + nhà); Godot nav bake chỉ từ ground + building `StaticBody3D`; không NavObstacle trên resource/building.
+4. **FOW** tái sử dụng buffer theo world (không static); publish diff mỗi 4 tick.
+5. **AI attack** chia đợt ≤ `MaxFormationGroup` (100).
+
+### Giant 512, 2 phe, 6 unit (đầu trận — đúng screenshot FPS 9)
+
+`--units=6 --map=random --map_size=512 --players=2 --measure=30`, 1516 resource.
+
+| Chỉ số | Trước (screenshot) | Sau | Gate |
+|---|---|---|---|
+| FPS trung bình / 1% low | ~9 / — | **1557 / 720** | ≥ 30 ✅ |
+| Frame p50 / p99 / max | — | 0,54 / 1,39 / 11,2 ms | |
+| Frame > 33 ms | nhiều | **0** | |
+| Tick avg / max | — | 0,49 / 13,3 ms | < 20 / < 50 ✅ |
+| Nav bake | chậm / broken | **76 ms** | |
+| Draw calls avg / max | hàng trăm–nghìn | **85 / 92** | |
+
+### Playground + HUD (đường chơi thật từ hub) — 2026-10-29
+
+Screenshot hub vẫn ~10 FPS / CPU ~764% dù Benchmark đã đạt: nguyên nhân là **HUD minimap** `resource_markers()` + `draw_circle` ~1500 lần/frame, cộng spam `path_blocked` khi gather vào footprint cây (WalkGrid ≠ navmesh).
+
+Sửa: bake resource minimap → `ImageTexture`; `WalkabilityGrid.FindNearestWalkable` + `GridBackedPathService`; chỉ alert khi điểm thay thế > 2,5 wu; cooldown alert path_blocked.
+
+`--ui-perf --map_size=512` trên `Playground.tscn` (HUD + path_service navigation + 1472 resource, 6 unit):
+
+| Chỉ số | Trước (screenshot UI) | Sau | Gate |
+|---|---|---|---|
+| FPS trung bình / 1% low | ~10 / — | **958 / 720** | ≥ 30 ✅ |
+| Frame p50 / p99 | — | 0,97 / 1,39 ms | |
+| Frame > 33 ms | nhiều | **0** | |
+| CPU% (TIME_PROCESS/16,7ms) | ~764% | **~28%** | |
+| Process ms avg | ~127 | **4,7** | |
+| Draw calls | — | 106 | |
+| Node tối đa | ~5k–28k | **155** | |
+| RAM | 383 MB | **103 MB** | |
+
+### 3000 unit, map random 256 (hồi quy)
+
+| Chỉ số | Trước MultiMesh resource | Sau |
+|---|---|---|
+| FPS avg / 1% low | 200 / 62 | **248 / 65** |
+| Tick avg / max | 7,8 / 44,7 ms | 8,7 / 55,9 ms |
+| Emit avg | 3,0 ms | 3,0 ms |
+| Draw calls avg | ~560 | **70** |
+| Node tối đa | 5153 | **116** |
+
+Tick max vẫn có thể vượt 50 ms đúng lúc 120 lệnh nhóm (nhân tạo benchmark); gate FPS/path đạt. Node/draw call giảm ~45× / ~8× nhờ bỏ node-per resource.

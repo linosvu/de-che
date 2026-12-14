@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bmapeditor001"]
+
+[ext_resource type="Script" path="res://scenes/tools/MapEditor.gd" id="1_editor"]
+
+[node name="MapEditor" type="Node3D"]
+script = ExtResource("1_editor")

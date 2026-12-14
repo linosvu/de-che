@@ -1,0 +1,25 @@
+{
+  "changed_action": "Farmer_v3_walk",
+  "changed_bone": "mixamorig:LeftForeArm",
+  "phase_shift_frames": 14.0,
+  "mesh_elbow_sagittal_degrees_before": {
+    "Left": {
+      "min": -1.7669609774344541,
+      "max": 15.029772922511917
+    },
+    "Right": {
+      "min": -13.587983903606455,
+      "max": -0.3088703153550063
+    }
+  },
+  "mesh_elbow_sagittal_degrees_after": {
+    "Left": {
+      "min": -17.360832664809436,
+      "max": 0.6666709743645787
+    },
+    "Right": {
+      "min": -13.587983903606455,
+      "max": -0.3088703153550063
+    }
+  }
+}

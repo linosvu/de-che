@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "path": "de-che/nodes/WorldRenderer.gd",
+      "sha256": "16DB72BDA1C12DB3A4A6943C45C4CFA1DC1505531342CB9DB30BCCF500067E3D"
+    },
+    {
+      "path": "de-che/assets/building_effects/v2/BuildingEffectsV2.gd",
+      "sha256": "E1CF36CC97FBFC6785D12D220887F8DC2F6CC0EA85C4463D928B5277F656F2AA"
+    },
+    {
+      "path": "de-che/assets/building_effects/v2/smoke_v2.gdshader",
+      "sha256": "2AA5336D264ECC8E9FB12101FAB2D502B143CD7BC9E2D58793344CF36E650F78"
+    }
+  ],
+  "date": "2026-11-01",
+  "changes": [
+    "Blacksmith chimney smoke: 12 particles, no texture, no shadow, distance cutoff 100wu",
+    "Mill rotor: split existing LOD meshes once; real rotating node, shared team material; exact picking"
+  ],
+  "validation": "Godot BUILDING_EFFECTS_V2_CHECK PASS checks=20",
+  "original_model_files_unchanged": true,
+  "version": 2,
+  "previous_version": "model3d/building-effects/v1-backup"
+}

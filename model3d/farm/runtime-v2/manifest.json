@@ -1,0 +1,47 @@
+{
+  "footprint": [
+    6,
+    6
+  ],
+  "rectangular_base": false,
+  "crop_rows": 4,
+  "alpha": "0=soil, 1=crop, opaque construction mask",
+  "lods": [
+    {
+      "lod": 0,
+      "file": "farm_lod0.glb",
+      "triangles": 232,
+      "render_vertices": 260,
+      "bytes": 10904,
+      "size": [
+        5.023534774780273,
+        5.189564228057861,
+        0.32293444871902466
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "farm_lod1.glb",
+      "triangles": 96,
+      "render_vertices": 112,
+      "bytes": 5352,
+      "size": [
+        4.914450645446777,
+        5.200918197631836,
+        0.3223452568054199
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "farm_lod2.glb",
+      "triangles": 48,
+      "render_vertices": 56,
+      "bytes": 3264,
+      "size": [
+        4.903118133544922,
+        5.200918197631836,
+        0.017999999225139618
+      ]
+    }
+  ]
+}

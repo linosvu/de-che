@@ -1,0 +1,23 @@
+{
+  "building_type": "watch_tower",
+  "display_name": "Tháp Canh",
+  "age": "feudal",
+  "max_hp": 500,
+  "armor": 3,
+  "line_of_sight": 20.0,
+  "attack": { "damage": 25, "range": 16.0, "cooldown": 2.0 },
+  "cost": { "food": 0, "wood": 0, "gold": 0, "stone": 125 },
+  "build_time": 80,
+  "size_class": "medium",
+  "footprint": { "x": 2.0, "z": 2.0 },
+  "collision_size": { "x": 2.0, "y": 5.0, "z": 2.0 },
+  "interaction_radius": 2.0,
+  "population_cap": 0,
+  "drop_off": [],
+  "trains": [],
+  "researches": [],
+  "icon": "res://assets/ui/icons/watch_tower.png",
+  "glb_path": "res://assets/buildings/watch_tower/watch_tower_lod0.glb",
+  "scene_path": "res://scenes/buildings/watch_tower.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 2.0 }
+}

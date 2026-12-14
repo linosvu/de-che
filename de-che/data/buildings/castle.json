@@ -1,0 +1,23 @@
+{
+  "building_type": "castle",
+  "display_name": "Lâu Đài",
+  "age": "castle",
+  "max_hp": 4800,
+  "armor": 6,
+  "line_of_sight": 22.0,
+  "attack": { "damage": 11, "range": 16.0, "cooldown": 2.0 },
+  "cost": { "food": 0, "wood": 0, "gold": 0, "stone": 650 },
+  "build_time": 200,
+  "size_class": "large",
+  "footprint": { "x": 8.0, "z": 8.0 },
+  "collision_size": { "x": 8.0, "y": 8.0, "z": 8.0 },
+  "interaction_radius": 2.0,
+  "population_cap": 20,
+  "drop_off": [],
+  "trains": ["trebuchet"],
+  "researches": ["unique_tech"],
+  "icon": "res://assets/ui/icons/castle.png",
+  "glb_path": "res://assets/buildings/castle/castle_lod0.glb",
+  "scene_path": "res://scenes/buildings/castle.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 5.0 }
+}

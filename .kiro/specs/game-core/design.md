@@ -47,6 +47,44 @@
 
 Sau mỗi tick C# phát ra một `SimulationSnapshot` (diff từ tick trước). GDScript `WorldRenderer` đọc diff và cập nhật nodes tương ứng.
 
+### Bản đồ độc lập
+
+Bản đồ chơi là một file dữ liệu, không phải scene trận và không phải state trong `WorldSimulation`. Công cụ làm bản đồ và thuật toán sinh bản đồ chỉ ghi file. Khi mở ván, game tải file đó rồi spawn dân, nhà và tài nguyên bằng API sẵn có. Renderer dựng hình từ diff của tick, không đọc file bản đồ.
+
+File nằm ở `res://maps/<id>.json`. `format` tăng khi schema đổi. Bản đầu dùng mặt phẳng, `y = 0`. Đồi sau này là thêm trường độ cao trong cùng file, không mở một đường tải thứ hai.
+
+```json
+{
+  "format": 1,
+  "id": "song_hong",
+  "size": { "x": 256, "z": 256 },
+  "players": [
+    {
+      "slot": 1,
+      "start": { "x": -40, "y": 0, "z": -20 },
+      "villagers": 3,
+      "stockpile": { "food": 200, "wood": 200, "gold": 100, "stone": 0 }
+    }
+  ],
+  "buildings": [
+    { "type": "town_center", "player": 1, "x": -40, "y": 0, "z": -20 }
+  ],
+  "resources": [
+    { "type": "wood", "x": -52, "y": 0, "z": -8, "amount": 400, "footprint": [1, 1] }
+  ]
+}
+```
+
+`buildings[].type` là `building_type` trong `data/buildings/`. `resources[].type` là `food`, `wood`, `gold` hoặc `stone`. `players[].start` là chỗ đứng của dân mở ván, sát nhà chính của phe đó.
+
+`MapLoader` nằm trong `core/`, không tham chiếu Godot, và là hàm thuần của nội dung file. `initialize_game` nhận `map_id` và spawn từ kết quả của loader. Trước khi chơi, scene nướng navmesh theo `size`.
+
+Editor là `scenes/tools/MapEditor.tscn`. Scene này không chạy `TickSystem`. Nó giữ một bản nháp, đặt và xóa món trên mặt đất, rồi ghi lại đúng file JSON. Lưới dính 1 wu.
+
+Loader từ chối file khi một phe không có đúng một `town_center`, khi các footprint chồng nhau, khi một điểm nằm ngoài `size`, hoặc khi `type` không có trong data. Cùng nội dung file thì trạng thái mở ván giống nhau.
+
+`MapGenerator` (task 9.1) ghi cùng schema này. Seed không spawn thẳng vào thế giới.
+
 ### Scene Tree Godot 4 (Node3D Hierarchy)
 
 ```
@@ -858,9 +896,11 @@ res://
 │   │   └── ...
 │   ├── ai/
 │   │   └── AIController.cs
-│   └── persistence/
-│       ├── SaveSystem.cs
-│       └── LoadSystem.cs
+│   ├── persistence/
+│   │   ├── SaveSystem.cs
+│   │   └── LoadSystem.cs
+│   └── map/
+│       └── MapLoader.cs             ← đọc res://maps/<id>.json, không tham chiếu Godot
 │
 ├── nodes/                       ← GDScript Godot nodes
 │   ├── SimulationManager.cs     ← C# Node, cầu nối
@@ -886,6 +926,9 @@ res://
 │   ├── ConstructionQueueUI.gd
 │   └── AlertOverlay.gd
 │
+├── maps/                        ← bản đồ chơi, một file JSON một ván xếp sẵn
+│   └── song_hong.json
+│
 ├── data/                        ← JSON config (unit stats, building costs)
 │   ├── units/
 │   │   ├── villager.json
@@ -904,6 +947,8 @@ res://
 │
 ├── scenes/
 │   ├── Main.tscn
+│   ├── tools/
+│   │   └── MapEditor.tscn       ← editor thủ công, ghi maps/<id>.json, không chạy tick
 │   ├── units/
 │   │   ├── UnitNode3D.tscn
 │   │   └── ...

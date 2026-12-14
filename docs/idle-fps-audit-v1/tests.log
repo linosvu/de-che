@@ -1,0 +1,114 @@
+  DeChe.Core -> D:\APP\GAME1\de-che\core\bin\Debug\net10.0\DeChe.Core.dll
+D:\APP\GAME1\de-che\tests\simulation\StockpileTests.cs(92,17): warning CS8602: Dereference of a possibly null reference. [D:\APP\GAME1\de-che\tests\simulation\DeChe.Core.Tests.csproj]
+  DeChe.Core.Tests -> D:\APP\GAME1\de-che\tests\simulation\bin\Debug\net10.0\DeChe.Core.Tests.dll
+Test run for D:\APP\GAME1\de-che\tests\simulation\bin\Debug\net10.0\DeChe.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed DeChe.Core.Tests.GatherRelocationTests.BuriedClickedTreeUsesTheNearbyBFrontInsteadOfReturningToA [17 ms]
+  Error Message:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Stack Trace:
+     at DeChe.Core.Tests.GatherRelocationTests.BuriedClickedTreeUsesTheNearbyBFrontInsteadOfReturningToA() in D:\APP\GAME1\de-che\tests\simulation\GatherRelocationTests.cs:line 142
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed DeChe.Core.Tests.ResourceWorksiteTests.SearchBudgetDefersCommandsWithoutLosingAssignmentsAndDrainsNextTicks [93 ms]
+  Error Message:
+   Assert.All() Failure: 17 out of 40 items in the collection did not pass.
+[6]:  Item:  8
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[12]: Item:  14
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[19]: Item:  21
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[26]: Item:  28
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[27]: Item:  29
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[28]: Item:  30
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[29]: Item:  31
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[30]: Item:  32
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[31]: Item:  33
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[32]: Item:  34
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[33]: Item:  35
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[34]: Item:  36
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[35]: Item:  37
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[36]: Item:  38
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[37]: Item:  39
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[38]: Item:  40
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[39]: Item:  41
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+  Stack Trace:
+     at DeChe.Core.Tests.ResourceWorksiteTests.SearchBudgetDefersCommandsWithoutLosingAssignmentsAndDrainsNextTicks() in D:\APP\GAME1\de-che\tests\simulation\ResourceWorksiteTests.cs:line 221
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed DeChe.Core.Tests.GatherRelocationTests.DeferredWorkersRetainTheBOrderUntilTheirSearchBudgetIsAvailable [85 ms]
+  Error Message:
+   Assert.All() Failure: 4 out of 30 items in the collection did not pass.
+[9]:  Item:  12
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[18]: Item:  21
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[24]: Item:  27
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+[29]: Item:  32
+      Error: Assert.False() Failure
+             Expected: False
+             Actual:   True
+  Stack Trace:
+     at DeChe.Core.Tests.GatherRelocationTests.DeferredWorkersRetainTheBOrderUntilTheirSearchBudgetIsAvailable() in D:\APP\GAME1\de-che\tests\simulation\GatherRelocationTests.cs:line 261
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     3, Passed:   909, Skipped:     0, Total:   912, Duration: 7 s - DeChe.Core.Tests.dll (net10.0)

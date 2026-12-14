@@ -1,0 +1,60 @@
+{
+  "lods": {
+    "Farmer_v3_LOD0": {
+      "triangles": 1084,
+      "non_manifold": 0,
+      "unweighted": 0,
+      "height": 1.749999993042735
+    },
+    "Farmer_v3_LOD1": {
+      "triangles": 346,
+      "non_manifold": 0,
+      "unweighted": 0,
+      "height": 1.75
+    },
+    "Farmer_v3_LOD2": {
+      "triangles": 204,
+      "non_manifold": 0,
+      "unweighted": 0,
+      "height": 1.75
+    }
+  },
+  "clips": {
+    "Farmer_v3_chop": {
+      "frames_checked": 159,
+      "min_z_all_lods": -3.818422555923462e-08,
+      "hips_horizontal_range": [
+        0.0,
+        0.0
+      ],
+      "loop_max_vertex_delta": 0.0
+    },
+    "Farmer_v3_idle": {
+      "frames_checked": 369,
+      "min_z_all_lods": -8.504139259457588e-08,
+      "hips_horizontal_range": [
+        0.0,
+        0.0
+      ],
+      "loop_max_vertex_delta": 0.0
+    },
+    "Farmer_v3_run": {
+      "frames_checked": 31,
+      "min_z_all_lods": -5.122274160385132e-08,
+      "hips_horizontal_range": [
+        0.0,
+        0.0
+      ],
+      "loop_max_vertex_delta": 6.006850114687196e-08
+    },
+    "Farmer_v3_walk": {
+      "frames_checked": 57,
+      "min_z_all_lods": -3.608874976634979e-08,
+      "hips_horizontal_range": [
+        0.0,
+        0.0
+      ],
+      "loop_max_vertex_delta": 0.0
+    }
+  }
+}

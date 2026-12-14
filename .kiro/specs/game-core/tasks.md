@@ -10,67 +10,67 @@ Implement the core gameplay systems of a 3D RTS game (Age of Empires 2-inspired)
 
 ### Phase 1 — Foundation
 
-- [ ] 1. Set up Godot 4 project structure, solution files, and C# assembly
+- [x] 1. Set up Godot 4 project structure, solution files, and C# assembly
   - Create `res://` directory tree as defined in design: `core/simulation/`, `core/systems/`, `core/models/`, `core/commands/`, `core/ai/`, `core/persistence/`, `nodes/`, `ui/`, `data/`, `assets/`, `scenes/`, `tests/`
   - Add `.csproj` for C# assembly with .NET 8 target; add CsCheck NuGet reference
   - Add GdUnit4 addon reference in `project.godot`
   - Create placeholder `.gitkeep` files so all directories are tracked
   - _Requirements: 1 (all)_
 
-- [ ] 2. Implement core data models
-  - [ ] 2.1 Implement `UnitState`, `BuildingState`, `ResourceNodeState`, `Stockpile`, `ResourceCost` records in `core/models/`
+- [x] 2. Implement core data models
+  - [x] 2.1 Implement `UnitState`, `BuildingState`, `ResourceNodeState`, `Stockpile`, `ResourceCost` records in `core/models/`
     - Exact fields and types as specified in design document
     - Include all enums: `UnitBehavior`, `ArmorClass`, `FormationType`, `BuildingStatus`, `ResourceType`, `Age`, `FogStatus`
     - _Requirements: 1.7, 3, 4, 5, 6, 7_
-  - [ ]* 2.2 Write unit tests for data model construction and default values
+  - [x]* 2.2 Write unit tests for data model construction and default values
     - Verify that default field values match design specification
     - _Requirements: 1.7_
 
-- [ ] 3. Implement `TickSystem`
-  - [ ] 3.1 Implement `TickSystem.cs` with `CurrentTick` counter (starts at 0), `GameSpeedMultiplier`, and `TryAdvance(deltaSeconds)` logic
+- [x] 3. Implement `TickSystem`
+  - [x] 3.1 Implement `TickSystem.cs` with `CurrentTick` counter (starts at 0), `GameSpeedMultiplier`, and `TryAdvance(deltaSeconds)` logic
     - Tick fires every `50ms ÷ GameSpeedMultiplier ± 2ms`
     - `SetGameSpeed` rejects values outside `{0.0, 0.5, 1.0, 1.5, 2.0}` and logs a warning; keeps previous value
     - When multiplier is 0.0, `TryAdvance` returns false without advancing tick
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
-  - [ ]* 3.2 Write property test for `TickSystem` — Property 2: Game speed multiplier validation
+  - [x]* 3.2 Write property test for `TickSystem` — Property 2: Game speed multiplier validation
     - **Property 2: Game Speed Multiplier only accepts valid values**
     - **Validates: Requirements 1.4, 1.5**
     - _File: `tests/simulation/TickSystemTests.cs`_
 
-- [ ] 4. Implement `WorldSimulation` shell and `IGameCommand` interface
-  - [ ] 4.1 Implement `WorldSimulation.cs` with dictionaries for Units, Buildings, Resources, Stockpiles, TechTrees, FogStates, WinConfig
+- [x] 4. Implement `WorldSimulation` shell and `IGameCommand` interface
+  - [x] 4.1 Implement `WorldSimulation.cs` with dictionaries for Units, Buildings, Resources, Stockpiles, TechTrees, FogStates, WinConfig
     - Implement `ProcessTick(commands)` stub that iterates all registered sub-systems in the order defined in the tick sequence diagram
     - Entity removal within same tick when HP ≤ 0 or resource depleted
     - _Requirements: 1.7, 1.8_
-  - [ ] 4.2 Implement all `IGameCommand` record types in `core/commands/`
+  - [x] 4.2 Implement all `IGameCommand` record types in `core/commands/`
     - `MoveCommand`, `AttackCommand`, `GatherCommand`, `BuildCommand`, `RepairCommand`, `PatrolCommand`, `StopCommand`, `HoldPositionCommand`, `ProduceUnitCommand`, `ResearchCommand`, `AdvanceAgeCommand`, `SetFormationCommand`, `SetGameSpeedCommand`, `CancelProductionCommand`
     - _Requirements: 12.1 (AI uses same API as player)_
-  - [ ] 4.3 Add patrol and repair behavior on the records from task 4.2
+  - [x] 4.3 Add patrol and repair behavior on the records from task 4.2
     - `PatrolCommand` carries at least 2 waypoints; rejected with no behavior change if fewer than 2 provided
     - `RepairCommand` targets a Complete building with CurrentHp < MaxHp
     - _Requirements: 3.7, 8.10_
 
-- [ ] 5. Implement `DataRegistry` — JSON config loader
+- [x] 5. Implement `DataRegistry` — JSON config loader
   - Load and parse `data/units/*.json`, `data/buildings/*.json`, `data/tech_tree.json` at startup
   - Provide typed accessors: `GetUnitConfig(string type)`, `GetBuildingConfig(string type)`, `GetResearchConfig(string id)`
   - Create stub JSON files for `villager.json`, `militiaman.json`, `spearman.json`, `archer.json`, `town_center.json`, `barracks.json`, `house.json`
   - Schema là schema chung ở `interface-contract.md` mục 6 (stats và art trong cùng một file)
   - _Requirements: 3.4, 4.5, 8.9, 9.5, 10 (all), 11 (all)_
 
-- [ ] 6. Implement `SimulationManager` C# Node and wire to Godot Main scene
-  - [ ] 6.1 Implement `SimulationManager.cs` as a Godot C# Node with `[Signal] TickCompleted(SimulationDiffProxy)`, `InitializeGame(Dictionary)`, `SubmitCommand(string, Dictionary)`, `SubmitCommand(IGameCommand)`, `GetCurrentSnapshot()`, `SetGameSpeed()`, `SaveToFile()`, `LoadFromFile()`, `IsPlacementValid()`, `CanAfford()`, `LocalPlayerId`
+- [x] 6. Implement `SimulationManager` C# Node and wire to Godot Main scene
+  - [x] 6.1 Implement `SimulationManager.cs` as a Godot C# Node with `[Signal] TickCompleted(SimulationDiffProxy)`, `InitializeGame(Dictionary)`, `SubmitCommand(string, Dictionary)`, `SubmitCommand(IGameCommand)`, `GetCurrentSnapshot()`, `SetGameSpeed()`, `SaveToFile()`, `LoadFromFile()`, `IsPlacementValid()`, `CanAfford()`, `LocalPlayerId`
     - Connect `TickSystem.TryAdvance()` to Godot `_Process()` callback
     - _Requirements: 1.1, 1.3_
-  - [ ] 6.2 Create `Main.tscn` scene tree with `SimulationManager` node, `World3D` placeholder, `HUD` placeholder
+  - [x] 6.2 Create `Main.tscn` scene tree with `SimulationManager` node, `World3D` placeholder, `HUD` placeholder
     - _Requirements: 1 (architecture)_
-  - [ ] 6.3 Implement `SimulationDiffProxy.cs` — GodotObject wrapper for C#→GDScript marshaling
+  - [x] 6.3 Implement `SimulationDiffProxy.cs` — GodotObject wrapper for C#→GDScript marshaling
     - Create `res://nodes/SimulationDiffProxy.cs` extending `GodotObject`
     - Expose all `SimulationDiff` fields as Godot-compatible types: `UpdatedUnits` / `UpdatedBuildings` / `UpdatedResources` (Array of Dictionary), `RemovedUnitIds` / `RemovedBuildingIds` / `RemovedResourceIds` (Array of int), `UpdatedStockpiles` / `UpdatedFogStates` / `GameResult` (Dictionary), `PlayerAgeUpdates` / `Alerts` (Array of Dictionary), `Tick` (int), `GameSpeedMultiplier` (float)
     - Implement static factory `From(SimulationDiff diff)` that populates all fields
     - Update `SimulationManager` `[Signal]` declaration to use `SimulationDiffProxy` instead of raw `SimulationDiff`
     - _Requirements: 1 (C#↔GDScript interop)_
 
-- [ ] 7. Checkpoint — Foundation complete
+- [x] 7. Checkpoint — Foundation complete
   - Ensure `TickSystem` advances correctly at 20 tick/s (speed 1×), game speed commands work, `WorldSimulation.ProcessTick()` runs without errors, all commands instantiate correctly.
   - Before starting Phase 3, run the 500-unit rendering spike in `interface-contract.md` mục 9 and record the FPS. If it is under 30, LOD2 uses MultiMesh before task 13.
 
@@ -87,20 +87,32 @@ Implement the core gameplay systems of a 3D RTS game (Age of Empires 2-inspired)
     - `Đất_Bằng`, `Rừng`, `Nước_Nông`, `Nước_Sâu`, `Đồi`, `Đá`, `Đầm_Lầy`
     - Mark `Nước_Sâu` and `Đá` as non-navigable so NavigationMesh bake excludes them
     - _Requirements: 2.2, 2.3_
-  - [ ] 8.3 Attach `NavigationObstacle3D` to `BuildingNode3D` and `ResourceNode3D` for dynamic avoidance
-    - Add `NavigationObstacle3D` child node to `BuildingNode3D.tscn` and `ResourceNode3D.tscn` as specified in design [D-1]
-    - Enable the obstacle when the entity is placed/spawned; disable (or free) when it is destroyed/depleted
+  - [x] 8.3 Attach `NavigationObstacle3D` to building/resource placeholders for dynamic avoidance
+    - `WorldRenderer` adds `NavigationObstacle3D` when spawning building/resource nodes (placeholder scenes; dedicated `.tscn` shells come from art-pipeline)
+    - Obstacle frees with the node when destroyed/depleted
     - This replaces any runtime rebake approach — do NOT call `NavigationRegion3D.bake_navigation_mesh()` at runtime for individual entity changes
     - _Requirements: 2.3 (units avoid buildings and resource nodes dynamically)_
 
 - [ ] 9. Implement map generation and Resource node placement
-  - [ ] 9.1 Implement `MapGenerator.cs` — deterministic terrain generation from 32-bit signed seed
-    - Same seed + same game version → identical heightmap and terrain type layout
+  - [x] 9.1 Implement `MapGenerator.cs` — deterministic flat map from 32-bit signed seed (heightmap/Terrain3D deferred; same seed → identical layout)
+    - Same seed + same game version → identical resource/building layout
     - _Requirements: 2.9_
-  - [ ] 9.2 Implement `ResourceNodePlacer.cs` — place resource clusters and nodes
-    - Campaign/scenario: fixed cluster positions from config
+  - [x] 9.2 Implement `ResourceNodePlacer.cs` — place resource clusters and nodes
+    - Campaign/scenario: fixed cluster positions from config (`maps/*.json`)
     - Skirmish/multiplayer: cluster positions derived from map seed
-    - Place 1–20 clusters per resource type per player, with each tree represented by its own node; total ≤ 400 ResourceNode instances per map
+    - Place starting + mid clusters per player (Arabia-lite hybrid); each tree is its own node; gold/stone one node per cluster with AOE-like amounts; total ≤ `MaxNodesFor(size, players)`
+    - Ghi kết quả ra đúng schema `res://maps/<id>.json` ở design.md, mục "Bản đồ độc lập". Không spawn thẳng vào `WorldSimulation`
+    - _Requirements: 2.7, 2.8_
+
+- [ ] 9.3 Bản đồ độc lập — file JSON, editor thủ công, game tải khi mở ván
+  - Kỹ thuật nằm ở `game-core/design.md`, mục "Bản đồ độc lập". Làm trên mặt phẳng hiện tại, không chờ Terrain3D. Đồi là trường thêm vào cùng `format` sau này
+  - [x] 9.3.1 `MapLoader` trong `core/map/`: đọc `res://maps/<id>.json`, trả dữ liệu thuần, từ chối file thiếu nhà chính, chồng footprint, ra ngoài `size`, hoặc `type` không có trong data. Test cùng file cho cùng trạng thái mở ván
+    - _Requirements: 2.7_
+  - [x] 9.3.2 `initialize_game` nhận `map_id` và spawn dân, nhà, kho bằng API sẵn có. Scene nướng navmesh theo `size` của file trước khi chơi
+    - _Requirements: 2.7_
+  - [x] 9.3.3 `scenes/tools/MapEditor.tscn`: đặt và xóa nhà chính, gỗ, hươu, vàng, đá trên lưới 1 wu, lưu và mở lại cùng file. Editor không chạy tick
+    - _Requirements: 2.7_
+  - [x] 9.3.4 Một bản đồ mẫu chơi được từ file, thay cho cụm tài nguyên đặt tay trong sân chơi
     - _Requirements: 2.7, 2.8_
 
 - [ ] 10. Implement `FogOfWarSystem` (C#)
@@ -150,7 +162,7 @@ Implement the core gameplay systems of a 3D RTS game (Age of Empires 2-inspired)
     - _Requirements: 8.1, 8.2_
 
 - [ ] 14. Implement `Pathfinder` system
-  - [ ] 14.1 Implement `IPathService` and `nodes/GodotNavigationPathService` (NavigationServer3D). `Pathfinder` in `core/` only calls the interface and stores the waypoint list on the unit
+  - [x] 14.1 Implement `IPathService` and `nodes/GodotNavigationPathService` (NavigationServer3D). `Pathfinder` in `core/` only calls the interface and stores the waypoint list on the unit
     - Path must be computed within 100ms wall-clock per unit
     - _Requirements: 3.1, 3.2_
   - [ ] 14.2 Implement `FindNearestReachable()` fallback — min XZ distance to destination, tiebreak X asc then Z asc
@@ -167,13 +179,13 @@ Implement the core gameplay systems of a 3D RTS game (Age of Empires 2-inspired)
     - Add `Patrolling` value to `UnitBehavior` enum; store `SimVec3[] PatrolWaypoints` and `int PatrolWaypointIndex` on `UnitState`
     - _Requirements: 3.7, 3.8, 3.9, 3.10_
 
-- [ ] 15. Implement `CombatSystem`
-  - [ ] 15.1 Implement `CombatSystem.cs` `CalcDamage()` — `max(1, (Damage + Bonus_vs_ArmorClass) - Armor)` for all 5 armor classes (Infantry, Cavalry, Siege, Building, Warship)
+- [x] 15. Implement `CombatSystem`
+  - [x] 15.1 Implement `CombatSystem.cs` `CalcDamage()` — `max(1, (Damage + Bonus_vs_ArmorClass) - Armor)` for all 5 armor classes (Infantry, Cavalry, Siege, Building, Warship)
     - Support `DamageBonus` per armor class from data config (0–999)
     - _Requirements: 4.2, 4.8_
-  - [ ] 15.2 Implement `CalcHeightBonus()` — deltaY = attackerY − targetY; >10.0 → ×1.5, >5.0 → ×1.25, ≤5.0 → ×1.0
+  - [x] 15.2 Implement `CalcHeightBonus()` — deltaY = attackerY − targetY; >10.0 → ×1.5, >5.0 → ×1.25, ≤5.0 → ×1.0
     - _Requirements: 2.6_
-  - [ ] 15.3 Implement auto-attack logic in `WorldSimulation.ProcessCombat()`
+  - [x] 15.3 Implement auto-attack logic in `WorldSimulation.ProcessCombat()`
     - Auto-attack nearest enemy within `Attack_Range` (1 tick after detection), tiebreak by lowest `Unit_ID`
     - Skip if unit is in `HoldPosition` behavior
     - Apply `Cooldown` (0.1–60.0s per config); unit deals no damage during cooldown
@@ -181,11 +193,11 @@ Implement the core gameplay systems of a 3D RTS game (Age of Empires 2-inspired)
     - On target death or out-of-range: pick new nearest target after 1 tick; if none, set behavior to Idle
     - Remove unit from WorldSimulation same tick HP ≤ 0
     - _Requirements: 4.1, 4.3, 4.4, 4.5, 4.6, 4.7_
-  - [ ]* 15.4 Write property test for `CombatSystem` — Property 3: Damage formula
+  - [x]* 15.4 Write property test for `CombatSystem` — Property 3: Damage formula
     - **Property 3: CalcDamage always returns max(1, (Damage + Bonus) - Armor)**
     - **Validates: Requirements 4.2, 4.8**
     - _File: `tests/simulation/CombatSystemTests.cs`_
-  - [ ]* 15.5 Write property test for `CombatSystem` — Property 4: Height bonus
+  - [x]* 15.5 Write property test for `CombatSystem` — Property 4: Height bonus
     - **Property 4: CalcHeightBonus returns correct multiplier for all deltaY ranges**
     - **Validates: Requirements 2.6**
     - _File: `tests/simulation/CombatSystemTests.cs`_
@@ -221,26 +233,26 @@ Implement the core gameplay systems of a 3D RTS game (Age of Empires 2-inspired)
 ### Phase 4 — Economy
 
 - [ ] 19. Implement `ResourceSystem`
-  - [ ] 19.1 Implement `ResourceSystem.cs` `ProcessGathering()` — auto-gather if 3D distance ≤ Interaction_Radius (2.0 wu); rate from data config (resources/tick)
+  - [x] 19.1 Implement `ResourceSystem.cs` `ProcessGathering()` — auto-gather if 3D distance ≤ Interaction_Radius (2.0 wu); rate from data config (resources/tick)
     - After carrying 10 units, move to nearest storage building (XZ distance) and deposit
     - If no valid storage building exists, stop at current position and wait
     - On deposit: clamp stockpile at 99,999; excess is lost
     - On resource node depleted (amount = 0): remove node next tick; gatherer deposits partial carry
     - _Requirements: 6.3, 6.4, 6.5, 6.6, 6.7_
-  - [ ] 19.2 Implement `TrySpend()` static method — reject spend if any resource type is insufficient; return reason string
+  - [x] 19.2 Implement `TrySpend()` static method — reject spend if any resource type is insufficient; return reason string
     - Stockpile query must complete within 1ms
     - _Requirements: 6.8, 6.9_
-  - [ ] 19.3 Implement `AddToStockpile()` static method — `Math.Min(current + amount, 99_999)`
+  - [x] 19.3 Implement `AddToStockpile()` static method — `Math.Min(current + amount, 99_999)`
     - _Requirements: 6.2, 6.6_
-  - [ ]* 19.4 Write property test for `ResourceSystem` — Property 5: Stockpile cap
+  - [x]* 19.4 Write property test for `ResourceSystem` — Property 5: Stockpile cap
     - **Property 5: AddToStockpile never exceeds 99,999 regardless of amount added**
     - **Validates: Requirements 6.2, 6.6**
     - _File: `tests/simulation/StockpileTests.cs`_
-  - [ ]* 19.5 Write property test for `ResourceSystem` — Property 9: Spend rejection
+  - [x]* 19.5 Write property test for `ResourceSystem` — Property 9: Spend rejection
     - **Property 9: TrySpend returns false and leaves stockpile unchanged when cost > current for any resource type**
     - **Validates: Requirements 6.8**
     - _File: `tests/simulation/StockpileTests.cs`_
-  - [ ] 19.6 Implement `PopulationSystem.cs`
+  - [x] 19.6 Implement `PopulationSystem.cs`
     - Implement `ComputePopCap(IEnumerable<BuildingState> buildings, int playerId) -> int` — sum population capacity of all Complete buildings for the player; Town Center: 10, House: 5, Castle: 20; cap total at 200 (Req 7.1, 7.3)
     - Implement `ComputeCurrentPop(IEnumerable<UnitState> units, int playerId) -> int` — count living units for the player (Req 7.2)
     - Implement `CanProduceUnit(Stockpile stockpile, IEnumerable<BuildingState> buildings, int playerId, string unitType, out string reason) -> bool` — returns false with message "Dân số đã đạt giới hạn (X/Y)" when CurrentPop ≥ PopCap (Req 7.4)
@@ -255,35 +267,35 @@ Implement the core gameplay systems of a 3D RTS game (Age of Empires 2-inspired)
     - Interaction range is computed in C# from the nearest footprint edge; do not add a `ProductionRange` sphere
     - Animation states: UnderConstruction, Complete
     - _Requirements: 8 (all)_
-  - [ ] 20.2 Implement `PlacementSystem.cs` — validate building placement: Terrain_Type ∈ {Đất_Bằng, Đồi} with slope ≤ 15°, no overlap with existing units/buildings/resources
+  - [x] 20.2 Implement `PlacementSystem.cs` — validate building placement: Terrain_Type ∈ {Đất_Bằng, Đồi} with slope ≤ 15°, no overlap with existing units/buildings/resources
     - Visual preview via GDScript: snap to terrain surface at cursor WorldPosition, tint green (valid) or red (invalid)
     - On confirm: deduct resource cost from Stockpile immediately
     - _Requirements: 8.1, 8.2, 8.3_
 
-- [ ] 21. Implement `ConstructionSystem`
-  - [ ] 21.1 Implement `ConstructionSystem.cs` `ProcessConstruction()` — when Villager within 2.0 wu of building, transition to `UnderConstruction`, HP starts at 1 and increases over time per config
+- [x] 21. Implement `ConstructionSystem`
+  - [x] 21.1 Implement `ConstructionSystem.cs` `ProcessConstruction()` — when Villager within 2.0 wu of building, transition to `UnderConstruction`, HP starts at 1 and increases over time per config
     - Multi-villager acceleration: `rate_base × (1 + 0.5 × N_extra)`, capped at 5 villagers total (max 3× base rate)
     - When HP reaches max → transition to `Complete`
     - _Requirements: 8.4, 8.5, 8.6_
-  - [ ] 21.2 Implement construction interruption handling
+  - [x] 21.2 Implement construction interruption handling
     - Building HP → 0 while under construction: remove building, refund 50% resource cost
     - Villager destroyed during construction: building holds HP, transitions to waiting state
     - _Requirements: 8.7, 8.8_
-  - [ ] 21.3 Implement repair logic in `ConstructionSystem.cs`
+  - [x] 21.3 Implement repair logic in `ConstructionSystem.cs`
     - On `RepairCommand`: assign the specified Villager to repair the target building; building must be in `Complete` status with `CurrentHp < MaxHp`
     - While Villager is within `Interaction_Radius` (2.0 wu) of the building: increase HP each tick at 50% of the building's base construction rate (from data config) (Req 8.10)
     - When HP reaches `MaxHp`: stop repair automatically and transition Villager to `Idle` in the same tick (Req 8.11)
     - Buildings do NOT self-repair passively — HP increases only while an assigned Villager is within range (Req 8.12)
     - _Requirements: 8.10, 8.11, 8.12_
 
-- [ ] 22. Implement `ProductionQueue` (Construction_Queue)
-  - [ ] 22.1 Implement `ProductionQueueSystem.cs` `ProcessProduction()` — max 10 items per building, deduct resources on enqueue, start production next tick when queue was empty
+- [x] 22. Implement `ProductionQueue` (Construction_Queue)
+  - [x] 22.1 Implement `ProductionQueueSystem.cs` `ProcessProduction()` — max 10 items per building, deduct resources on enqueue, start production next tick when queue was empty
     - On completion: spawn unit at `ExitOffset` WorldPosition, auto-start next queue item
     - Cancel unstarted item: refund 100%; cancel in-progress: refund 50%
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7_
-  - [ ] 22.2 Implement exit-blocking logic — if exit WorldPosition blocked: wait up to 10 ticks, then search nearest free NavigationMesh position within 6.0 wu; if still blocked after 10 ticks, halt queue and alert player
+  - [x] 22.2 Implement exit-blocking logic — if exit WorldPosition blocked: wait up to 10 ticks, then search nearest free NavigationMesh position within 6.0 wu; if still blocked after 10 ticks, halt queue and alert player
     - _Requirements: 9.8, 9.9_
-  - [ ]* 22.3 Write property test for `ProductionQueue` — Property 10: Queue capacity
+  - [x]* 22.3 Write property test for `ProductionQueue` — Property 10: Queue capacity
     - **Property 10: ConstructionQueue never exceeds 10 items; 11th enqueue is rejected**
     - **Validates: Requirements 9.1**
     - _File: `tests/simulation/ProductionQueueTests.cs`_
@@ -296,13 +308,13 @@ Implement the core gameplay systems of a 3D RTS game (Age of Empires 2-inspired)
 ### Phase 5 — Progression
 
 - [ ] 24. Implement `TechTreeSystem`
-  - [ ] 24.1 Implement `TechTreeSystem.cs` with DAG structure loaded from `data/tech_tree.json`
+  - [x] 24.1 Implement `TechTreeSystem.cs` with DAG structure loaded from `data/tech_tree.json`
     - `CanResearch()` — check prerequisites (all completed) + resource availability; return missing prereqs and resource deficit
     - `ApplyResearch()` — apply effect to all existing and future units/buildings of that player within 1 tick
     - Block second Research enqueue while one is in progress at same building
     - Cancel research: refund 50%
     - _Requirements: 10.2, 10.5, 10.6, 10.7, 10.8_
-  - [ ] 24.2 Implement `CanAdvanceAge()` and age-up progression
+  - [x] 24.2 Implement `CanAdvanceAge()` and age-up progression
     - Age transitions: Bronze→Feudal (Town Center + 500 Food), Feudal→Castle (2 Feudal buildings + 800 Food + 200 Gold), Castle→Imperial (3 Castle buildings + 1000 Food + 800 Gold)
     - Age-up takes 60s real-time at speed 1×; Hard AI reduces wait by 20%
     - On completion: unlock all units, buildings, research in new age
@@ -328,7 +340,7 @@ Implement the core gameplay systems of a 3D RTS game (Age of Empires 2-inspired)
     - Lose condition: all own Town Centers + Villagers destroyed → player eliminated immediately
     - On win/lose: stop simulation within 1 tick; emit `GameResult` in `SimulationDiff`
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6_
-  - [ ] 25.2 Create result screen GDScript — display winner name, total game time, "Play Again" / "Exit" buttons when `GameResult` received
+  - [x] 25.2 Create result screen GDScript — display winner name, total game time, "Play Again" / "Exit" buttons when `GameResult` received
     - _Requirements: 14.3_
 
 - [ ] 26. Checkpoint — Progression complete
@@ -339,7 +351,7 @@ Implement the core gameplay systems of a 3D RTS game (Age of Empires 2-inspired)
 ### Phase 6 — AI
 
 - [ ] 27. Implement `AIController`
-  - [ ] 27.1 Implement `AIController.cs` `DecideActions()` — submits commands via `IGameCommand` API only, no direct WorldSimulation access
+  - [x] 27.1 Implement `AIController.cs` `DecideActions()` — submits commands via `IGameCommand` API only, no direct WorldSimulation access
     - Decision interval: Easy = every 10 ticks, Normal/Hard = every 5 ticks
     - CPU budget: ≤ 10ms per decision cycle
     - _Requirements: 12.1, 12.7_
@@ -351,7 +363,7 @@ Implement the core gameplay systems of a 3D RTS game (Age of Empires 2-inspired)
     - Defend: when enemy detected within 120.0 wu of AI Town Center, dispatch nearest military unit within 3 ticks
     - Attack: every 3 real-time minutes from game start or last attack, launch attack wave with ≥ 5 military units
     - _Requirements: 12.5, 12.6_
-  - [ ] 27.4 Implement AI error isolation — wrap decision logic in try/catch; on exception: log to `SimulationDiff.Alerts`, skip cycle, game continues
+  - [x] 27.4 Implement AI error isolation — wrap decision logic in try/catch; on exception: log to `SimulationDiff.Alerts`, skip cycle, game continues
     - _Requirements: 12.8_
 
 - [ ] 28. Checkpoint — AI complete
@@ -372,18 +384,18 @@ Owned by `ux-ui` (tasks phase 4 and 5, plus camera controller). Do not implement
 ### Phase 8 — Save / Load
 
 - [ ] 32. Implement `SaveSystem`
-  - [ ] 32.1 Implement `SaveSystem.cs` `Save()` — serialize `WorldSnapshot` to JSON (valid, parseable by standard JSON parsers)
+  - [x] 32.1 Implement `SaveSystem.cs` `Save()` — serialize `WorldSnapshot` to JSON (valid, parseable by standard JSON parsers)
     - All fields written including defaults (zero, empty string, Vector3.ZERO)
     - Vector3 precision: 4 decimal places
     - Complete within 2s for ≤ 500 units + 200 buildings
     - _Requirements: 15.1, 15.2, 15.4, 16.1, 16.2, 16.4_
-  - [ ] 32.2 Implement `ComputeChecksum()` — SHA-256 of full Snapshot content; stored in `WorldSnapshot.Checksum` header field
+  - [x] 32.2 Implement `ComputeChecksum()` — SHA-256 of full Snapshot content; stored in `WorldSnapshot.Checksum` header field
     - _Requirements: 16.5_
   - [ ] 32.3 Implement save slot management — 10 manual slots + 1 autosave slot; each slot stores name, datetime, 128×72 thumbnail screenshot
     - Autosave fires every 5 real-time minutes from last save/autosave; overwrites autosave slot only
     - Validate save path and write permissions; on failure: display descriptive error, do not crash
     - _Requirements: 15.2, 15.3, 15.8, 15.9_
-  - [ ] 32.4 Implement autosave timer in `SimulationManager._Process()`
+  - [x] 32.4 Implement autosave timer in `SimulationManager._Process()`
     - Track elapsed wall-clock time since last save or autosave using a `float _autosaveTimer` field incremented in `_Process(delta)`
     - When `_autosaveTimer` reaches 300 seconds (5 minutes): emit `[Signal] AutosaveRequested` signal and reset the timer
     - `HUDLayer` (GDScript) connects to `AutosaveRequested` and calls `SimulationManager.SaveToFile()` targeting the dedicated autosave slot
@@ -391,19 +403,19 @@ Owned by `ux-ui` (tasks phase 4 and 5, plus camera controller). Do not implement
     - _Requirements: 15.9_
 
 - [ ] 33. Implement `LoadSystem`
-  - [ ] 33.1 Implement `LoadSystem.cs` `Load()` — deserialize JSON Snapshot, verify SHA-256 checksum; on mismatch or missing required fields: reject and display specific error (checksum mismatch / missing field name), do not crash
+  - [x] 33.1 Implement `LoadSystem.cs` `Load()` — deserialize JSON Snapshot, verify SHA-256 checksum; on mismatch or missing required fields: reject and display specific error (checksum mismatch / missing field name), do not crash
     - _Requirements: 15.7, 16.2_
-  - [ ] 33.2 Implement `WorldSimulation` restore from `WorldSnapshot` — full state restoration within 5s; resume from saved tick with all AI state and in-progress actions restored
+  - [x] 33.2 Implement `WorldSimulation` restore from `WorldSnapshot` — full state restoration within 5s; resume from saved tick with all AI state and in-progress actions restored
     - _Requirements: 15.5, 15.6_
-  - [ ]* 33.3 Write property test for `SaveSystem` — Property 6: Serialization round-trip
+  - [x]* 33.3 Write property test for `SaveSystem` — Property 6: Serialization round-trip
     - **Property 6: serialize → deserialize → serialize produces byte-for-byte identical output**
     - **Validates: Requirements 16.2, 16.3**
     - _File: `tests/simulation/SerializationTests.cs`_
-  - [ ]* 33.4 Write property test for `SaveSystem` — Property 7: Default fields always written
+  - [x]* 33.4 Write property test for `SaveSystem` — Property 7: Default fields always written
     - **Property 7: JSON output contains all fields including those with default/zero values**
     - **Validates: Requirements 16.4**
     - _File: `tests/simulation/SerializationTests.cs`_
-  - [ ]* 33.5 Write property test for `SaveSystem` — Property 8: Checksum integrity
+  - [x]* 33.5 Write property test for `SaveSystem` — Property 8: Checksum integrity
     - **Property 8: Any single-byte modification to Snapshot content produces a different checksum**
     - **Validates: Requirements 15.7, 16.5**
     - _File: `tests/simulation/SerializationTests.cs`_
@@ -467,7 +479,7 @@ Owned by `ux-ui` (tasks phase 4 and 5, plus camera controller). Do not implement
     { "id": 0, "tasks": ["1", "35.1", "35.2"] },
     { "id": 1, "tasks": ["2.1", "3.1", "4.1", "4.2", "5"] },
     { "id": 2, "tasks": ["2.2", "3.2", "4.3", "6.1", "6.2"] },
-    { "id": 3, "tasks": ["6.3", "8.1", "8.2", "9.1", "9.2", "10.1"] },
+    { "id": 3, "tasks": ["6.3", "8.1", "8.2", "9.1", "9.2", "9.3", "10.1"] },
     { "id": 4, "tasks": ["8.3", "10.2", "11"] },
     { "id": 5, "tasks": ["13.1", "13.2", "14.1", "19.1", "19.2", "19.3"] },
     { "id": 6, "tasks": ["13.3", "13.4", "14.2", "14.3", "15.1", "15.2", "20.1", "20.2"] },

@@ -1,0 +1,65 @@
+{
+  "footprint": [
+    6,
+    6
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "file": "archery_range_lod0.glb",
+      "triangles": 1016,
+      "render_vertices": 1964,
+      "bytes": 70172,
+      "size": [
+        5.329999923706055,
+        5.025000095367432,
+        2.978327751159668
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "archery_range_lod1.glb",
+      "triangles": 720,
+      "render_vertices": 1400,
+      "bytes": 50348,
+      "size": [
+        5.329999923706055,
+        5.025000095367432,
+        2.978327751159668
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "archery_range_lod2.glb",
+      "triangles": 584,
+      "render_vertices": 1148,
+      "bytes": 41468,
+      "size": [
+        5.329999923706055,
+        5.025000095367432,
+        2.962604284286499
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1964,
+      "triangles": 1016,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 1400,
+      "triangles": 720,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 1148,
+      "triangles": 584,
+      "team_mask_preserved": true
+    }
+  ],
+  "godot_runtime_verified": false
+}

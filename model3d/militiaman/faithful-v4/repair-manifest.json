@@ -1,0 +1,29 @@
+{
+  "source_triangles": 1085,
+  "removed_faces": 3,
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 1100,
+      "vertices": 558,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "lod": 1,
+      "triangles": 1058,
+      "vertices": 537,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "lod": 2,
+      "triangles": 956,
+      "vertices": 486,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    }
+  ],
+  "close_lod_decimated": false,
+  "body_sliced": false
+}

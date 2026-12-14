@@ -1,0 +1,65 @@
+{
+  "footprint": [
+    6,
+    6
+  ],
+  "horses": "static mesh decoration only",
+  "lods": [
+    {
+      "lod": 0,
+      "file": "stable_lod0.glb",
+      "triangles": 832,
+      "render_vertices": 1668,
+      "bytes": 59548,
+      "size": [
+        5.070000171661377,
+        4.275000095367432,
+        3.140000104904175
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "stable_lod1.glb",
+      "triangles": 712,
+      "render_vertices": 1428,
+      "bytes": 51148,
+      "size": [
+        5.070000171661377,
+        4.275000095367432,
+        3.140000104904175
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "stable_lod2.glb",
+      "triangles": 496,
+      "render_vertices": 996,
+      "bytes": 36024,
+      "size": [
+        5.070000171661377,
+        4.275000095367432,
+        3.140000104904175
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1668,
+      "triangles": 832,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 1428,
+      "triangles": 712,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 996,
+      "triangles": 496,
+      "team_mask_preserved": true
+    }
+  ]
+}

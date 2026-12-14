@@ -21,6 +21,8 @@ public class TickSystem
     public bool IsPaused => GameSpeedMultiplier == 0f;
     public double TickIntervalSeconds => IsPaused ? double.PositiveInfinity : BaseTickSeconds / GameSpeedMultiplier;
 
+    public void ResetClock() => _accumulator = 0;
+
     public bool SetGameSpeed(float multiplier)
     {
         if (Array.IndexOf(ValidSpeeds, multiplier) < 0)
@@ -42,7 +44,7 @@ public class TickSystem
     public bool TryAdvance(double deltaSeconds, [NotNullWhen(true)] out SimulationDiff? diff)
     {
         diff = null;
-        if (IsPaused)
+        if (IsPaused || _world.IsFinished)
         {
             _accumulator = 0;
             return false;

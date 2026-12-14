@@ -1,0 +1,96 @@
+{
+  "version": "sample2-modular-v2-production-v1",
+  "height": 1.77,
+  "source": "model3d/sample2/modules-v2/sample2-modular-library.blend",
+  "lod_source": "model3d/sample2/lod-trial/sample2-three-lods.blend",
+  "animation": "GPU VAT RGBAH; native corrected walk; farmer idle/run direction retarget; authored unarmed melee",
+  "forward_gltf": "+Z",
+  "clips": {
+    "rest": {
+      "offset": 0,
+      "frames": 1,
+      "duration": 1.0
+    },
+    "idle": {
+      "offset": 1,
+      "frames": 184,
+      "duration": 15.333333333333334
+    },
+    "walk": {
+      "offset": 185,
+      "frames": 48,
+      "duration": 2.3333333333333335
+    },
+    "run": {
+      "offset": 233,
+      "frames": 30,
+      "duration": 1.25
+    },
+    "attack": {
+      "offset": 263,
+      "frames": 48,
+      "duration": 2.0,
+      "impact_frame": 25
+    }
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 1396,
+      "vertices_exported": 1488,
+      "vat_width": 710,
+      "vat_height": 622,
+      "normal_offset": 311,
+      "vat_bytes": 3532960,
+      "bounds_min": [
+        -0.8336820008129275,
+        -2.8187650831167836E-08,
+        -0.7907454974720056
+      ],
+      "bounds_max": [
+        0.8335084737191623,
+        1.7990270769524959,
+        0.6057757484872107
+      ]
+    },
+    {
+      "level": 1,
+      "triangles": 588,
+      "vertices_exported": 792,
+      "vat_width": 304,
+      "vat_height": 622,
+      "normal_offset": 311,
+      "vat_bytes": 1512704,
+      "bounds_min": [
+        -0.8336820008129275,
+        -2.723833264871289E-08,
+        -0.7825774800608551
+      ],
+      "bounds_max": [
+        0.8331398869725514,
+        1.7917014219605893,
+        0.6020336219329163
+      ]
+    },
+    {
+      "level": 2,
+      "triangles": 290,
+      "vertices_exported": 544,
+      "vat_width": 155,
+      "vat_height": 622,
+      "normal_offset": 311,
+      "vat_bytes": 771280,
+      "bounds_min": [
+        -0.8391882139354085,
+        -1.6492462530914144E-09,
+        -0.7633778787602666
+      ],
+      "bounds_max": [
+        0.839570416859085,
+        1.7671998947231515,
+        0.6020336219329163
+      ]
+    }
+  ],
+  "godot_runtime_verified": true
+}

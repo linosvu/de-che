@@ -1,0 +1,35 @@
+10:39:21 - tripo_addon - [task.py:21] - INFO - WebSocket server started on port 60600
+D:\APP\GAME1\model3d\tools\build_berry_v1.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  runtime_mat=bpy.data.materials.new('Farmer_Prepared_Runtime_Palette');runtime_mat.use_nodes=True
+BlenderMCP addon registered
+[Tripo3D] Log file: C:\Users\Linios\AppData\Local\Packages\sandbox.{fd3a14f5-87b9-4134-a7c8-a32a8c1d8360}\AC\Temp\tripo3d_blender_bridge.log
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+10:39:24 | INFO: Starting glTF 2.0 export
+10:39:24 | INFO: Extracting primitive: tripo_mesh_a559f8e7.004
+10:39:24 | INFO: Primitives created: 1
+10:39:24 | INFO: Finished glTF 2.0 export in 0.06468629837036133 s
+
+Info: Applied modifier was not first, result may not be as expected
+Info: Applied modifier was not first, result may not be as expected
+10:39:25 | INFO: Starting glTF 2.0 export
+10:39:25 | WARNING: Mesh tripo_mesh_a559f8e7.005 is not valid, and may be exported wrongly
+10:39:25 | INFO: Extracting primitive: tripo_mesh_a559f8e7.005
+10:39:25 | INFO: Primitives created: 1
+10:39:25 | INFO: Finished glTF 2.0 export in 0.0075190067291259766 s
+
+Info: Applied modifier was not first, result may not be as expected
+Info: Applied modifier was not first, result may not be as expected
+10:39:26 | INFO: Starting glTF 2.0 export
+10:39:26 | WARNING: Mesh tripo_mesh_a559f8e7.006 is not valid, and may be exported wrongly
+10:39:26 | INFO: Extracting primitive: tripo_mesh_a559f8e7.006
+10:39:26 | INFO: Primitives created: 1
+10:39:26 | INFO: Finished glTF 2.0 export in 0.007252216339111328 s
+
+PREPARED_V3_BUILD {"version": "berry-v1", "source": "model3d\\farmer\\berry-v1\\farmer_berry_v1.blend", "sha256": "a2152be9080a2da4b3ba3b35a729df299da8994aa9096a8f05349b75d6ee95f3", "height": 1.75, "origin": "feet", "forward_gltf": "+Z", "animation": "GPU VAT; approved wood plus berry picking and basket carry", "vat_space": "Godot local Y-up, +Z forward", "albedo": "farmer_albedo.jpg", "vertex_contract": {"COLOR_0.rgb": "linear fallback palette", "UV0.xy": "albedo UV; negative U attachment ID: 1 hoe, 2 axe, 3 logs, 4 basket, 5 berries", "UV2.x": "VAT vertex column normalized", "UV2.y": "team mask"}, "clips": {"rest": {"offset": 0, "frames": 1, "duration": 1.0}, "idle": {"offset": 1, "frames": 184, "duration": 15.333333333333334}, "walk": {"offset": 185, "frames": 48, "duration": 2.3333333333333335}, "run": {"offset": 233, "frames": 24, "duration": 1.25}, "chop": {"offset": 257, "frames": 96, "duration": 10.0}, "carry_wood_walk": {"offset": 353, "frames": 24, "duration": 1.1666666666666667}, "carry_wood_idle": {"offset": 377, "frames": 8, "duration": 1.1666666666666667}, "berry_pick": {"offset": 385, "frames": 48, "duration": 2.0}, "carry_berry_walk": {"offset": 433, "frames": 24, "duration": 1.1666666666666667}, "carry_berry_idle": {"offset": 457, "frames": 8, "duration": 1.1666666666666667}}, "lods": [{"level": 0, "triangles": 1276, "vertices_authoring": 666, "vertices_exported": 1957, "bytes": 110964, "vat_width": 666, "vat_height": 930, "normal_offset": 465, "vat_bytes": 4955040, "uses_albedo": true, "bounds_min": [-0.6240668296813965, 0.0, -0.6837411522865295], "bounds_max": [0.7073082327842712, 1.8677181005477905, 1.0643335580825806]}, {"level": 1, "triangles": 446, "vertices_authoring": 244, "vertices_exported": 885, "bytes": 50216, "vat_width": 244, "vat_height": 930, "normal_offset": 465, "vat_bytes": 1815360, "uses_albedo": false, "bounds_min": [-0.5579593181610107, 0.0, -0.6790962815284729], "bounds_max": [0.6079834699630737, 1.790087342262268, 0.8975844383239746]}, {"level": 2, "triangles": 292, "vertices_authoring": 167, "vertices_exported": 639, "bytes": 36496, "vat_width": 167, "vat_height": 930, "normal_offset": 465, "vat_bytes": 1242480, "uses_albedo": false, "bounds_min": [-0.5579593181610107, 0.0, -0.6757895350456238], "bounds_max": [0.601246178150177, 1.790087342262268, 0.8824124336242676]}]}
+10:39:27 - tripo_addon - [task.py:27] - INFO - WebSocket server stop requested
+10:39:29 - tripo_addon - [task.py:35] - WARNING - WebSocket thread did not exit cleanly (timeout)
+BlenderMCP addon unregistered
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

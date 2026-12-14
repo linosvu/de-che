@@ -1,0 +1,78 @@
+{
+  "source": "D:/APP/GAME1/model3d/house/house.blend",
+  "footprint": [
+    4,
+    4
+  ],
+  "mask": "COLOR_0.a is team mask; opaque",
+  "lods": [
+    {
+      "lod": 0,
+      "file": "house_lod0.glb",
+      "triangles": 780,
+      "render_vertices": 1528,
+      "bytes": 54804,
+      "size": [
+        3.799999952316284,
+        2.812408447265625,
+        2.734440565109253
+      ],
+      "boundary_edges": 214,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    },
+    {
+      "lod": 1,
+      "file": "house_lod1.glb",
+      "triangles": 439,
+      "render_vertices": 739,
+      "bytes": 27508,
+      "size": [
+        3.799999952316284,
+        2.8125715255737305,
+        2.7404255867004395
+      ],
+      "boundary_edges": 217,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    },
+    {
+      "lod": 2,
+      "file": "house_lod2.glb",
+      "triangles": 204,
+      "render_vertices": 341,
+      "bytes": 13380,
+      "size": [
+        3.7187371253967285,
+        2.8182003498077393,
+        2.72886061668396
+      ],
+      "boundary_edges": 164,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "zero_area_faces": 0
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1528,
+      "triangles": 780,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 739,
+      "triangles": 439,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 341,
+      "triangles": 204,
+      "team_mask_preserved": true
+    }
+  ]
+}

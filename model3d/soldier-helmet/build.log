@@ -1,0 +1,40 @@
+D:\APP\GAME1\model3d\soldier-helmet\build_helmet.py:10: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True
+D:\APP\GAME1\model3d\soldier-helmet\build_helmet.py:72: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world=bpy.data.worlds.new('Studio world');scene.world.use_nodes=True
+00:05.953  render           | Saved: 'D:\APP\GAME1\model3d\soldier-helmet\helmet-front.png'
+00:10.297  render           | Saved: 'D:\APP\GAME1\model3d\soldier-helmet\helmet-three-quarter.png'
+00:10.312  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\Linios\.thumbnails\large\blender_6036_7cbdcc110431cac2e5398afda9bb6a35.png.png"
+Info: Saved as "soldier-helmet.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+15:01:54 | INFO: Starting glTF 2.0 export
+15:01:54 | INFO: Extracting primitive: 01 Crown
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Extracting primitive: 02 Rear neck guard
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Extracting primitive: 03 Cheek guard L
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Extracting primitive: 03 Cheek guard R
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Extracting primitive: 04 Brow trim L
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Extracting primitive: 04 Brow trim R
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Extracting primitive: 05 Temple fin L
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Extracting primitive: 05 Temple fin R
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Extracting primitive: 06 Nose guard
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Extracting primitive: 07 Forehead escutcheon
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Extracting primitive: 08 Tall crest
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Extracting primitive: 09 Crest front inlay
+15:01:54 | INFO: Primitives created: 1
+15:01:54 | INFO: Finished glTF 2.0 export in 0.08761191368103027 s
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

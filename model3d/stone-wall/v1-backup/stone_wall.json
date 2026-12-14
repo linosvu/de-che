@@ -1,0 +1,22 @@
+{
+  "building_type": "stone_wall",
+  "display_name": "Tường Đá",
+  "age": "castle",
+  "max_hp": 900,
+  "armor": 8,
+  "line_of_sight": 4.0,
+  "cost": { "food": 0, "wood": 0, "gold": 0, "stone": 5 },
+  "build_time": 10,
+  "size_class": "small",
+  "footprint": { "x": 2.0, "z": 2.0 },
+  "collision_size": { "x": 2.0, "y": 3.5, "z": 2.0 },
+  "interaction_radius": 1.0,
+  "population_cap": 0,
+  "drop_off": [],
+  "trains": [],
+  "researches": [],
+  "icon": "res://assets/ui/icons/stone_wall.png",
+  "glb_path": "res://assets/buildings/stone_wall/stone_wall.glb",
+  "scene_path": "res://scenes/buildings/stone_wall.tscn",
+  "exit_offset": { "x": 0.0, "y": 0.0, "z": 1.0 }
+}

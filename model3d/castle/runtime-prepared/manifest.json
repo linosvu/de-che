@@ -1,0 +1,65 @@
+{
+  "footprint": [
+    8,
+    8
+  ],
+  "godot_runtime_verified": false,
+  "lods": [
+    {
+      "lod": 0,
+      "file": "castle_lod0.glb",
+      "triangles": 1308,
+      "render_vertices": 2598,
+      "bytes": 92160,
+      "size": [
+        7.460000038146973,
+        7.460000038146973,
+        7.465000152587891
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "castle_lod1.glb",
+      "triangles": 1156,
+      "render_vertices": 2298,
+      "bytes": 81648,
+      "size": [
+        7.460000038146973,
+        7.460000038146973,
+        7.465000152587891
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "castle_lod2.glb",
+      "triangles": 832,
+      "render_vertices": 1650,
+      "bytes": 58968,
+      "size": [
+        7.460000038146973,
+        7.460000038146973,
+        7.465000152587891
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 2598,
+      "triangles": 1308,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 2298,
+      "triangles": 1156,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 1650,
+      "triangles": 832,
+      "team_mask_preserved": true
+    }
+  ]
+}

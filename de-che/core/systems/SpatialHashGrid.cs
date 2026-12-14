@@ -34,9 +34,8 @@ public sealed class SpatialHashGrid
 
     public void Insert(int id, SimVec3 position)
     {
-        if (_positions.ContainsKey(id))
-            throw new ArgumentException($"id {id} đã có trong lưới", nameof(id));
-        _positions[id] = position;
+        if (!_positions.TryAdd(id, position))
+            throw new ArgumentException($"id {id} already exists in the grid", nameof(id));
         long key = Key(Cell(position.X), Cell(position.Z));
         if (!_cells.TryGetValue(key, out var list))
         {
@@ -51,6 +50,10 @@ public sealed class SpatialHashGrid
     {
         results.Clear();
         float r2 = radius * radius;
+        // Sqrt can round a point on the inclusive boundary back to radius.
+        // Retain the squared fast path; only check that tiny rounding band exactly.
+        float upper = MathF.BitIncrement(radius);
+        float boundary2 = upper * upper;
         float reach = radius + CellEpsilon;   // dx² có thể underflow về 0 với điểm sát biên ô
         int minX = Cell(center.X - reach), maxX = Cell(center.X + reach);
         int minZ = Cell(center.Z - reach), maxZ = Cell(center.Z + reach);
@@ -64,13 +67,52 @@ public sealed class SpatialHashGrid
                 {
                     var p = _positions[id];
                     float dx = p.X - center.X, dz = p.Z - center.Z;
-                    if (dx * dx + dz * dz <= r2)
+                    float distance2 = dx * dx + dz * dz;
+                    if (distance2 <= r2 || (distance2 <= boundary2 && MathF.Sqrt(distance2) <= radius))
                         results.Add(id);
                 }
             }
         }
         results.Sort();
     }
+
+    // Id gần nhất (XZ) trong bán kính; hòa khoảng cách → id nhỏ hơn. Không cấp phát, không sort.
+    public bool TryNearest(SimVec3 center, float radius, out int bestId, out float bestDist2, Func<int, bool>? accept = null)
+    {
+        bestId = 0;
+        bestDist2 = float.MaxValue;
+        float r2 = radius * radius;
+        float reach = radius + CellEpsilon;
+        int minX = Cell(center.X - reach), maxX = Cell(center.X + reach);
+        int minZ = Cell(center.Z - reach), maxZ = Cell(center.Z + reach);
+        bool found = false;
+        for (int cx = minX; cx <= maxX; cx++)
+        {
+            for (int cz = minZ; cz <= maxZ; cz++)
+            {
+                if (!_cells.TryGetValue(Key(cx, cz), out var list))
+                    continue;
+                foreach (int id in list)
+                {
+                    var p = _positions[id];
+                    float dx = p.X - center.X, dz = p.Z - center.Z;
+                    float d2 = dx * dx + dz * dz;
+                    if (d2 > r2)
+                        continue;
+                    if (!found || d2 < bestDist2 || (d2 == bestDist2 && id < bestId))
+                    {
+                        if (accept is not null && !accept(id)) continue;
+                        bestId = id;
+                        bestDist2 = d2;
+                        found = true;
+                    }
+                }
+            }
+        }
+        return found;
+    }
+
+    public bool TryGetPosition(int id, out SimVec3 position) => _positions.TryGetValue(id, out position);
 
     private int Cell(float v) => (int)MathF.Floor(v / CellSize);
 

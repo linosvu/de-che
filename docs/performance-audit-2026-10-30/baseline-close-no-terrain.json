@@ -1,0 +1,26 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "draw_calls_p50": 111.0,
+  "emit_avg_ms": 0.4147875,
+  "fps": 926.570100721532,
+  "frame_p50_ms": 0.979,
+  "frame_p99_ms": 2.298,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "gpu_p50_ms": 0.65200001001358,
+  "gpu_p99_ms": 0.816999971866608,
+  "msaa": 2,
+  "options": {
+    "distance": "18",
+    "measure": "8",
+    "no-terrain": true,
+    "out": "D:/APP/GAME1/docs/performance-audit-2026-10-30/baseline-close-no-terrain.json",
+    "quality": "2"
+  },
+  "process_p50_ms": 3.436,
+  "render_cpu_p50_ms": 0.172000005841255,
+  "render_scale": 1.0,
+  "resources": 2867,
+  "tick_avg_ms": 0.577050000000001,
+  "units": 6,
+  "viewport": "(1920.0, 1080.0)"
+}

@@ -1,0 +1,448 @@
+diff --git a/model3d/production/population-cap-v1/before/de-che/core/models/BuildingState.cs b/model3d/production/population-cap-v1/integration-snapshot/de-che/core/models/BuildingState.cs
+index d0c027f..0fccf44 100644
+--- a/model3d/production/population-cap-v1/before/de-che/core/models/BuildingState.cs
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/core/models/BuildingState.cs
+@@ -27,6 +27,8 @@ public record BuildingState
+     public SimVec3 ExitOffset { get; init; }
+     public int ExitBlockedTicks { get; init; }
+     public bool ProductionHalted { get; init; }
++    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
++    public bool ProductionPopulationBlocked { get; init; }
+ 
+     // Phần máu đã xây thêm sau mốc 1 HP, để nhiều dân làng cộng dồn mà không mất phần lẻ.
+     public float BuildCredit { get; init; }
+diff --git a/model3d/production/population-cap-v1/before/de-che/core/systems/PopulationSystem.cs b/model3d/production/population-cap-v1/integration-snapshot/de-che/core/systems/PopulationSystem.cs
+index 6c35739..8e1d12d 100644
+--- a/model3d/production/population-cap-v1/before/de-che/core/systems/PopulationSystem.cs
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/core/systems/PopulationSystem.cs
+@@ -54,6 +54,8 @@ public static class PopulationSystem
+         DataRegistry data, ISet<int> changedStockpiles)
+     {
+         var counts = new SortedDictionary<int, (int Population, int Capacity)>();
++        // Owners with no remaining units/buildings still need their HUD reset.
++        foreach (int player in stockpiles.Keys) counts[player] = (0,0);
+         foreach (var unit in units.Values)
+         {
+             counts.TryGetValue(unit.PlayerId, out var c);
+diff --git a/model3d/production/population-cap-v1/before/de-che/core/systems/ProductionQueueSystem.cs b/model3d/production/population-cap-v1/integration-snapshot/de-che/core/systems/ProductionQueueSystem.cs
+index c67dc0a..2f84a0e 100644
+--- a/model3d/production/population-cap-v1/before/de-che/core/systems/ProductionQueueSystem.cs
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/core/systems/ProductionQueueSystem.cs
+@@ -13,13 +13,34 @@ public static class ProductionQueueSystem
+ 
+     public static void Advance(WorldSimulation world, List<AlertEvent> alerts, ISet<int> changedBuildings)
+     {
+-        foreach (var building in world.Buildings.Values.ToList())
++        // One authoritative population snapshot per owner, updated immediately
++        // after each birth so simultaneous completions cannot spend one slot twice.
++        var populations = new Dictionary<int,(int Current,int Cap)>();
++        foreach (var original in world.Buildings.Values.ToList())
+         {
++            var building = original;
+             if (building.Status != BuildingStatus.Complete || building.ConstructionQueue.Count == 0)
+                 continue;
+             if (!world.Data.TryGetUnit(building.ConstructionQueue[0].EntityType, out var def))
+                 continue;
+ 
++            if (!populations.TryGetValue(building.PlayerId,out var population))
++            {
++                population = (PopulationSystem.ComputeCurrentPop(world.Units.Values,building.PlayerId),
++                    PopulationSystem.ComputePopCap(world.Buildings.Values,world.Data,building.PlayerId));
++                populations[building.PlayerId] = population;
++            }
++            bool blocked = population.Current >= population.Cap;
++            if (building.ProductionPopulationBlocked != blocked)
++            {
++                building = building with { ProductionPopulationBlocked = blocked };
++                world.Buildings[building.BuildingId] = building;
++                changedBuildings.Add(building.BuildingId);
++            }
++            // Keep paid items and training progress intact. Population waiting
++            // is separate from a blocked exit and must not poll for an exit.
++            if (blocked) continue;
++
+             var queue = building.ConstructionQueue.ToList();
+             var front = queue[0];
+             if (front.TimeRemaining > 0f && !building.ProductionHalted)
+@@ -41,6 +62,7 @@ public static class ProductionQueueSystem
+             if (Clear(world, exit, radius))
+             {
+                 Spawn(world, building, queue, def.UnitType, exit, changedBuildings, alerts);
++                populations[building.PlayerId] = (population.Current+1,population.Cap);
+                 continue;
+             }
+ 
+@@ -55,6 +77,7 @@ public static class ProductionQueueSystem
+             if (TryFindExit(world, exit, radius, out var spot))
+             {
+                 Spawn(world, building, queue, def.UnitType, spot, changedBuildings, alerts);
++                populations[building.PlayerId] = (population.Current+1,population.Cap);
+                 continue;
+             }
+ 
+@@ -149,6 +172,7 @@ public static class ProductionQueueSystem
+             ProductionProgress = queue.Count == 0 ? 0f : building.ProductionProgress,
+             ExitBlockedTicks = inProgress ? 0 : building.ExitBlockedTicks,
+             ProductionHalted = inProgress ? false : building.ProductionHalted,
++            ProductionPopulationBlocked = queue.Count > 0 && building.ProductionPopulationBlocked,
+         };
+         changedBuildings.Add(command.BuildingId);
+         changedStockpiles.Add(command.PlayerId);
+@@ -172,6 +196,7 @@ public static class ProductionQueueSystem
+             ProductionProgress = 0f,
+             ExitBlockedTicks = 0,
+             ProductionHalted = false,
++            ProductionPopulationBlocked = false,
+         };
+         changedBuildings.Add(building.BuildingId);
+     }
+diff --git a/model3d/production/population-cap-v1/before/de-che/data/locale/en.json b/model3d/production/population-cap-v1/integration-snapshot/de-che/data/locale/en.json
+index 7f1c78e..b1161fe 100644
+--- a/model3d/production/population-cap-v1/before/de-che/data/locale/en.json
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/data/locale/en.json
+@@ -152,6 +152,7 @@
+     "hud.builders": "Builders: %d",
+     "hud.status_building": "Under construction",
+     "hud.status_complete": "Complete",
++    "hud.production_population_blocked": "Training paused: population limit reached",
+     "hud.farm_food": "Food: %d / %d",
+     "hud.farm_depleted": "Field depleted",
+ 
+diff --git a/model3d/production/population-cap-v1/before/de-che/data/locale/vi.json b/model3d/production/population-cap-v1/integration-snapshot/de-che/data/locale/vi.json
+index f127954..746019a 100644
+--- a/model3d/production/population-cap-v1/before/de-che/data/locale/vi.json
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/data/locale/vi.json
+@@ -152,6 +152,7 @@
+     "hud.builders": "Dân đang xây: %d",
+     "hud.status_building": "Đang xây",
+     "hud.status_complete": "Hoàn thành",
++    "hud.production_population_blocked": "Đào tạo tạm dừng: đã đầy dân số",
+     "hud.farm_food": "Thức ăn: %d / %d",
+     "hud.farm_depleted": "Ruộng đã cạn thức ăn",
+ 
+diff --git a/model3d/production/population-cap-v1/before/de-che/nodes/SimulationDiffProxy.cs b/model3d/production/population-cap-v1/integration-snapshot/de-che/nodes/SimulationDiffProxy.cs
+index 66f4e6f..cfa102a 100644
+--- a/model3d/production/population-cap-v1/before/de-che/nodes/SimulationDiffProxy.cs
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/nodes/SimulationDiffProxy.cs
+@@ -181,6 +181,7 @@ public partial class SimulationDiffProxy : RefCounted
+             ["food_capacity"] = b.FoodCapacity,
+             ["construction_queue"] = queue,
+             ["production_progress"] = b.ProductionProgress,
++            ["production_population_blocked"] = b.ProductionPopulationBlocked,
+             ["active_research"] = b.ActiveResearchId,
+             ["research_progress"] = b.ResearchTicksTotal <= 0
+                 ? 0f
+diff --git a/model3d/production/population-cap-v1/before/de-che/nodes/WorldRenderer.gd b/model3d/production/population-cap-v1/integration-snapshot/de-che/nodes/WorldRenderer.gd
+index 7d64acc..ed7c39d 100644
+--- a/model3d/production/population-cap-v1/before/de-che/nodes/WorldRenderer.gd
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/nodes/WorldRenderer.gd
+@@ -1258,6 +1258,7 @@ func _apply_building(root: Node3D, building: Dictionary) -> void:
+ 	root.set_meta(&"queue_count", building["construction_queue"].size())
+ 	root.set_meta(&"construction_queue", building["construction_queue"])
+ 	root.set_meta(&"production_progress", float(building.get("production_progress", 0.0)))
++	root.set_meta(&"production_population_blocked", bool(building.get("production_population_blocked", false)))
+ 	root.set_meta(&"active_research", str(building.get("active_research", "")))
+ 	root.set_meta(&"research_progress", float(building.get("research_progress", 0.0)))
+ 	root.set_meta(&"status", str(building["status"]))
+@@ -1402,6 +1403,7 @@ func get_building_info(building_id: int) -> Dictionary:
+ 		"position": root.position,
+ 		"construction_queue": root.get_meta(&"construction_queue") if root.has_meta(&"construction_queue") else [],
+ 		"production_progress": root.get_meta(&"production_progress") if root.has_meta(&"production_progress") else 0.0,
++		"production_population_blocked": bool(root.get_meta(&"production_population_blocked",false)),
+ 		"active_research": root.get_meta(&"active_research") if root.has_meta(&"active_research") else "",
+ 		"research_progress": root.get_meta(&"research_progress") if root.has_meta(&"research_progress") else 0.0,
+ 		"builder_count": root.get_meta(&"builder_count") if root.has_meta(&"builder_count") else 0,
+diff --git a/model3d/production/population-cap-v1/integration-snapshot/de-che/scenes/benchmark/ProductionPopulationCapV1Checks.gd b/model3d/production/population-cap-v1/integration-snapshot/de-che/scenes/benchmark/ProductionPopulationCapV1Checks.gd
+new file mode 100644
+index 0000000..b5497ce
+--- /dev/null
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/scenes/benchmark/ProductionPopulationCapV1Checks.gd
+@@ -0,0 +1,43 @@
++extends Node3D
++var failed := false
++var checks := 0
++@onready var renderer = $WorldRenderer
++func check(ok: bool, message: String) -> void:
++	checks += 1
++	if not ok:
++		failed = true
++		push_error("PRODUCTION_POPULATION_CAP_V1 " + message)
++func ticks(n: int = 3) -> void:
++	for i in n: await SimulationManager.tick_completed
++	await get_tree().process_frame
++func _ready() -> void:
++	get_tree().create_timer(30,true,false,true).timeout.connect(func(): get_tree().quit(2))
++	SimulationManager.initialize_game({"debug_units_per_player":0})
++	var fixture = preload("res://scenes/benchmark/ProductionPopulationCapV1Fixture.cs").new()
++	var a: int = SimulationManager.debug_spawn_building("town_center",1,Vector3.ZERO)
++	var b: int = SimulationManager.debug_spawn_building("town_center",1,Vector3(18,0,0))
++	fixture.fill(SimulationManager)
++	SimulationManager.debug_set_stockpile(1,10000,10000,10000,10000)
++	await ticks()
++	for id in [a,b]:
++		SimulationManager.submit_command("produce_unit",{"player_id":1,"building_id":id,"unit_type":"villager"})
++	await ticks()
++	fixture.finish(SimulationManager)
++	await ticks()
++	var info: Dictionary = renderer.get_building_info(b)
++	check(renderer.unit_ids().size()==20,"two producers cannot exceed population twenty")
++	check(bool(info.get("production_population_blocked",false)),"blocked population flag reaches renderer")
++	check(info.construction_queue.size()==1,"blocked unit remains queued")
++	var panel = preload("res://ui/hud/SelectionPanel.gd").new()
++	add_child(panel)
++	panel.show_building(info)
++	check(panel._detail.text.contains(LocaleService.t("hud.production_population_blocked")),"selection panel explains population waiting")
++	await ticks(12)
++	check(renderer.unit_ids().size()==20,"repeated ticks do not spawn past cap")
++	fixture.free_slot(SimulationManager)
++	await ticks()
++	info = renderer.get_building_info(b)
++	check(info.construction_queue.is_empty(),"queue resumes when a slot becomes free")
++	check(not bool(info.get("production_population_blocked",true)),"waiting flag clears after resume")
++	print("PRODUCTION_POPULATION_CAP_V1_CHECK %s checks=%s" % ["FAIL" if failed else "PASS",checks])
++	get_tree().quit(1 if failed else 0)
+diff --git a/model3d/production/population-cap-v1/integration-snapshot/de-che/scenes/benchmark/ProductionPopulationCapV1Checks.tscn b/model3d/production/population-cap-v1/integration-snapshot/de-che/scenes/benchmark/ProductionPopulationCapV1Checks.tscn
+new file mode 100644
+index 0000000..b56a6fe
+--- /dev/null
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/scenes/benchmark/ProductionPopulationCapV1Checks.tscn
+@@ -0,0 +1,10 @@
++[gd_scene load_steps=3 format=3]
++[ext_resource type="Script" path="res://scenes/benchmark/ProductionPopulationCapV1Checks.gd" id="1"]
++[ext_resource type="Script" path="res://nodes/WorldRenderer.gd" id="2"]
++[node name="ProductionPopulationCapV1Checks" type="Node3D"]
++script = ExtResource("1")
++[node name="WorldRenderer" type="Node3D" parent="."]
++script = ExtResource("2")
++[node name="Camera3D" type="Camera3D" parent="."]
++position = Vector3(0,15,20)
++current = true
+diff --git a/model3d/production/population-cap-v1/integration-snapshot/de-che/scenes/benchmark/ProductionPopulationCapV1Fixture.cs b/model3d/production/population-cap-v1/integration-snapshot/de-che/scenes/benchmark/ProductionPopulationCapV1Fixture.cs
+new file mode 100644
+index 0000000..e75a321
+--- /dev/null
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/scenes/benchmark/ProductionPopulationCapV1Fixture.cs
+@@ -0,0 +1,29 @@
++using DeChe.Core.Models;
++using DeChe.Nodes;
++using Godot;
++using System.Linq;
++
++public partial class ProductionPopulationCapV1Fixture : RefCounted
++{
++    public void fill(SimulationManager manager)
++    {
++        var world=manager.World!;
++        for(int i=0;i<19;i++)world.SpawnUnit(world.Data.CreateUnitState("villager",1,new(80+i,0,80)));
++    }
++    public void finish(SimulationManager manager)
++    {
++        foreach(var building in manager.World!.Buildings.Values.ToArray())
++            if(building.ConstructionQueue.Count>0)
++            {
++                var queue=building.ConstructionQueue.ToList();
++                queue[0]=queue[0] with { TimeRemaining=0 };
++                manager.World.Buildings[building.BuildingId]=building with { ConstructionQueue=queue };
++            }
++    }
++    public void free_slot(SimulationManager manager)
++    {
++        var world=manager.World!;
++        var victim=world.Units.Values.First(u=>u.Position.X>=80);
++        world.Units[victim.UnitId]=victim with { CurrentHp=0,Behavior=UnitBehavior.Dead };
++    }
++}
+diff --git a/model3d/production/population-cap-v1/integration-snapshot/de-che/tests/simulation/ProductionPopulationCapV1Tests.cs b/model3d/production/population-cap-v1/integration-snapshot/de-che/tests/simulation/ProductionPopulationCapV1Tests.cs
+new file mode 100644
+index 0000000..3ce1dd2
+--- /dev/null
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/tests/simulation/ProductionPopulationCapV1Tests.cs
+@@ -0,0 +1,158 @@
++using DeChe.Core.Commands;
++using DeChe.Core.Data;
++using DeChe.Core.Models;
++using DeChe.Core.Simulation;
++using DeChe.Core.Systems;
++using Xunit;
++
++namespace DeChe.Core.Tests;
++
++public class ProductionPopulationCapV1Tests
++{
++    private static WorldSimulation World()
++    {
++        var data=new DataRegistry();
++        string root=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../data"));
++        foreach(var file in Directory.GetFiles(Path.Combine(root,"units"),"*.json"))data.LoadUnit(file,File.ReadAllText(file));
++        foreach(var file in Directory.GetFiles(Path.Combine(root,"buildings"),"*.json"))data.LoadBuilding(file,File.ReadAllText(file));
++        var world=new WorldSimulation(new StraightLinePathService()) { Data=data };
++        world.Stockpiles[1]=new() { PlayerId=1,Food=10000,Wood=10000,Gold=10000 };
++        return world;
++    }
++    private static int Building(WorldSimulation w,string kind,int player=1,float x=0) => w.SpawnBuilding(new()
++    { PlayerId=player,BuildingType=kind,Position=new(x,0,0),CurrentHp=100,MaxHp=100,Status=BuildingStatus.Complete,ExitOffset=new(0,0,5) });
++    private static int Unit(WorldSimulation w,int player=1,float x=100) => w.SpawnUnit(w.Data.CreateUnitState("villager",player,new(x,0,100)));
++    private static void Ready(WorldSimulation w,int building,string kind="villager",float remaining=0) =>
++        w.Buildings[building]=w.Buildings[building] with { ConstructionQueue=[new(kind,remaining,new())] };
++    private static void Advance(WorldSimulation w) => ProductionQueueSystem.Advance(w,[],new HashSet<int>());
++
++    [Fact]
++    public void TwoProducersCompeteForTheSameLastSlotWithoutExceedingCap()
++    {
++        var w=World();
++        int a=Building(w,"town_center",x:0),b=Building(w,"town_center",x:20);
++        for(int i=0;i<19;i++)Unit(w,x:100+i);
++        Ready(w,a);Ready(w,b);
++        Advance(w);
++        Assert.Equal(20,PopulationSystem.ComputeCurrentPop(w.Units.Values,1));
++        Assert.Empty(w.Buildings[a].ConstructionQueue);
++        Assert.Single(w.Buildings[b].ConstructionQueue);
++        Assert.True(w.Buildings[b].ProductionPopulationBlocked);
++        for(int i=0;i<30;i++)Advance(w);
++        Assert.Equal(20,w.Units.Count);
++        Assert.False(w.Buildings[b].ProductionHalted);
++    }
++
++    [Fact]
++    public void QueuesPauseAtCapAndResumeWhenUnitDies()
++    {
++        var w=World();int yard=Building(w,"town_center");
++        for(int i=0;i<10;i++)Unit(w,x:100+i);
++        Ready(w,yard,remaining:1);
++        Advance(w);
++        Assert.True(w.Buildings[yard].ProductionPopulationBlocked);
++        Assert.Equal(1,w.Buildings[yard].ConstructionQueue[0].TimeRemaining);
++        var victim=w.Units.Values.First();
++        w.Units[victim.UnitId]=victim with { CurrentHp=0,Behavior=UnitBehavior.Dead };
++        Advance(w);
++        Assert.False(w.Buildings[yard].ProductionPopulationBlocked);
++        Assert.Equal(.95f,w.Buildings[yard].ConstructionQueue[0].TimeRemaining,3);
++    }
++
++    [Fact]
++    public void HousingDestroyedDuringTrainingFreezesProgressAndNewHousingResumes()
++    {
++        var w=World();int yard=Building(w,"town_center"),house=Building(w,"house",x:20);
++        for(int i=0;i<10;i++)Unit(w,x:100+i);
++        Ready(w,yard,remaining:1);
++        Advance(w);
++        float progress=w.Buildings[yard].ConstructionQueue[0].TimeRemaining;
++        w.Buildings[house]=w.Buildings[house] with { Status=BuildingStatus.Destroyed };
++        w.Stockpiles[1]=w.Stockpiles[1] with { CurrentPopulation=0,PopulationCap=200 };
++        Advance(w);
++        Assert.Equal(progress,w.Buildings[yard].ConstructionQueue[0].TimeRemaining);
++        Assert.True(w.Buildings[yard].ProductionPopulationBlocked);
++        w.Buildings[house]=w.Buildings[house] with { Status=BuildingStatus.Complete };
++        Advance(w);
++        Assert.False(w.Buildings[yard].ProductionPopulationBlocked);
++        Assert.True(w.Buildings[yard].ConstructionQueue[0].TimeRemaining<progress);
++    }
++
++    [Theory]
++    [InlineData(200)]
++    [InlineData(205)]
++    public void ExistingQueuesCannotGrowPopulationAtOrAboveHardLimit(int count)
++    {
++        var w=World();int yard=Building(w,"town_center");
++        for(int i=0;i<45;i++)Building(w,"house",x:20+i*5);
++        for(int i=0;i<count;i++)Unit(w,x:100+i);
++        Ready(w,yard);
++        Advance(w);
++        Assert.Equal(count,w.Units.Count);
++        Assert.Single(w.Buildings[yard].ConstructionQueue);
++    }
++
++    [Fact]
++    public void EnemyPopulationDoesNotConsumeLocalSlots()
++    {
++        var w=World();int a=Building(w,"town_center"),b=Building(w,"town_center",2,20);
++        for(int i=0;i<10;i++)Unit(w,1,100+i);
++        Ready(w,a);Ready(w,b);
++        Advance(w);
++        Assert.Single(w.Buildings[a].ConstructionQueue);
++        Assert.Empty(w.Buildings[b].ConstructionQueue);
++        Assert.Equal(1,PopulationSystem.ComputeCurrentPop(w.Units.Values,2));
++    }
++
++    [Fact]
++    public void BlockedExitCannotBypassPopulationCheckAndResumesAfterSaveLoad()
++    {
++        var w=World();int yard=Building(w,"town_center");
++        for(int i=0;i<10;i++)Unit(w,x:100+i);
++        Ready(w,yard);
++        w.Buildings[yard]=w.Buildings[yard] with { ProductionHalted=true,ExitBlockedTicks=10 };
++        Advance(w);
++        var snapshot=SaveSystem.FromJson(SaveSystem.ToJson(w.Capture(1)));
++        w.Restore(snapshot);
++        Advance(w);
++        Assert.Equal(10,w.Units.Count);
++        Assert.True(w.Buildings[yard].ProductionPopulationBlocked);
++        w.Units.Remove(w.Units.Keys.First());
++        Advance(w);
++        Assert.Equal(10,w.Units.Count);
++        Assert.Empty(w.Buildings[yard].ConstructionQueue);
++        Assert.False(w.Buildings[yard].ProductionPopulationBlocked);
++    }
++
++    [Fact]
++    public void CancellingPausedQueueKeepsRefundRulesAndClearsWaitingFlag()
++    {
++        var w=World();int yard=Building(w,"town_center");
++        for(int i=0;i<10;i++)Unit(w,x:100+i);
++        Ready(w,yard);
++        Advance(w);
++        Assert.True(ProductionQueueSystem.TryCancel(w,new CancelProductionCommand(1,yard,0),new HashSet<int>(),new HashSet<int>(),out _));
++        Assert.Empty(w.Buildings[yard].ConstructionQueue);
++        Assert.False(w.Buildings[yard].ProductionPopulationBlocked);
++    }
++
++    [Fact]
++    public void BothCivilianAndMilitaryQueuesRespectSharedPopulation()
++    {
++        var w=World();int home=Building(w,"town_center"),barracks=Building(w,"barracks",x:20);
++        for(int i=0;i<9;i++)Unit(w,x:100+i);
++        Ready(w,home);Ready(w,barracks,"militiaman");
++        Advance(w);
++        Assert.Equal(10,w.Units.Count);
++        Assert.True(w.Buildings[barracks].ProductionPopulationBlocked);
++    }
++
++    [Fact]
++    public void LastOwnerEntityDisappearingResetsPopulationHud()
++    {
++        var w=World();w.Stockpiles[1]=w.Stockpiles[1] with { CurrentPopulation=10,PopulationCap=20 };
++        PopulationSystem.Sync(w.Units,w.Buildings,w.Stockpiles,w.Data,new HashSet<int>());
++        Assert.Equal(0,w.Stockpiles[1].CurrentPopulation);
++        Assert.Equal(0,w.Stockpiles[1].PopulationCap);
++    }
++}
+diff --git a/model3d/production/population-cap-v1/before/de-che/tests/simulation/SerializationTests.cs b/model3d/production/population-cap-v1/integration-snapshot/de-che/tests/simulation/SerializationTests.cs
+index 7515fdb..c3692f1 100644
+--- a/model3d/production/population-cap-v1/before/de-che/tests/simulation/SerializationTests.cs
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/tests/simulation/SerializationTests.cs
+@@ -55,6 +55,12 @@ public class SerializationTests
+     {
+         var registry = Registry();
+         var world = new WorldSimulation(new StraightLinePathService()) { Data = registry };
++        // Training must have real housing capacity, including after loading.
++        world.SpawnBuilding(new BuildingState
++        {
++            PlayerId = 1, BuildingType = "town_center", Position = new SimVec3(40f,0f,0f),
++            Status = BuildingStatus.Complete, MaxHp = 100, CurrentHp = 100,
++        });
+         int tree = world.SpawnResource(new ResourceNodeState
+         {
+             Type = ResourceType.Wood, Position = new SimVec3(4f, 0f, 0f), Amount = 80, FootprintX = 1f, FootprintZ = 1f,
+diff --git a/model3d/production/population-cap-v1/before/de-che/ui/hud/SelectionPanel.gd b/model3d/production/population-cap-v1/integration-snapshot/de-che/ui/hud/SelectionPanel.gd
+index 5c36117..06c4ba0 100644
+--- a/model3d/production/population-cap-v1/before/de-che/ui/hud/SelectionPanel.gd
++++ b/model3d/production/population-cap-v1/integration-snapshot/de-che/ui/hud/SelectionPanel.gd
+@@ -198,6 +198,8 @@ func show_building(info: Dictionary) -> void:
+ 			_add_line(lines, LocaleService.tf("hud.builders", [builders]))
+ 	elif status == "complete":
+ 		_add_line(lines, LocaleService.t("hud.status_complete"))
++		if bool(info.get("production_population_blocked",false)):
++			_add_line(lines, LocaleService.t("hud.production_population_blocked"))
+ 	else:
+ 		_add_line(lines, status)
+ 	var research := str(info.get("active_research", ""))

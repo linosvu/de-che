@@ -1,0 +1,103 @@
+WorkerThreadPool: 12 threads, 3 max low-priority.
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+.NET: Initializing module...
+Found hostfxr: C:/Program Files/dotnet/host/fxr/10.0.14/hostfxr.dll
+.NET: hostfxr initialized
+.NET: GodotPlugins initialized
+CORE API HASH: 3677103882
+EDITOR API HASH: 1629494564
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://addons/godot_mcp/mcp_runtime_probe.gd remapped: res://addons/godot_mcp/mcp_runtime_probe.gd
+Completed load for: 'res://addons/godot_mcp/mcp_runtime_probe.gd' remapped 'res://addons/godot_mcp/mcp_runtime_probe.gd' at thread -1
+Loading resource: res://autoloads/InputDefaults.gd remapped: res://autoloads/InputDefaults.gd
+Completed load for: 'res://autoloads/InputDefaults.gd' remapped 'res://autoloads/InputDefaults.gd' at thread -1
+Loading resource: res://autoloads/LocaleService.gd remapped: res://autoloads/LocaleService.gd
+Completed load for: 'res://autoloads/LocaleService.gd' remapped 'res://autoloads/LocaleService.gd' at thread -1
+Loading resource: res://autoloads/HubFlow.gd remapped: res://autoloads/HubFlow.gd
+Completed load for: 'res://autoloads/HubFlow.gd' remapped 'res://autoloads/HubFlow.gd' at thread -1
+Loading resource: res://nodes/SimulationManager.cs remapped: res://nodes/SimulationManager.cs
+Completed load for: 'res://nodes/SimulationManager.cs' remapped 'res://nodes/SimulationManager.cs' at thread -1
+Loading resource: res://autoloads/SelectionManager.gd remapped: res://autoloads/SelectionManager.gd
+Completed load for: 'res://autoloads/SelectionManager.gd' remapped 'res://autoloads/SelectionManager.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://scenes/m2/Playground.tscn remapped: res://scenes/m2/Playground.tscn
+Loading resource: res://scenes/m2/Playground.gd remapped: res://scenes/m2/Playground.gd
+Completed load for: 'res://scenes/m2/Playground.gd' remapped 'res://scenes/m2/Playground.gd' at thread -1
+Loading resource: res://nodes/WorldRenderer.gd remapped: res://nodes/WorldRenderer.gd
+Loading resource: res://nodes/UnitRenderBuffer.cs remapped: res://nodes/UnitRenderBuffer.cs
+Completed load for: 'res://nodes/UnitRenderBuffer.cs' remapped 'res://nodes/UnitRenderBuffer.cs' at thread -1
+Loading resource: res://nodes/UnitRenderRegistry.cs remapped: res://nodes/UnitRenderRegistry.cs
+Completed load for: 'res://nodes/UnitRenderRegistry.cs' remapped 'res://nodes/UnitRenderRegistry.cs' at thread -1
+Completed load for: 'res://nodes/WorldRenderer.gd' remapped 'res://nodes/WorldRenderer.gd' at thread -1
+Completed load for: 'res://scenes/m2/Playground.tscn' remapped 'res://scenes/m2/Playground.tscn' at thread -1
+Loading resource: res://data/camera/aoe_classic.tres remapped: res://data/camera/aoe_classic.tres
+Completed load for: 'res://data/camera/aoe_classic.tres' remapped 'res://data/camera/aoe_classic.tres' at thread -1
+Loading resource: res://nodes/SimulationDiffProxy.cs remapped: res://nodes/SimulationDiffProxy.cs
+Completed load for: 'res://nodes/SimulationDiffProxy.cs' remapped 'res://nodes/SimulationDiffProxy.cs' at thread -1
+SELFTEST PASS (0 lỗi)
+Unloading: Disposing tracked instances...
+Unloading: Finished disposing tracked instances.
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+ERROR: 8 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+Leaked instance: FontFile:9223372059369800543 - Reference count: 2
+Leaked instance: StyleBoxFlat:9223372061433398633 - Reference count: 2
+Leaked instance: StyleBoxFlat:9223372061450175850 - Reference count: 2
+Leaked instance: Image:9223372129599227528 - Reference count: 1
+Leaked instance: Image:9223372129616004745 - Reference count: 1
+Leaked instance: Image:9223372130505197246 - Reference count: 1
+Leaked instance: Image:9223372130740078283 - Reference count: 1
+Leaked instance: Image:9223372131025290972 - Reference count: 1
+Leaked instance: ProgressBar:95613355826 - Node path: 
+Leaked instance: Object:95630133043
+Leaked instance: Image:9223372132803675974 - Reference count: 1
+Leaked instance: Image:9223372132820453191 - Reference count: 1
+Leaked instance: ImageTexture:9223372132837230408 - Reference count: 1
+Leaked instance: Image:9223372132854007625 - Reference count: 1
+Leaked instance: Image:9223372132870784842 - Reference count: 1
+Leaked instance: ImageTexture:9223372132887562059 - Reference count: 1
+Leaked instance: Image:9223372132904339276 - Reference count: 1
+Leaked instance: Image:9223372132921116493 - Reference count: 1
+Leaked instance: ImageTexture:9223372132937893710 - Reference count: 1
+Leaked instance: Image:9223372132954670927 - Reference count: 1
+Leaked instance: Image:9223372133021779795 - Reference count: 1
+Leaked instance: ImageTexture:9223372133038557012 - Reference count: 1
+Leaked instance: Image:9223372133055334229 - Reference count: 1
+Leaked instance: Image:9223372133072111446 - Reference count: 1
+Leaked instance: Image:9223372133088888663 - Reference count: 1
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
+Leaked instance: ImageTexture:9223372133105665880 - Reference count: 1
+WARNING: 38 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+Leaked instance: Image:9223372133122443097 - Reference count: 1
+   at: cleanup (core/object/object.cpp:2536)
+Leaked instance: Image:9223372133139220314 - Reference count: 1
+ERROR: Cannot get path of node as it is not in a scene tree.
+   at: get_path (scene/main/node.cpp:2431)
+Leaked instance: ImageTexture:9223372133155997531 - Reference count: 1
+Leaked instance: Image:9223372133172774748 - Reference count: 1
+Leaked instance: Image:9223372135672579997 - Reference count: 1
+Leaked instance: Image:9223372134783387568 - Reference count: 1
+Leaked instance: ImageTexture:9223372135689357284 - Reference count: 1
+Leaked instance: Image:9223372135706134501 - Reference count: 1
+Leaked instance: ImageTexture:9223372155117373776 - Reference count: 1
+Leaked instance: Image:9223372155134150994 - Reference count: 1
+Leaked instance: Image:9223372155100596585 - Reference count: 1
+Leaked instance: Image:9223372154647611768 - Reference count: 1
+Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).
+Orphan StringName: background (static: 0, total: 1)
+Orphan StringName: font_size (static: 0, total: 1)
+Orphan StringName: Font (static: 0, total: 1)
+Orphan StringName: font_outline_color (static: 0, total: 1)
+Orphan StringName: fill (static: 0, total: 1)
+Orphan StringName: font (static: 0, total: 1)
+Orphan StringName: outline_size (static: 0, total: 1)
+Orphan StringName: font_color (static: 0, total: 1)
+StringName: 8 unclaimed string names at exit.

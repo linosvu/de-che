@@ -1,0 +1,35 @@
+{
+  "unit_type": "paladin",
+  "display_name": "Paladin",
+  "age": "imperial",
+  "armor_class": "cavalry",
+  "max_hp": 160,
+  "damage": 14,
+  "armor": 5,
+  "attack_range": 1.0,
+  "speed": 2.7,
+  "cooldown": 2.0,
+  "line_of_sight": 10.0,
+  "damage_bonus": {},
+  "cost": { "food": 60, "wood": 0, "gold": 95, "stone": 0 },
+  "train_time": 30,
+  "population": 1,
+  "carry_capacity": 0,
+  "can_attack": true,
+  "is_gatherer": false,
+  "collision_radius": 0.62,
+  "collision_height": 2.0,
+  "icon": "res://assets/ui/icons/paladin.png",
+  "glb_paths": {
+    "lod0": "res://assets/units/paladin/paladin_lod0.glb",
+    "lod1": "res://assets/units/paladin/paladin_lod1.glb",
+    "lod2": "res://assets/units/paladin/paladin_lod2.glb"
+  },
+  "scene_path": "res://scenes/units/paladin.tscn",
+  "animations": {
+    "anim_idle": { "fps": 24, "loop": true },
+    "anim_walk": { "fps": 24, "loop": true },
+    "anim_attack": { "fps": 24, "loop": false, "impact_frame": 12 },
+    "anim_death": { "fps": 24, "loop": false }
+  }
+}

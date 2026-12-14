@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+FARM_CROWD count=100 lod_counts=[0, 100, 0] p95_frame_ms=8.38 fps_cap=120
+FARM_CROWD count=300 lod_counts=[0, 1, 299] p95_frame_ms=8.37 fps_cap=120
+FARM_CROWD PASS

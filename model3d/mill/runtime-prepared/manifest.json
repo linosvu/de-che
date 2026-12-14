@@ -1,0 +1,66 @@
+{
+  "footprint": [
+    4,
+    4
+  ],
+  "sails": 4,
+  "animated": false,
+  "lods": [
+    {
+      "lod": 0,
+      "file": "mill_lod0.glb",
+      "triangles": 800,
+      "render_vertices": 1544,
+      "bytes": 55380,
+      "size": [
+        3.2062807083129883,
+        2.226924419403076,
+        3.478355646133423
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "mill_lod1.glb",
+      "triangles": 484,
+      "render_vertices": 936,
+      "bytes": 34024,
+      "size": [
+        3.2062807083129883,
+        2.226924419403076,
+        3.478355646133423
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "mill_lod2.glb",
+      "triangles": 320,
+      "render_vertices": 628,
+      "bytes": 23184,
+      "size": [
+        3.2062807083129883,
+        2.2917871475219727,
+        3.478355646133423
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1544,
+      "triangles": 800,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 936,
+      "triangles": 484,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 628,
+      "triangles": 320,
+      "team_mask_preserved": true
+    }
+  ]
+}

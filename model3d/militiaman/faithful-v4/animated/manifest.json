@@ -1,0 +1,110 @@
+{
+  "height": 1.77,
+  "version": "militia-v4-faithful-vat",
+  "clips": {
+    "rest": {
+      "offset": 0,
+      "frames": 1,
+      "duration": 1.0
+    },
+    "idle": {
+      "offset": 1,
+      "frames": 184,
+      "duration": 15.333333333333334
+    },
+    "walk": {
+      "offset": 185,
+      "frames": 48,
+      "duration": 2.3333333333333335
+    },
+    "run": {
+      "offset": 233,
+      "frames": 30,
+      "duration": 1.25
+    },
+    "attack": {
+      "offset": 263,
+      "frames": 48,
+      "duration": 2.0,
+      "impact_frame": 25
+    }
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 1100,
+      "vertices_exported": 1277,
+      "vat_width": 558,
+      "vat_height": 622,
+      "normal_offset": 311,
+      "vat_bytes": 2776608,
+      "bounds_min": [
+        -0.6671345233917236,
+        -0.0035235239192843437,
+        -0.6958380937576294
+      ],
+      "bounds_max": [
+        0.9662743806838989,
+        2.332317590713501,
+        1.2612717151641846
+      ]
+    },
+    {
+      "level": 1,
+      "triangles": 1058,
+      "vertices_exported": 678,
+      "vat_width": 537,
+      "vat_height": 622,
+      "normal_offset": 311,
+      "vat_bytes": 2672112,
+      "bounds_min": [
+        -0.6671345233917236,
+        -0.0035235239192843437,
+        -0.6958380937576294
+      ],
+      "bounds_max": [
+        0.9662743806838989,
+        2.332317590713501,
+        1.2612717151641846
+      ]
+    },
+    {
+      "level": 2,
+      "triangles": 956,
+      "vertices_exported": 613,
+      "vat_width": 486,
+      "vat_height": 622,
+      "normal_offset": 311,
+      "vat_bytes": 2418336,
+      "bounds_min": [
+        -0.6671345233917236,
+        -0.0035235239192843437,
+        -0.6958380937576294
+      ],
+      "bounds_max": [
+        0.9662743806838989,
+        2.332317590713501,
+        1.2612717151641846
+      ]
+    }
+  ],
+  "source": "farmer_v3_chop10s.blend; idle/walk/run retargeted, attack authored",
+  "godot_runtime_verified": true,
+  "export_cleanup": [
+    {
+      "lod": 0,
+      "removed_degenerate_export_triangles": 0,
+      "triangles": 1100
+    },
+    {
+      "lod": 1,
+      "removed_degenerate_export_triangles": 0,
+      "triangles": 1058
+    },
+    {
+      "lod": 2,
+      "removed_degenerate_export_triangles": 0,
+      "triangles": 956
+    }
+  ]
+}

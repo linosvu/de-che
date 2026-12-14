@@ -1,0 +1,585 @@
+diff --git a/model3d/building-navigation/v1/before/de-che/core/models/BuildingState.cs b/model3d/building-navigation/v1/integration-snapshot/de-che/core/models/BuildingState.cs
+index 6190bd2..d0c027f 100644
+--- a/model3d/building-navigation/v1/before/de-che/core/models/BuildingState.cs
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/core/models/BuildingState.cs
+@@ -42,6 +42,15 @@ public record BuildingState
+     [System.Text.Json.Serialization.JsonIgnore]
+     public bool IsDepletedFarm => BuildingType == "farm" && Status == BuildingStatus.Complete && FoodRemaining == 0;
+ 
++    // Land reservation and walking collision are independent. Fields reserve
++    // their plot while alive, but never obstruct movement (including foundations).
++    [System.Text.Json.Serialization.JsonIgnore]
++    public bool OccupiesLand => (Status is BuildingStatus.UnderConstruction or BuildingStatus.Complete)
++        && !IsDepletedFarm;
++
++    [System.Text.Json.Serialization.JsonIgnore]
++    public bool BlocksMovement => OccupiesLand && CurrentHp > 0 && BuildingType != "farm";
++
+     public int? AttackTargetId { get; init; }
+     public float CooldownRemaining { get; init; }
+     public int AttackPauseTicks { get; init; }
+diff --git a/model3d/building-navigation/v1/before/de-che/core/movement/DefaultMovementAlgorithm.cs b/model3d/building-navigation/v1/integration-snapshot/de-che/core/movement/DefaultMovementAlgorithm.cs
+index 51b4812..bb14589 100644
+--- a/model3d/building-navigation/v1/before/de-che/core/movement/DefaultMovementAlgorithm.cs
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/core/movement/DefaultMovementAlgorithm.cs
+@@ -32,6 +32,7 @@ public sealed class DefaultMovementAlgorithm : IMovementAlgorithm
+     private readonly HashSet<int> _settled = new();
+     private readonly PathCache _pathCache = new();
+     private long _navigationRevision = -1;
++    private int _lastTopologyUnitId;
+     private SpatialHashGrid? _stationary;
+     private float _stationaryMaxAgent;
+     private readonly List<int> _stationaryHits = new();
+@@ -74,6 +75,7 @@ public sealed class DefaultMovementAlgorithm : IMovementAlgorithm
+         _settled.Clear();
+         _pathCache.Clear();
+         _navigationRevision = -1;
++        _lastTopologyUnitId = 0;
+     }
+ 
+     public UnitState PrepareSpawn(UnitState template)
+@@ -170,6 +172,7 @@ public sealed class DefaultMovementAlgorithm : IMovementAlgorithm
+                     requests += IssueSingle(states, updates, alerts, restored, unit);
+             }
+         moving.RemoveAll(u => _pendingTokens.ContainsKey(u.UnitId));
++        requests += RefreshChangedRoutes(states, updates, moving);
+         Stage(0);
+         if (moving.Count == 0)
+         {
+@@ -329,7 +332,8 @@ public sealed class DefaultMovementAlgorithm : IMovementAlgorithm
+             path = path.Append(goal).ToArray();
+         }
+         var route = GroupRoute.Build(path, _paths, unit.AgentRadius, profileClearance: false);
+-        _memory[unit.UnitId] = new MoveMemory(move.Destination, goal, route, 0f, unit.AgentRadius, unit.Speed, 0f);
++        _memory[unit.UnitId] = new MoveMemory(move.Destination, goal, route, 0f, unit.AgentRadius, unit.Speed, 0f)
++            { NavigationRevision = _navigationRevision };
+         var travel = move.AttackMove || unit.Behavior == UnitBehavior.AttackMoving
+             ? UnitBehavior.AttackMoving
+             : UnitBehavior.Moving;
+@@ -430,7 +434,8 @@ public sealed class DefaultMovementAlgorithm : IMovementAlgorithm
+                 join = 0f;
+                 waypoints = route.Remaining(join, goal);
+             }
+-            _memory[unit.UnitId] = new MoveMemory(move.Destination, goal, own, lanes[i], band, speed, join);
++            _memory[unit.UnitId] = new MoveMemory(move.Destination, goal, own, lanes[i], band, speed, join)
++                { NavigationRevision = _navigationRevision };
+             var travel = move.AttackMove || unit.Behavior == UnitBehavior.AttackMoving
+                 ? UnitBehavior.AttackMoving
+                 : UnitBehavior.Moving;
+@@ -614,6 +619,8 @@ public sealed class DefaultMovementAlgorithm : IMovementAlgorithm
+     {
+         if (!_memory.TryGetValue(unit.UnitId, out var memory))
+             return new Proposal(unit.UnitId, unit.Position, unit.FacingY, unit.WaypointIndex, false, false);
++        if (memory.NoRoute)
++            return new Proposal(unit.UnitId, unit.Position, unit.FacingY, unit.WaypointIndex, false, false);
+         var route = memory.Route;
+         float s = memory.Progress;
+         // Read cargo every tick: picking up/depositing resources changes gait
+@@ -837,6 +844,49 @@ public sealed class DefaultMovementAlgorithm : IMovementAlgorithm
+         }
+     }
+ 
++    // Rebuild active tactical legs after an obstacle appears/disappears. Retain
++    // each formation slot and strategic TargetPosition; combat owns retargeting.
++    // Round-robin prevents low IDs monopolizing the budget on a busy woodline.
++    private int RefreshChangedRoutes(Dictionary<int, UnitState> states,
++        Dictionary<int, MovementUpdateKind> updates, List<UnitState> moving)
++    {
++        int requests = 0;
++        int budget = Math.Min(16, Math.Max(1, MaxPlansPerTick));
++        foreach (var original in moving.OrderBy(u => u.UnitId <= _lastTopologyUnitId).ThenBy(u => u.UnitId))
++        {
++            if (!_memory.TryGetValue(original.UnitId, out var memory)
++                || memory.NavigationRevision == _navigationRevision) continue;
++            if (_plansUsed >= budget) break;
++            _lastTopologyUnitId = original.UnitId;
++            _plansUsed++;
++            requests++;
++            memory.NavigationRevision = _navigationRevision;
++            var unit = states[original.UnitId];
++            var path = FromStart(unit.Position, _paths.ComputePath(unit.Position, memory.Goal, unit.AgentRadius));
++            // An unreachable destination must not replace the player's order
++            // with a new target or oscillate between opposite sides of a wall.
++            // Freeze instead of following stale vertices back and forth. The
++            // bounded recovery timer can retry, or a new revision can reopen it.
++            if (path is not { Length: > 0 })
++            {
++                memory.NoRoute = true;
++                continue;
++            }
++            var route = GroupRoute.Build(path, _paths, unit.AgentRadius, profileClearance: false);
++            _memory[unit.UnitId] = memory with
++            {
++                Route = route, Lane = 0f, Band = unit.AgentRadius, Progress = 0f,
++                PublishedWaypointStart = -1, NoRoute = false,
++            };
++            Set(states, updates, unit with
++            {
++                Waypoints = route.Remaining(0f, memory.Goal), WaypointIndex = 0,
++                ProgressMark = float.MaxValue,
++            }, MovementUpdateKind.FullState);
++        }
++        return requests;
++    }
++
+     private int Recover(Dictionary<int, UnitState> states, Dictionary<int, MovementUpdateKind> updates, List<AlertEvent> alerts)
+     {
+         int requests = 0;
+@@ -846,7 +896,7 @@ public sealed class DefaultMovementAlgorithm : IMovementAlgorithm
+             if (_pendingTokens.ContainsKey(current.UnitId) || !_memory.TryGetValue(current.UnitId, out var memory))
+                 continue;
+             float remaining = SimVec3.DistanceXZ(current.Position, memory.Goal) + Math.Max(0f, memory.Route.Length - memory.Progress);
+-            if (remaining < current.ProgressMark - ProgressStep)
++            if (!memory.NoRoute && remaining < current.ProgressMark - ProgressStep)
+             {
+                 states[current.UnitId] = current with { ProgressMark = remaining, StuckTicks = 0 };
+                 continue;
+@@ -886,11 +936,10 @@ public sealed class DefaultMovementAlgorithm : IMovementAlgorithm
+                 {
+                     // Tuyến riêng của một unit: đi giữa tuyến. Bộ đếm kẹt giữ nguyên để vẫn bỏ cuộc khi repath vô ích.
+                     var route = GroupRoute.Build(path, _paths, current.AgentRadius);
+-                    _memory[current.UnitId] = memory with { Goal = repathGoal, Route = route, Lane = 0f, Band = current.AgentRadius, Progress = 0f, PublishedWaypointStart = -1 };
++                    _memory[current.UnitId] = memory with { Goal = repathGoal, Route = route, Lane = 0f, Band = current.AgentRadius, Progress = 0f, PublishedWaypointStart = -1, NoRoute = false };
+                     states[current.UnitId] = current with
+                     {
+                         Waypoints = route.Remaining(0f, repathGoal), WaypointIndex = 0, StuckTicks = stuck,
+-                        TargetPosition = repathGoal,
+                         ProgressMark = SimVec3.DistanceXZ(current.Position, repathGoal) + route.Length,
+                     };
+                 }
+@@ -999,5 +1048,7 @@ public sealed class DefaultMovementAlgorithm : IMovementAlgorithm
+         public float Progress { get; set; } = StartProgress;
+         public int Ticks { get; set; }
+         public int PublishedWaypointStart { get; set; } = -1;
++        public long NavigationRevision { get; set; }
++        public bool NoRoute { get; set; }
+     }
+ }
+diff --git a/model3d/building-navigation/v1/before/de-che/core/simulation/WorldSimulation.cs b/model3d/building-navigation/v1/integration-snapshot/de-che/core/simulation/WorldSimulation.cs
+index fc98b3d..d3190d2 100644
+--- a/model3d/building-navigation/v1/before/de-che/core/simulation/WorldSimulation.cs
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/core/simulation/WorldSimulation.cs
+@@ -192,7 +192,7 @@ public class WorldSimulation
+ 
+     private void BlockBuilding(BuildingState building)
+     {
+-        if (building.Status != BuildingStatus.Destroyed && !building.IsDepletedFarm && building.CurrentHp > 0
++        if (building.BlocksMovement
+             && Data.TryGetBuilding(building.BuildingType, out var def))
+             WalkGrid?.SetEntityBlocked(building.BuildingId, building.Position,
+                 def.FootprintX * 0.5f - (building.BuildingType == "stone_wall" ? .001f : 0), def.FootprintZ * 0.5f - (building.BuildingType == "stone_wall" ? .001f : 0));
+diff --git a/model3d/building-navigation/v1/before/de-che/core/systems/CombatSystem.cs b/model3d/building-navigation/v1/integration-snapshot/de-che/core/systems/CombatSystem.cs
+index b331daa..0c0e461 100644
+--- a/model3d/building-navigation/v1/before/de-che/core/systems/CombatSystem.cs
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/core/systems/CombatSystem.cs
+@@ -351,6 +351,9 @@ public static class CombatSystem
+         if (hp <= 0 && building.Status == BuildingStatus.UnderConstruction)
+         {
+             world.Buildings[building.BuildingId] = building with { CurrentHp = 0 };
++            // Release walking collision in the damage tick; cleanup/refund and
++            // removal of the foundation still belong to ConstructionSystem.
++            world.WalkGrid?.ClearEntity(building.BuildingId);
+             changedBuildings.Add(building.BuildingId);
+         }
+         else if (hp <= 0)
+diff --git a/model3d/building-navigation/v1/before/de-che/core/systems/ConstructionSystem.cs b/model3d/building-navigation/v1/integration-snapshot/de-che/core/systems/ConstructionSystem.cs
+index 7b4d550..0048ea0 100644
+--- a/model3d/building-navigation/v1/before/de-che/core/systems/ConstructionSystem.cs
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/core/systems/ConstructionSystem.cs
+@@ -93,8 +93,11 @@ public static class ConstructionSystem
+                 buildings[buildingId] = done;
+                 changedBuildings.Add(buildingId);
+                 finished.Add(buildingId);
+-                walkGrid?.SetEntityBlocked(done.BuildingId, done.Position,
+-                    def.FootprintX * 0.5f - (done.BuildingType == "stone_wall" ? .001f : 0), def.FootprintZ * 0.5f - (done.BuildingType == "stone_wall" ? .001f : 0));
++                if (done.BlocksMovement)
++                    walkGrid?.SetEntityBlocked(done.BuildingId, done.Position,
++                        def.FootprintX * 0.5f - (done.BuildingType == "stone_wall" ? .001f : 0), def.FootprintZ * 0.5f - (done.BuildingType == "stone_wall" ? .001f : 0));
++                else
++                    walkGrid?.ClearEntity(done.BuildingId);
+                 foreach (var unit in units.Values.Where(u => u.ConstructionBuildingId == buildingId).ToList())
+                     Release(units, buildings, changedUnits, followUp, unit);
+             }
+diff --git a/model3d/building-navigation/v1/before/de-che/core/systems/PlacementSystem.cs b/model3d/building-navigation/v1/integration-snapshot/de-che/core/systems/PlacementSystem.cs
+index 601592f..1c93663 100644
+--- a/model3d/building-navigation/v1/before/de-che/core/systems/PlacementSystem.cs
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/core/systems/PlacementSystem.cs
+@@ -3,7 +3,8 @@ using DeChe.Core.Simulation;
+ 
+ namespace DeChe.Core.Systems;
+ 
+-// Vị trí đặt nhà: đất bằng (bản đồ hiện tại không có dốc) và không chồng unit, nhà hoặc mỏ.
++// Land reservations are independent of walking obstacles: active fields are
++// traversable but cannot be built over. Depleted fields may be replaced.
+ public static class PlacementSystem
+ {
+     public static bool IsValid(WorldSimulation world, SimVec3 position, string buildingType, int playerId)
+@@ -38,7 +39,7 @@ public static class PlacementSystem
+ 
+         foreach (var building in world.Buildings.Values)
+         {
+-            if (building.Status == BuildingStatus.Destroyed || building.IsDepletedFarm)
++            if (!building.OccupiesLand)
+                 continue;
+             if (!world.Data.TryGetBuilding(building.BuildingType, out var other))
+                 continue;
+diff --git a/model3d/building-navigation/v1/before/de-che/nodes/SimulationDiffProxy.cs b/model3d/building-navigation/v1/integration-snapshot/de-che/nodes/SimulationDiffProxy.cs
+index 7db4369..66f4e6f 100644
+--- a/model3d/building-navigation/v1/before/de-che/nodes/SimulationDiffProxy.cs
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/nodes/SimulationDiffProxy.cs
+@@ -176,6 +176,7 @@ public partial class SimulationDiffProxy : RefCounted
+             ["current_hp"] = b.CurrentHp,
+             ["max_hp"] = b.MaxHp,
+             ["status"] = Snake(b.Status),
++            ["blocks_movement"] = b.BlocksMovement,
+             ["food_remaining"] = b.FoodRemaining ?? 0,
+             ["food_capacity"] = b.FoodCapacity,
+             ["construction_queue"] = queue,
+diff --git a/model3d/building-navigation/v1/before/de-che/nodes/WorldRenderer.gd b/model3d/building-navigation/v1/integration-snapshot/de-che/nodes/WorldRenderer.gd
+index 9e8d7b7..17b7bca 100644
+--- a/model3d/building-navigation/v1/before/de-che/nodes/WorldRenderer.gd
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/nodes/WorldRenderer.gd
+@@ -1191,10 +1191,12 @@ func _apply_building(root: Node3D, building: Dictionary) -> void:
+ 	var food_remaining := int(building.get("food_remaining",food_capacity))
+ 	var food_ratio := clampf(float(food_remaining)/maxi(food_capacity,1),0.0,1.0)
+ 	mesh.visible = food_capacity <= 0 or food_remaining > 0 or constructing
+-	var depleted_farm := str(building["building_type"]) == "farm" and not constructing and food_capacity > 0 and food_remaining <= 0
+ 	var nav_shape: CollisionShape3D = root.get_node("NavBody").get_child(0)
+-	if nav_shape.disabled != depleted_farm:
+-		nav_shape.set_deferred("disabled",depleted_farm)
++	# Keep the physics/query obstacle consistent with the authoritative walk grid.
++	# Fields reserve building space but are traversable in every build stage.
++	var blocks_movement := bool(building.get("blocks_movement",str(building["building_type"]) != "farm" and str(building["status"]) in ["under_construction","complete"] and int(building["current_hp"]) > 0))
++	if nav_shape.disabled == blocks_movement:
++		nav_shape.set_deferred("disabled",not blocks_movement)
+ 	var damaged: bool = not constructing and int(building["current_hp"]) < int(building["max_hp"])
+ 	if str(building["building_type"])=="stone_wall" and use_static_visuals:
+ 		root.rotation.y=0
+diff --git a/model3d/building-navigation/v1/integration-snapshot/de-che/scenes/benchmark/BuildingNavigationV1Checks.gd b/model3d/building-navigation/v1/integration-snapshot/de-che/scenes/benchmark/BuildingNavigationV1Checks.gd
+new file mode 100644
+index 0000000..40d02b0
+--- /dev/null
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/scenes/benchmark/BuildingNavigationV1Checks.gd
+@@ -0,0 +1,42 @@
++extends Node3D
++var failed := false
++var checks := 0
++@onready var renderer = $WorldRenderer
++func check(ok: bool, message: String) -> void:
++	checks += 1
++	if not ok:
++		failed = true
++		push_error("BUILDING_NAVIGATION_V1 " + message)
++func ticks() -> void:
++	for i in 3:
++		await SimulationManager.tick_completed
++	await get_tree().physics_frame
++	await get_tree().physics_frame
++func solid(id: int) -> bool:
++	return not renderer._buildings[id].get_node("NavBody").get_child(0).disabled
++func _ready() -> void:
++	get_tree().create_timer(30, true, false, true).timeout.connect(func(): get_tree().quit(2))
++	SimulationManager.initialize_game({"debug_units_per_player": 0})
++	var fixture = preload("res://scenes/benchmark/BuildingNavigationV1Fixture.cs").new()
++	fixture.configure(SimulationManager)
++	# Exercise both real simulation diffs and the deferred physics shape update.
++	var farm: int = SimulationManager.debug_spawn_building("farm", 1, Vector3(0,0,0))
++	var house: int = SimulationManager.debug_spawn_building("house", 1, Vector3(10,0,0))
++	var farm_site: int = fixture.site(SimulationManager, "farm", Vector3(0,0,10))
++	var house_site: int = fixture.site(SimulationManager, "house", Vector3(10,0,10))
++	await ticks()
++	check(not solid(farm), "completed field has no solid body")
++	check(not solid(farm_site), "field foundation has no solid body")
++	check(solid(house), "completed house remains solid")
++	check(solid(house_site), "waiting house foundation remains solid")
++	check(fixture.walkable(SimulationManager, Vector3.ZERO), "field is open in core walk grid")
++	check(not fixture.walkable(SimulationManager, Vector3(10,0,0)), "house is blocked in core walk grid")
++	SimulationManager.debug_set_building_hp(house, 10)
++	await ticks()
++	check(solid(house), "damaged house keeps its full obstacle")
++	SimulationManager.debug_set_building_hp(house_site, 0)
++	await ticks()
++	check(not renderer._buildings.has(house_site), "dead foundation is removed")
++	check(fixture.walkable(SimulationManager, Vector3(10,0,10)), "removed foundation opens walking space")
++	print("BUILDING_NAVIGATION_V1_CHECK %s checks=%s" % ["FAIL" if failed else "PASS", checks])
++	get_tree().quit(1 if failed else 0)
+diff --git a/model3d/building-navigation/v1/integration-snapshot/de-che/scenes/benchmark/BuildingNavigationV1Checks.tscn b/model3d/building-navigation/v1/integration-snapshot/de-che/scenes/benchmark/BuildingNavigationV1Checks.tscn
+new file mode 100644
+index 0000000..b5019e9
+--- /dev/null
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/scenes/benchmark/BuildingNavigationV1Checks.tscn
+@@ -0,0 +1,14 @@
++[gd_scene load_steps=3 format=3]
++
++[ext_resource type="Script" path="res://scenes/benchmark/BuildingNavigationV1Checks.gd" id="1"]
++[ext_resource type="Script" path="res://nodes/WorldRenderer.gd" id="2"]
++
++[node name="BuildingNavigationV1Checks" type="Node3D"]
++script = ExtResource("1")
++
++[node name="WorldRenderer" type="Node3D" parent="."]
++script = ExtResource("2")
++
++[node name="Camera3D" type="Camera3D" parent="."]
++current = true
++position = Vector3(20, 20, 30)
+diff --git a/model3d/building-navigation/v1/integration-snapshot/de-che/scenes/benchmark/BuildingNavigationV1Fixture.cs b/model3d/building-navigation/v1/integration-snapshot/de-che/scenes/benchmark/BuildingNavigationV1Fixture.cs
+new file mode 100644
+index 0000000..4cea44c
+--- /dev/null
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/scenes/benchmark/BuildingNavigationV1Fixture.cs
+@@ -0,0 +1,31 @@
++using DeChe.Core.Models;
++using DeChe.Nodes;
++using DeChe.Core.Systems;
++using DeChe.Core.Movement;
++using Godot;
++
++public partial class BuildingNavigationV1Fixture : RefCounted
++{
++    public void configure(SimulationManager manager)
++    {
++        var world = manager.World!;
++        var grid = WalkabilityGrid.OpenFlat(32);
++        world.WalkGrid = grid;
++        world.Paths = new GridBackedPathService(new StraightLinePathService(), grid);
++        world.ReplaceMovement(new DefaultMovementAlgorithm(world.Paths) { MaxPlansPerTick = 2 });
++    }
++
++    public int site(SimulationManager manager, string kind, Vector3 position)
++    {
++        var world = manager.World!;
++        var def = world.Data.Buildings[kind];
++        return world.SpawnBuilding(new BuildingState
++        {
++            PlayerId = 1, BuildingType = kind, Position = new(position.X, position.Y, position.Z),
++            Status = BuildingStatus.UnderConstruction, CurrentHp = 1, MaxHp = def.MaxHp,
++        });
++    }
++
++    public bool walkable(SimulationManager manager, Vector3 position) =>
++        manager.World!.WalkGrid?.IsWalkable(new(position.X, position.Y, position.Z)) ?? false;
++}
+diff --git a/model3d/building-navigation/v1/integration-snapshot/de-che/tests/simulation/BuildingNavigationV1Tests.cs b/model3d/building-navigation/v1/integration-snapshot/de-che/tests/simulation/BuildingNavigationV1Tests.cs
+new file mode 100644
+index 0000000..c9e15b9
+--- /dev/null
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/tests/simulation/BuildingNavigationV1Tests.cs
+@@ -0,0 +1,193 @@
++using DeChe.Core.Commands;
++using DeChe.Core.Data;
++using DeChe.Core.Models;
++using DeChe.Core.Movement;
++using DeChe.Core.Simulation;
++using DeChe.Core.Systems;
++using Xunit;
++
++namespace DeChe.Core.Tests;
++
++public class BuildingNavigationV1Tests
++{
++    private static WorldSimulation World()
++    {
++        var data = new DataRegistry();
++        string root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../data"));
++        foreach (var file in Directory.GetFiles(Path.Combine(root, "units"), "*.json")) data.LoadUnit(file, File.ReadAllText(file));
++        foreach (var file in Directory.GetFiles(Path.Combine(root, "buildings"), "*.json")) data.LoadBuilding(file, File.ReadAllText(file));
++        var grid = WalkabilityGrid.OpenFlat(24);
++        return new WorldSimulation(new GridBackedPathService(new StraightLinePathService(), grid)) { Data = data, WalkGrid = grid };
++    }
++
++    private static BuildingState Building(string kind, BuildingStatus status = BuildingStatus.Complete) => new()
++    {
++        PlayerId = 1, BuildingType = kind, Position = SimVec3.Zero,
++        CurrentHp = 100, MaxHp = 100, Status = status,
++    };
++
++    [Theory]
++    [InlineData("house", BuildingStatus.UnderConstruction, true)]
++    [InlineData("house", BuildingStatus.Complete, true)]
++    [InlineData("stone_wall", BuildingStatus.UnderConstruction, true)]
++    [InlineData("stone_wall", BuildingStatus.Complete, true)]
++    [InlineData("farm", BuildingStatus.UnderConstruction, false)]
++    [InlineData("farm", BuildingStatus.Complete, false)]
++    [InlineData("house", BuildingStatus.Placing, false)]
++    [InlineData("house", BuildingStatus.Destroyed, false)]
++    public void WalkingAndLandReservationHaveSeparatePolicies(string kind, BuildingStatus status, bool blocked)
++    {
++        var world = World();
++        int id = world.SpawnBuilding(Building(kind, status));
++        Assert.Equal(!blocked, world.WalkGrid!.IsWalkable(SimVec3.Zero));
++        bool reserves = status is BuildingStatus.UnderConstruction or BuildingStatus.Complete;
++        Assert.Equal(!reserves, PlacementSystem.IsValid(world, SimVec3.Zero, "house", 1));
++        var saved = SaveSystem.FromJson(SaveSystem.ToJson(world.Capture(1)));
++        world.Restore(saved);
++        Assert.Equal(!blocked, world.WalkGrid.IsWalkable(SimVec3.Zero));
++        Assert.Equal(blocked, world.Buildings[id].BlocksMovement);
++    }
++
++    [Fact]
++    public void FarmCompletionDoesNotReintroduceWalkingObstacle()
++    {
++        var world = World();
++        int farm = world.SpawnBuilding(Building("farm", BuildingStatus.UnderConstruction) with { CurrentHp = 99, BuildCredit = 98 });
++        int worker = world.SpawnUnit(world.Data.CreateUnitState("villager", 1, new SimVec3(-2.5f, 0, 0)));
++        world.Units[worker] = world.Units[worker] with { ConstructionBuildingId = farm, Behavior = UnitBehavior.Building };
++        var ticks = new TickSystem(world);
++        for (int i = 0; i < 20; i++) ticks.TryAdvance(TickSystem.BaseTickSeconds, out _);
++        Assert.Equal(BuildingStatus.Complete, world.Buildings[farm].Status);
++        Assert.True(world.WalkGrid!.IsWalkable(SimVec3.Zero));
++        Assert.False(PlacementSystem.IsValid(world, SimVec3.Zero, "house", 1));
++    }
++
++    [Fact]
++    public void SoldierWalksAcrossAnActiveFarm()
++    {
++        var world = World();
++        world.SpawnBuilding(Building("farm"));
++        int unit = world.SpawnUnit(world.Data.CreateUnitState("militiaman", 1, new SimVec3(-8, 0, 0)));
++        var ticks = new TickSystem(world);
++        ticks.Enqueue(new MoveCommand(1, [unit], new SimVec3(8, 0, 0)));
++        bool crossed = false;
++        for (int i = 0; i < 240; i++)
++        {
++            ticks.TryAdvance(TickSystem.BaseTickSeconds, out _);
++            var p = world.Units[unit].Position;
++            crossed |= Math.Abs(p.X) < 1 && Math.Abs(p.Z) < 1;
++        }
++        Assert.True(crossed);
++        Assert.True(world.Units[unit].Position.X > 7);
++    }
++
++    [Fact]
++    public void LethalHitOnFoundationReleasesWalkingSpaceInSameTick()
++    {
++        var world = World();
++        int site = world.SpawnBuilding(Building("house", BuildingStatus.UnderConstruction) with { CurrentHp = 1 });
++        int enemy = world.SpawnUnit(world.Data.CreateUnitState("militiaman", 2, new SimVec3(-2.75f, 0, 0)));
++        world.Units[enemy] = world.Units[enemy] with { AttackTargetId = site, AttackOrdered = true, Damage = 1000 };
++        var ticks = new TickSystem(world);
++        ticks.TryAdvance(TickSystem.BaseTickSeconds, out _);
++        Assert.Equal(0, world.Buildings[site].CurrentHp);
++        Assert.True(world.WalkGrid!.IsWalkable(SimVec3.Zero));
++        ticks.TryAdvance(TickSystem.BaseTickSeconds, out _);
++        Assert.False(world.Buildings.ContainsKey(site));
++    }
++
++    private static MovementTickResult Step(DefaultMovementAlgorithm movement, Dictionary<int, UnitState> units,
++        params MovementDirective[] directives)
++    {
++        var result = movement.Advance(new(units.Values.ToArray(), directives));
++        foreach (var update in result.Updates) units[update.State.UnitId] = update.State;
++        return result;
++    }
++
++    private static UnitState Walker(int id = 1) => new()
++    {
++        UnitId = id, PlayerId = 2, Position = new SimVec3(-10, 0, 0),
++        TargetPosition = new SimVec3(-10, 0, 0), Speed = 4, AgentRadius = .4f,
++        CurrentHp = 100, MaxHp = 100,
++    };
++
++    [Fact]
++    public void NewObstacleReplansImmediatelyWithoutLosingDestination()
++    {
++        var grid = WalkabilityGrid.OpenFlat(24);
++        var movement = new DefaultMovementAlgorithm(new GridBackedPathService(new StraightLinePathService(), grid));
++        var units = new Dictionary<int, UnitState> { [1] = Walker() };
++        var goal = new SimVec3(10, 0, 0);
++        Step(movement, units, new MoveUnits([1], goal));
++        var assignedGoal = units[1].TargetPosition;
++        grid.SetEntityBlocked(99, SimVec3.Zero, 1, 4);
++        var changed = Step(movement, units);
++        Assert.True(changed.PathRequests > 0);
++        Assert.Equal(assignedGoal, units[1].TargetPosition);
++        Assert.Contains(units[1].Waypoints, p => Math.Abs(p.Z) > 4);
++        for (int i = 0; i < 300; i++)
++        {
++            Step(movement, units);
++            Assert.True(grid.IsWalkable(units[1].Position));
++        }
++        Assert.True(units[1].Position.X > 9);
++    }
++
++    [Fact]
++    public void OpeningWallResumesAnActiveBlockedOrder()
++    {
++        var grid = WalkabilityGrid.OpenFlat(24);
++        var movement = new DefaultMovementAlgorithm(new GridBackedPathService(new StraightLinePathService(), grid));
++        var units = new Dictionary<int, UnitState> { [1] = Walker() };
++        var goal = new SimVec3(10, 0, 0);
++        Step(movement, units, new MoveUnits([1], goal));
++        grid.SetEntityBlocked(99, SimVec3.Zero, 1, 24);
++        for (int i = 0; i < 15; i++) Step(movement, units);
++        grid.ClearEntity(99);
++        Assert.True(Step(movement, units).PathRequests > 0);
++        for (int i = 0; i < 260; i++) Step(movement, units);
++        Assert.True(units[1].Position.X > 9);
++    }
++
++    [Fact]
++    public void FullySealedRouteEventuallyStopsWithOneAlert()
++    {
++        var grid = WalkabilityGrid.OpenFlat(24);
++        var movement = new DefaultMovementAlgorithm(new GridBackedPathService(new StraightLinePathService(), grid));
++        var units = new Dictionary<int, UnitState> { [1] = Walker() };
++        Step(movement, units, new MoveUnits([1], new SimVec3(10, 0, 0)));
++        grid.SetEntityBlocked(99, SimVec3.Zero, 1, 24);
++        int alerts = 0;
++        for (int i = 0; i < 300; i++)
++        {
++            alerts += Step(movement, units).Alerts.Count(a => a.Type == AlertEventType.PathBlocked);
++            Assert.True(units[1].Position.X < 0);
++            Assert.True(grid.IsWalkable(units[1].Position));
++        }
++        Assert.True(units[1].Behavior == UnitBehavior.Idle,
++            $"Position={units[1].Position}, stuck={units[1].StuckTicks}, mark={units[1].ProgressMark}, alerts={alerts}");
++        Assert.Equal(1, alerts);
++    }
++
++    [Fact]
++    public void TopologyReplanningHonorsPerTickBudgetAndRetainsStrategicGoal()
++    {
++        var grid = WalkabilityGrid.OpenFlat(24);
++        var movement = new DefaultMovementAlgorithm(new GridBackedPathService(new StraightLinePathService(), grid)) { MaxPlansPerTick = 2 };
++        var strategic = new SimVec3(20, 0, 20);
++        var units = Enumerable.Range(1, 6).ToDictionary(id => id, id => Walker(id) with
++        { Position = new SimVec3(-10, 0, id * 1.5f - 5), TargetPosition = strategic, Behavior = UnitBehavior.AttackMoving });
++        Step(movement, units, new MoveUnits(units.Keys.ToArray(), new SimVec3(10, 0, 0), KeepGoal: true, AttackMove: true));
++        for (int i = 0; i < 10; i++) Step(movement, units);
++        grid.SetEntityBlocked(99, SimVec3.Zero, 1, 4);
++        int requests = 0;
++        for (int i = 0; i < 6; i++)
++        {
++            var result = Step(movement, units);
++            Assert.InRange(result.PathRequests, 0, 2);
++            requests += result.PathRequests;
++        }
++        Assert.Equal(6, requests);
++        Assert.All(units.Values, u => Assert.Equal(strategic, u.TargetPosition));
++    }
++}
+diff --git a/model3d/building-navigation/v1/before/de-che/tests/simulation/FarmConstructionTests.cs b/model3d/building-navigation/v1/integration-snapshot/de-che/tests/simulation/FarmConstructionTests.cs
+index 9f81e25..90512dc 100644
+--- a/model3d/building-navigation/v1/before/de-che/tests/simulation/FarmConstructionTests.cs
++++ b/model3d/building-navigation/v1/integration-snapshot/de-che/tests/simulation/FarmConstructionTests.cs
+@@ -18,7 +18,8 @@ public class FarmConstructionTests
+         var world = World();
+         int farm = Plot(world, food: 1);
+         int worker = Worker(world, 3.6f, 0);
+-        Assert.False(world.WalkGrid!.IsWalkable(SimVec3.Zero));
++        Assert.True(world.WalkGrid!.IsWalkable(SimVec3.Zero));
++        Assert.False(PlacementSystem.IsValid(world, SimVec3.Zero, "house", 1));
+         world.ProcessTick([new GatherCommand(1, [worker], 0, farm)], 1);
+         Assert.Equal(0, world.Buildings[farm].FoodRemaining);
+         Assert.True(world.WalkGrid.IsWalkable(SimVec3.Zero));
+@@ -31,7 +32,8 @@ public class FarmConstructionTests
+         Assert.Contains(farm, diff.RemovedBuildingIds);
+         var next = Assert.Single(world.Buildings.Values);
+         Assert.Equal(replacement, next.BuildingType);
+-        Assert.False(world.WalkGrid.IsWalkable(SimVec3.Zero));
++        Assert.Equal(replacement == "farm", world.WalkGrid.IsWalkable(SimVec3.Zero));
++        Assert.False(PlacementSystem.IsValid(world, SimVec3.Zero, "house", 1));
+         if (replacement == "farm") Assert.Equal(250, next.FoodRemaining);
+         // Removing the new foundation must not leave an old invisible blocker.
+         world.Buildings[next.BuildingId] = next with { CurrentHp = 0 };

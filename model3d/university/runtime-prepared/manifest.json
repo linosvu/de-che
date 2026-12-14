@@ -1,0 +1,65 @@
+{
+  "footprint": [
+    6,
+    6
+  ],
+  "godot_runtime_verified": false,
+  "lods": [
+    {
+      "lod": 0,
+      "file": "university_lod0.glb",
+      "triangles": 662,
+      "render_vertices": 1312,
+      "bytes": 47144,
+      "size": [
+        5.760000228881836,
+        5.005000114440918,
+        4.954999923706055
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "university_lod1.glb",
+      "triangles": 582,
+      "render_vertices": 1156,
+      "bytes": 41672,
+      "size": [
+        5.760000228881836,
+        5.005000114440918,
+        4.954999923706055
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "university_lod2.glb",
+      "triangles": 426,
+      "render_vertices": 844,
+      "bytes": 30748,
+      "size": [
+        5.760000228881836,
+        5.005000114440918,
+        4.954999923706055
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1312,
+      "triangles": 662,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 1156,
+      "triangles": 582,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 844,
+      "triangles": 426,
+      "team_mask_preserved": true
+    }
+  ]
+}

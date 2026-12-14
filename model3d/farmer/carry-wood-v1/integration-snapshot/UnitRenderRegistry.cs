@@ -1,0 +1,171 @@
+using System;
+using System.Collections.Generic;
+using DeChe.Core.Models;
+using Godot;
+using GDict = Godot.Collections.Dictionary;
+
+namespace DeChe.Nodes;
+
+// One managed-to-managed transfer per tick; no per-unit GDScript/native calls.
+#pragma warning disable IDE1006
+public partial class UnitRenderRegistry : RefCounted
+{
+    private readonly record struct Slot(UnitRenderBuffer Buffer, int Index, Vector3 Scale);
+    private readonly Dictionary<int, Slot> _slots = new();
+    private readonly Dictionary<int, UnitState> _units = new();
+    private readonly Dictionary<int, GDict> _info = new();
+    private readonly Dictionary<int, List<Vector2>> _minimapLines = new();
+    private readonly Dictionary<int, HashSet<Vector2I>> _minimapPixels = new();
+    private readonly Dictionary<int, float> _chopStarts = new();
+    private readonly Dictionary<int, float> _attackStarts = new();
+    private readonly Dictionary<int, float> _carryStarts = new();
+    private float _visualTime;
+    public int[] rebatch_ids { get; private set; } = Array.Empty<int>();
+
+    public void clear()
+    {
+        _slots.Clear(); _units.Clear(); _info.Clear(); _minimapLines.Clear(); _minimapPixels.Clear();
+        _chopStarts.Clear(); _visualTime = 0;
+        _attackStarts.Clear();
+        _carryStarts.Clear();
+        rebatch_ids = Array.Empty<int>();
+    }
+
+    public void register_slot(int id, UnitRenderBuffer buffer, int index, Vector3 scale)
+    {
+        _slots[id] = new Slot(buffer, index, scale);
+        if (_units.TryGetValue(id, out var state)) SetVisual(state);
+    }
+    public void move_slot(int id, int index)
+    {
+        if (_slots.TryGetValue(id, out var slot)) _slots[id] = slot with { Index = index };
+    }
+    public void remove_slot(int id) => _slots.Remove(id);
+    public void forget_unit(int id) { _slots.Remove(id); _units.Remove(id); _info.Remove(id); _chopStarts.Remove(id); _attackStarts.Remove(id); _carryStarts.Remove(id); }
+
+    public GDict unit_info(int id)
+    {
+        if (!_info.TryGetValue(id, out var result))
+        {
+            if (!_units.TryGetValue(id, out var state)) return new GDict();
+            result = SimulationDiffProxy.UnitToDict(state);
+            _info[id] = result;
+        }
+        // Motion-only diffs do not replace metadata. Materialize the latest
+        // authoritative pose on demand without allocating a UnitState per motion.
+        if (_slots.TryGetValue(id, out var slot))
+        {
+            result["position"] = slot.Buffer.sample_position(slot.Index, 1f);
+            result["facing_y"] = slot.Buffer.sample_facing(slot.Index);
+        }
+        return result;
+    }
+
+    public void apply_diff(SimulationDiffProxy proxy, float visualTime = 0f)
+    {
+        _visualTime = visualTime;
+        var source = proxy.SourceDiff;
+        if (source is null) return;
+        List<int>? rebatch = null;
+        foreach (var state in source.UpdatedUnits)
+        {
+            if (_units.TryGetValue(state.UnitId, out var old)
+                && (old.UnitType != state.UnitType || old.PlayerId != state.PlayerId))
+                (rebatch ??= new List<int>()).Add(state.UnitId);
+            _units[state.UnitId] = state;
+            _info.Remove(state.UnitId);
+            SetVisual(state);
+            Stage(state.UnitId, state.Position, state.FacingY);
+        }
+        foreach (var motion in source.MovedUnits) Stage(motion.UnitId, motion.Position, motion.FacingY);
+        rebatch_ids = rebatch?.ToArray() ?? Array.Empty<int>();
+    }
+
+    private void Stage(int id, SimVec3 position, float facing)
+    {
+        if (_slots.TryGetValue(id, out var slot))
+            slot.Buffer.set_target(slot.Index, SimulationDiffProxy.ToVector3(position), facing, slot.Scale, false);
+    }
+
+    private void SetVisual(UnitState state)
+    {
+        bool chopping = state.Behavior == UnitBehavior.Gathering && state.GatherType == ResourceType.Wood;
+        if (chopping) _chopStarts.TryAdd(state.UnitId, _visualTime);
+        else _chopStarts.Remove(state.UnitId);
+        bool militiaAttack = state.UnitType == "militiaman" && state.Behavior == UnitBehavior.Attacking;
+        if (militiaAttack) _attackStarts.TryAdd(state.UnitId, _visualTime);
+        else _attackStarts.Remove(state.UnitId);
+        bool carryingWood = state.UnitType == "villager" && state.CarriedAmount > 0
+            && state.CarriedResourceType == ResourceType.Wood && state.CurrentHp > 0
+            && state.ConstructionBuildingId is null
+            && state.Behavior is not (UnitBehavior.Dead or UnitBehavior.Gathering or UnitBehavior.Building or UnitBehavior.Attacking);
+        if (carryingWood) _carryStarts.TryAdd(state.UnitId, _visualTime);
+        else _carryStarts.Remove(state.UnitId);
+        if (!_slots.TryGetValue(state.UnitId, out var slot)) return;
+        int activity = state.Behavior switch
+        {
+            UnitBehavior.Gathering => 1,
+            UnitBehavior.Building => 2,
+            UnitBehavior.Attacking => 3,
+            _ => 0
+        };
+        int tool = state.Behavior == UnitBehavior.Gathering ? state.GatherType switch
+        {
+            ResourceType.Food => 1,
+            ResourceType.Wood => 2,
+            _ => 0
+        } : 0;
+        if (carryingWood) { activity = 4; tool = 3; }
+        slot.Buffer.set_visual_timed(slot.Index, state.UnitId, activity, tool,
+            chopping ? _chopStarts[state.UnitId] : militiaAttack ? _attackStarts[state.UnitId] : carryingWood ? _carryStarts[state.UnitId] : -1f);
+        bool militiaRun = state.UnitType == "militiaman"
+            && (state.Behavior == UnitBehavior.AttackMoving || state.AttackOrdered
+                || state.Combat?.Order == UnitOrder.Attack);
+        slot.Buffer.set_running(slot.Index,
+            (state.UnitType == "villager" && state.CarriedAmount == 0) || militiaRun);
+    }
+
+    public GDict minimap_units(float fraction)
+    {
+        var positions = new Vector3[_slots.Count];
+        var players = new int[_slots.Count];
+        int i = 0;
+        foreach (var (id, slot) in _slots)
+        {
+            positions[i] = slot.Buffer.sample_position(slot.Index, fraction);
+            players[i] = _units.TryGetValue(id, out var unit) ? unit.PlayerId : 0;
+            i++;
+        }
+        return new GDict { ["positions"] = positions, ["players"] = players };
+    }
+
+    // Project and batch in managed code: a smooth minimap must not create a
+    // GDScript marker Dictionary for every unit on every rendered frame.
+    public GDict minimap_lines(float fraction, Transform2D projection, float half, float radius)
+    {
+        foreach (var lines in _minimapLines.Values) lines.Clear();
+        foreach (var pixels in _minimapPixels.Values) pixels.Clear();
+        var offset = new Vector2(radius, 0);
+        foreach (var (id, slot) in _slots)
+        {
+            if (_units.TryGetValue(id, out var state) && (state.Behavior == UnitBehavior.Dead || state.CurrentHp <= 0)) continue;
+            var position = slot.Buffer.sample_position(slot.Index, fraction);
+            if (!position.IsFinite() || Mathf.Abs(position.X) > half || Mathf.Abs(position.Z) > half) continue;
+            int player = _units.TryGetValue(id, out var unit) ? unit.PlayerId : 0;
+            if (!_minimapLines.TryGetValue(player, out var lines))
+                _minimapLines[player] = lines = new List<Vector2>();
+            var point = projection * new Vector2(position.X, position.Z);
+            // Same-pixel allies share a primitive. Ownership stays in the key:
+            // an enemy can never disappear into the allied density bucket.
+            if (!_minimapPixels.TryGetValue(player, out var pixels))
+                _minimapPixels[player] = pixels = new HashSet<Vector2I>();
+            if (!pixels.Add(new Vector2I(Mathf.FloorToInt(point.X), Mathf.FloorToInt(point.Y)))) continue;
+            lines.Add(point - offset);
+            lines.Add(point + offset);
+        }
+        var result = new GDict();
+        foreach (var (player, lines) in _minimapLines)
+            if (lines.Count > 0) result[player] = lines.ToArray();
+        return result;
+    }
+}

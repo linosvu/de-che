@@ -1,0 +1,65 @@
+{
+  "footprint": [
+    6,
+    6
+  ],
+  "godot_runtime_verified": false,
+  "lods": [
+    {
+      "lod": 0,
+      "file": "monastery_lod0.glb",
+      "triangles": 526,
+      "render_vertices": 1042,
+      "bytes": 37672,
+      "size": [
+        5.21999979019165,
+        4.900000095367432,
+        4.480000019073486
+      ]
+    },
+    {
+      "lod": 1,
+      "file": "monastery_lod1.glb",
+      "triangles": 462,
+      "render_vertices": 918,
+      "bytes": 33332,
+      "size": [
+        5.159999847412109,
+        4.769999980926514,
+        4.480000019073486
+      ]
+    },
+    {
+      "lod": 2,
+      "file": "monastery_lod2.glb",
+      "triangles": 330,
+      "render_vertices": 654,
+      "bytes": 24088,
+      "size": [
+        5.159999847412109,
+        4.769999980926514,
+        4.480000019073486
+      ]
+    }
+  ],
+  "roundtrip": [
+    {
+      "lod": 0,
+      "vertices": 1042,
+      "triangles": 526,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "vertices": 918,
+      "triangles": 462,
+      "team_mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "vertices": 654,
+      "triangles": 330,
+      "team_mask_preserved": true
+    }
+  ]
+}

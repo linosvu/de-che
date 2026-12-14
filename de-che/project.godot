@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="DeChe"
-run/main_scene="res://scenes/Main.tscn"
+run/main_scene="res://scenes/Hub.tscn"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,9 @@ config/icon="res://icon.svg"
 
 MCPRuntimeProbe="*res://addons/godot_mcp/mcp_runtime_probe.gd"
 InputDefaults="*res://autoloads/InputDefaults.gd"
+LocaleService="*res://autoloads/LocaleService.gd"
+HubFlow="*res://autoloads/HubFlow.gd"
+CameraSettings="*res://autoloads/CameraSettings.gd"
 SimulationManager="*uid://nlqmo8c1ovkj"
 SelectionManager="*res://autoloads/SelectionManager.gd"
 

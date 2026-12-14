@@ -1,0 +1,67 @@
+{
+  "height": 1.77,
+  "forward_gltf": "+Z",
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 664,
+      "render_vertices": 1240,
+      "bytes": 69924
+    },
+    {
+      "lod": 1,
+      "triangles": 452,
+      "render_vertices": 876,
+      "bytes": 49716
+    },
+    {
+      "lod": 2,
+      "triangles": 304,
+      "render_vertices": 596,
+      "bytes": 34264
+    }
+  ],
+  "runtime_animation": "GPU rigid parts: idle/walk/attack",
+  "godot_runtime_verified": true,
+  "roundtrip": [
+    {
+      "lod": 0,
+      "triangles": 664,
+      "vertices": 1240,
+      "parts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mask_preserved": true
+    },
+    {
+      "lod": 1,
+      "triangles": 452,
+      "vertices": 876,
+      "parts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mask_preserved": true
+    },
+    {
+      "lod": 2,
+      "triangles": 304,
+      "vertices": 596,
+      "parts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mask_preserved": true
+    }
+  ]
+}

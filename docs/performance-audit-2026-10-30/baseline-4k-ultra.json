@@ -1,0 +1,27 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "draw_calls_p50": 118.0,
+  "emit_avg_ms": 0.45948125,
+  "fps": 240.385065890371,
+  "frame_p50_ms": 4.115,
+  "frame_p99_ms": 5.41,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "gpu_p50_ms": 3.78200006484985,
+  "gpu_p99_ms": 4.77899980545044,
+  "msaa": 3,
+  "options": {
+    "distance": "70",
+    "height": "2160",
+    "measure": "8",
+    "out": "D:/APP/GAME1/docs/performance-audit-2026-10-30/baseline-4k-ultra.json",
+    "quality": "3",
+    "width": "3840"
+  },
+  "process_p50_ms": 5.039,
+  "render_cpu_p50_ms": 0.244000002741814,
+  "render_scale": 1.0,
+  "resources": 2867,
+  "tick_avg_ms": 0.5548375,
+  "units": 6,
+  "viewport": "(3840.0, 2160.0)"
+}

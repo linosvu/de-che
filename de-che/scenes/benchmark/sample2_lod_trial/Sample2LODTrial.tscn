@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://scenes/benchmark/sample2_lod_trial/Sample2LODTrial.gd" id="1"]
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.18,0.22,0.27,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6,0.6,0.65,1)
+ambient_light_energy = 0.6
+[node name="Sample2LODTrial" type="Node3D"]
+script = ExtResource("1")
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50,-35,0)
+light_energy = 1.2
+shadow_enabled = true
+shadow_bias = 0.1
+shadow_normal_bias = 1.5
+directional_shadow_max_distance = 40.0
+[node name="Fill" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-25,145,0)
+light_energy = 0.45
+shadow_enabled = false
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 35.0
+far = 80.0
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+
+
+
+
+
+
+
+
+
+

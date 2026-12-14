@@ -1,0 +1,17 @@
+{
+  "berry_pick": {
+    "key_poses": 16,
+    "duration": 2.0,
+    "loop_closed": true
+  },
+  "carry_berry_walk": {
+    "key_poses": 8,
+    "duration": 1.1666666666666667,
+    "loop_closed": true
+  },
+  "carry_berry_idle": {
+    "key_poses": 8,
+    "duration": 1.1666666666666667,
+    "loop_closed": true
+  }
+}

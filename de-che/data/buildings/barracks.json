@@ -4,7 +4,7 @@
   "age": "bronze",
   "max_hp": 1200,
   "armor": 0,
-  "line_of_sight": 6.0,
+  "line_of_sight": 12.0,
   "cost": { "food": 0, "wood": 175, "gold": 0, "stone": 0 },
   "build_time": 50,
   "size_class": "medium",
@@ -13,10 +13,11 @@
   "interaction_radius": 2.0,
   "population_cap": 0,
   "drop_off": [],
-  "trains": ["militiaman", "spearman"],
-  "researches": ["man_at_arms"],
+  "trains": ["militiaman", "spearman", "pikeman", "man_at_arms", "long_swordsman", "champion"],
+  "researches": ["man_at_arms", "pikeman", "long_sword", "champion"],
+
   "icon": "res://assets/ui/icons/barracks.png",
-  "glb_path": "res://assets/buildings/barracks/barracks.glb",
+  "glb_path": "res://assets/buildings/barracks/barracks_lod0.glb",
   "scene_path": "res://scenes/buildings/barracks.tscn",
   "exit_offset": { "x": 0.0, "y": 0.0, "z": 4.0 }
 }

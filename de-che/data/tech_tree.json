@@ -1,0 +1,326 @@
+{
+  "nodes": [
+    {
+      "id": "gold_mining",
+      "display_name": "Khai thác vàng",
+      "age": "bronze",
+      "building": "mining_camp",
+      "cost": { "food": 100, "wood": 0, "gold": 0, "stone": 0 },
+      "time": 30,
+      "hotkey": "V",
+      "prerequisites": [],
+      "effects": [
+        { "op": "gather", "resource": "gold", "multiplier": 1.1 }
+      ]
+    },
+    {
+      "id": "mining_upgrade",
+      "display_name": "Mỏ sâu",
+      "age": "feudal",
+      "building": "mining_camp",
+      "cost": { "food": 100, "wood": 0, "gold": 75, "stone": 0 },
+      "time": 35,
+      "hotkey": "O",
+      "prerequisites": ["gold_mining"],
+      "effects": [
+        { "op": "gather", "resource": "gold", "multiplier": 1.15 },
+        { "op": "gather", "resource": "stone", "multiplier": 1.15 }
+      ]
+    },
+    {
+      "id": "lumber_upgrade",
+      "display_name": "Khai thác gỗ",
+      "age": "feudal",
+      "building": "lumber_camp",
+      "cost": { "food": 100, "wood": 0, "gold": 75, "stone": 0 },
+      "time": 35,
+      "hotkey": "J",
+      "prerequisites": [],
+      "effects": [
+        { "op": "gather", "resource": "wood", "multiplier": 1.15 }
+      ]
+    },
+    {
+      "id": "wheelbarrow",
+      "display_name": "Xe cút kít",
+      "age": "feudal",
+      "building": "town_center",
+      "cost": { "food": 175, "wood": 50, "gold": 0, "stone": 0 },
+      "time": 75,
+      "hotkey": "X",
+      "prerequisites": [],
+      "effects": [
+        { "op": "unit_stat", "unit_type": "villager", "speed_multiplier": 1.1, "carry_multiplier": 1.25 }
+      ]
+    },
+    {
+      "id": "man_at_arms",
+      "display_name": "Nâng Lính Kiếm",
+      "age": "feudal",
+      "building": "barracks",
+      "cost": { "food": 100, "wood": 0, "gold": 40, "stone": 0 },
+      "time": 40,
+      "hotkey": "I",
+      "prerequisites": [],
+      "effects": [
+        { "op": "replace_unit", "unit_type": "militiaman", "replace_with": "man_at_arms" }
+      ]
+    },
+    {
+      "id": "crossbow",
+      "display_name": "Nâng Nỏ",
+      "age": "feudal",
+      "building": "archery_range",
+      "cost": { "food": 125, "wood": 0, "gold": 75, "stone": 0 },
+      "time": 35,
+      "hotkey": "P",
+      "prerequisites": [],
+      "effects": [
+        { "op": "replace_unit", "unit_type": "archer", "replace_with": "crossbowman" }
+      ]
+    },
+    {
+      "id": "pikeman",
+      "display_name": "Nâng Giáo Dài",
+      "age": "feudal",
+      "building": "barracks",
+      "cost": { "food": 160, "wood": 0, "gold": 90, "stone": 0 },
+      "time": 40,
+      "hotkey": "A",
+      "prerequisites": [],
+      "effects": [
+        { "op": "replace_unit", "unit_type": "spearman", "replace_with": "pikeman" }
+      ]
+    },
+    {
+      "id": "long_sword",
+      "display_name": "Nâng Kiếm Dài",
+      "age": "castle",
+      "building": "barracks",
+      "cost": { "food": 150, "wood": 0, "gold": 65, "stone": 0 },
+      "time": 45,
+      "hotkey": "I",
+      "prerequisites": ["man_at_arms"],
+      "effects": [
+        { "op": "replace_unit", "unit_type": "man_at_arms", "replace_with": "long_swordsman" }
+      ]
+    },
+    {
+      "id": "champion",
+      "display_name": "Nâng Đấu Sĩ",
+      "age": "imperial",
+      "building": "barracks",
+      "cost": { "food": 200, "wood": 0, "gold": 100, "stone": 0 },
+      "time": 45,
+      "hotkey": "I",
+      "prerequisites": ["long_sword"],
+      "effects": [
+        { "op": "replace_unit", "unit_type": "long_swordsman", "replace_with": "champion" }
+      ]
+    },
+    {
+      "id": "paladin",
+      "display_name": "Nâng Paladin",
+      "age": "imperial",
+      "building": "stable",
+      "cost": { "food": 250, "wood": 0, "gold": 200, "stone": 0 },
+      "time": 50,
+      "hotkey": "K",
+      "prerequisites": ["knight_upgrade"],
+      "effects": [
+        { "op": "replace_unit", "unit_type": "cavalier", "replace_with": "paladin" }
+      ]
+    },
+    {
+      "id": "hand_cart",
+      "display_name": "Xe đẩy tay",
+      "age": "castle",
+      "building": "town_center",
+      "cost": { "food": 300, "wood": 200, "gold": 0, "stone": 0 },
+      "time": 55,
+      "hotkey": "X",
+      "prerequisites": ["wheelbarrow"],
+      "effects": [
+        { "op": "unit_stat", "unit_type": "villager", "speed_multiplier": 1.15, "carry_multiplier": 1.5 }
+      ]
+    },
+    {
+      "id": "siege_engineers",
+      "display_name": "Kỹ sư công thành",
+      "age": "castle",
+      "building": "university",
+      "cost": { "food": 400, "wood": 0, "gold": 250, "stone": 0 },
+      "time": 45,
+      "hotkey": "E",
+      "prerequisites": [],
+      "effects": [
+        { "op": "unit_stat", "unit_type": "battering_ram", "damage_multiplier": 1.2, "speed_add": 0.5 },
+        { "op": "unit_stat", "unit_type": "trebuchet", "damage_multiplier": 1.2, "speed_add": 0.5 }
+      ]
+    },
+    {
+      "id": "fletching",
+      "display_name": "Gắn mũi tên",
+      "age": "feudal",
+      "building": "blacksmith",
+      "cost": { "food": 100, "wood": 0, "gold": 75, "stone": 0 },
+      "time": 30,
+      "hotkey": "F",
+      "prerequisites": [],
+      "effects": [
+        { "op": "unit_stat", "unit_type": "archer", "damage_add": 1, "range_add": 1.0 },
+        { "op": "unit_stat", "unit_type": "crossbowman", "damage_add": 1, "range_add": 1.0 },
+        { "op": "unit_stat", "unit_type": "heavy_cavalry_archer", "damage_add": 1, "range_add": 1.0 }
+      ]
+    },
+    {
+      "id": "scale_mail",
+      "display_name": "Giáp vảy",
+      "age": "feudal",
+      "building": "blacksmith",
+      "cost": { "food": 100, "wood": 0, "gold": 0, "stone": 0 },
+      "time": 40,
+      "hotkey": "S",
+      "prerequisites": [],
+      "effects": [
+        { "op": "unit_stat", "unit_type": "militiaman", "armor_add": 1 },
+        { "op": "unit_stat", "unit_type": "spearman", "armor_add": 1 },
+        { "op": "unit_stat", "unit_type": "man_at_arms", "armor_add": 1 },
+        { "op": "unit_stat", "unit_type": "long_swordsman", "armor_add": 1 },
+        { "op": "unit_stat", "unit_type": "champion", "armor_add": 1 }
+      ]
+    },
+    {
+      "id": "bodkin_arrow",
+      "display_name": "Mũi tên nhọn",
+      "age": "castle",
+      "building": "blacksmith",
+      "cost": { "food": 150, "wood": 0, "gold": 100, "stone": 0 },
+      "time": 35,
+      "hotkey": "B",
+      "prerequisites": ["fletching"],
+      "effects": [
+        { "op": "unit_stat", "unit_type": "archer", "damage_add": 1, "range_add": 1.0 },
+        { "op": "unit_stat", "unit_type": "crossbowman", "damage_add": 1, "range_add": 1.0 },
+        { "op": "unit_stat", "unit_type": "heavy_cavalry_archer", "damage_add": 1, "range_add": 1.0 }
+      ]
+    },
+    {
+      "id": "chain_mail",
+      "display_name": "Giáp xích",
+      "age": "castle",
+      "building": "blacksmith",
+      "cost": { "food": 200, "wood": 0, "gold": 100, "stone": 0 },
+      "time": 55,
+      "hotkey": "C",
+      "prerequisites": ["scale_mail"],
+      "effects": [
+        { "op": "unit_stat", "unit_type": "militiaman", "armor_add": 1 },
+        { "op": "unit_stat", "unit_type": "spearman", "armor_add": 1 },
+        { "op": "unit_stat", "unit_type": "man_at_arms", "armor_add": 1 },
+        { "op": "unit_stat", "unit_type": "long_swordsman", "armor_add": 1 },
+        { "op": "unit_stat", "unit_type": "champion", "armor_add": 1 }
+      ]
+    },
+    {
+      "id": "tower_shield",
+      "display_name": "Khiên tháp",
+      "age": "castle",
+      "building": "blacksmith",
+      "cost": { "food": 150, "wood": 0, "gold": 150, "stone": 0 },
+      "time": 50,
+      "hotkey": "T",
+      "prerequisites": [],
+      "effects": [
+        { "op": "unit_stat", "unit_type": "militiaman", "armor_vs_ranged_add": 1 },
+        { "op": "unit_stat", "unit_type": "spearman", "armor_vs_ranged_add": 1 },
+        { "op": "unit_stat", "unit_type": "man_at_arms", "armor_vs_ranged_add": 1 },
+        { "op": "unit_stat", "unit_type": "long_swordsman", "armor_vs_ranged_add": 1 },
+        { "op": "unit_stat", "unit_type": "champion", "armor_vs_ranged_add": 1 }
+      ]
+    },
+    {
+      "id": "light_cavalry",
+      "display_name": "Kỵ binh nhẹ",
+      "age": "feudal",
+      "building": "stable",
+      "cost": { "food": 150, "wood": 0, "gold": 0, "stone": 0 },
+      "time": 45,
+      "hotkey": "L",
+      "prerequisites": [],
+      "effects": [
+        { "op": "replace_unit", "unit_type": "scout_cavalry", "replace_with": "light_cavalry" }
+      ]
+    },
+    {
+      "id": "knight_upgrade",
+      "display_name": "Nâng Cavalier",
+      "age": "castle",
+      "building": "stable",
+      "cost": { "food": 300, "wood": 0, "gold": 100, "stone": 0 },
+      "time": 40,
+      "hotkey": "K",
+      "prerequisites": [],
+      "effects": [
+        { "op": "replace_unit", "unit_type": "knight", "replace_with": "cavalier" }
+      ]
+    },
+    {
+      "id": "unique_tech",
+      "display_name": "Công nghệ độc quyền",
+      "age": "castle",
+      "building": "castle",
+      "cost": { "food": 300, "wood": 0, "gold": 200, "stone": 0 },
+      "time": 40,
+      "hotkey": "U",
+      "prerequisites": [],
+      "effects": [
+        { "op": "unit_stat", "unit_type": "trebuchet", "damage_add": 1 }
+      ]
+    },
+    {
+      "id": "fortified_wall",
+      "display_name": "Tường vững",
+      "age": "imperial",
+      "building": "university",
+      "cost": { "food": 0, "wood": 0, "gold": 0, "stone": 150 },
+      "time": 25,
+      "hotkey": "W",
+      "prerequisites": [],
+      "effects": [
+        { "op": "building_stat", "building_type": "watch_tower", "hp_multiplier": 2.0 }
+      ]
+    },
+    {
+      "id": "crop_rotation",
+      "display_name": "Luân canh",
+      "age": "bronze",
+      "building": "mill",
+      "cost": { "food": 150, "wood": 100, "gold": 0, "stone": 0 },
+      "time": 25,
+      "hotkey": "C",
+      "prerequisites": [],
+      "effects": [
+        { "op": "gather", "resource": "farm", "multiplier": 1.1 }
+      ]
+    },
+    {
+      "id": "heavy_plow",
+      "display_name": "Cày nặng",
+      "age": "feudal",
+      "building": "mill",
+      "cost": { "food": 125, "wood": 75, "gold": 0, "stone": 0 },
+      "time": 40,
+      "hotkey": "H",
+      "prerequisites": ["crop_rotation"],
+      "effects": [
+        { "op": "gather", "resource": "farm", "multiplier": 1.15 }
+      ]
+    }
+  ]
+}
+
+
+
+
+

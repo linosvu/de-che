@@ -1,0 +1,63 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+BENCH config units_per_player=250 map=random map_size=512 players=2 measure=8.0
+BENCH measurement_start_s=3.00101 scene_ready_s=1.160457
+BENCH units_displaced_over_1wu=502
+BENCH scene_ready_s=1.160457
+BENCH startup_max_frame_ms=447.612
+BENCH measurement_seconds=8.00024699866772
+BENCH simulation_ticks_per_second=19.9993825223952
+BENCH units=506
+BENCH units_requested=500
+BENCH map_mode=random
+BENCH players=2
+BENCH resources=5000
+BENCH hud=true
+BENCH static_visuals=true
+BENCH sim_buildings=4
+BENCH rendered_units=506
+BENCH rendered_resources=5000
+BENCH pending_resources=0
+BENCH frame_clock=monotonic_wall_time
+BENCH buildings=0
+BENCH frames=4752
+BENCH fps_avg=593.981660915138
+BENCH fps_1pct_low=161.238306553082
+BENCH frame_ms_p50=1.21399998664856
+BENCH frame_ms_p99=6.2020001411438
+BENCH frame_ms_max=37.5110015869141
+BENCH frame_max_at_s=3.187706
+BENCH frames_over_33ms=1
+BENCH frames_over_50ms=0
+BENCH tick_samples=160
+BENCH tick_ms_avg=3.3231375
+BENCH tick_ms_max=35.536
+BENCH emit_ms_avg=0.879325
+BENCH emit_ms_max=2.355
+BENCH nav_bake_ms=0
+BENCH path_queries=0
+BENCH paths_found=0
+BENCH path_total_ms=0.0
+BENCH path_frame_max_ms=0.0
+BENCH draw_calls_avg=122.170875420875
+BENCH draw_calls_max=126.0
+BENCH nodes_max=234.0
+BENCH static_mem_mb_max=126.380011558533
+BENCH viewport_size=(2223.0, 1250.0)
+BENCH gpu=NVIDIA GeForce RTX 5060
+BENCH cpu=12th Gen Intel(R) Core(TM) i5-12400F
+BENCH stage_index_ms=0.1021825
+BENCH stage_tech+queue_ms=0.010625625
+BENCH stage_ai+commands_ms=0.250406875
+BENCH stage_gather+build_ms=0.497160625
+BENCH stage_combat_ms=0.05063
+BENCH stage_movement_ms=2.182863125
+BENCH stage_fog+win_ms=0.116908125
+BENCH stage_diff_ms=0.1078225
+BENCH stage_movement_plan_ms=0.29728625
+BENCH stage_movement_follow_ms=0.3977575
+BENCH stage_movement_separate_ms=0.697165
+BENCH stage_movement_recover_ms=0.677266875
+BENCH strict_gate frame_p99=true realtime=true
+BENCH gate fps=true tick=true path=true

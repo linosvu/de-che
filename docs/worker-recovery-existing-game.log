@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060
+
+PROFILE_SLOW_TICK tick=1 ms=42.954 index=0.000 tech+queue=0.000 ai+commands=0.000 gather+build=0.000 combat=0.000 movement=0.000 fog+win=0.000 diff=0.000 gc0=0 gc1=0 gc2=0
+PROFILE_SLOW_TICK tick=2 ms=54.817 index=0.052 tech+queue=0.043 ai+commands=1.996 gather+build=31.651 combat=0.021 movement=20.735 fog+win=0.039 diff=0.260 gc0=0 gc1=0 gc2=0
+WORKER_CHECK PASS wood=1215 food=1280 house=true ui_rebuilds=0 path_requests=191 frame_p99_ms=7.92799997329712 frame_max_ms=24.4549999237061 tick_avg_ms=0.2217225 emit_avg_ms=0.41359958333333

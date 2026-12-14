@@ -1,0 +1,29 @@
+{
+  "samples": 96,
+  "max_palm_to_shaft_centerline_metres": 0.00912573167744275,
+  "min_visible_palm_span_x_metres": 0.48735758662223816,
+  "unchanged_actions": [
+    "berry_pick",
+    "carry_berry_idle",
+    "carry_berry_walk",
+    "carry_wood_idle",
+    "carry_wood_walk",
+    "chop",
+    "farm",
+    "idle",
+    "mine",
+    "run",
+    "walk"
+  ],
+  "all_source_mesh_geometry_unchanged": true,
+  "bend_comparison": {
+    "v1": {
+      "min_head_height": 1.487098217010498,
+      "max_forward_torso_degrees": 14.712433574697883
+    },
+    "v2": {
+      "min_head_height": 1.3143483400344849,
+      "max_forward_torso_degrees": 45.229363990002774
+    }
+  }
+}

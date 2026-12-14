@@ -1,0 +1,35 @@
+{
+  "unit_type": "man_at_arms",
+  "display_name": "Lính Kiếm",
+  "age": "feudal",
+  "armor_class": "infantry",
+  "max_hp": 60,
+  "damage": 7,
+  "armor": 2,
+  "attack_range": 1.0,
+  "speed": 1.8,
+  "cooldown": 2.0,
+  "line_of_sight": 8.0,
+  "damage_bonus": { "siege": 2 },
+  "cost": { "food": 60, "wood": 0, "gold": 20, "stone": 0 },
+  "train_time": 21,
+  "population": 1,
+  "carry_capacity": 0,
+  "can_attack": true,
+  "is_gatherer": false,
+  "collision_radius": 0.45,
+  "collision_height": 1.8,
+  "icon": "res://assets/ui/icons/man_at_arms.png",
+  "glb_paths": {
+    "lod0": "res://assets/units/man_at_arms/man_at_arms_lod0.glb",
+    "lod1": "res://assets/units/man_at_arms/man_at_arms_lod1.glb",
+    "lod2": "res://assets/units/man_at_arms/man_at_arms_lod2.glb"
+  },
+  "scene_path": "res://scenes/units/man_at_arms.tscn",
+  "animations": {
+    "anim_idle": { "fps": 24, "loop": true },
+    "anim_walk": { "fps": 24, "loop": true },
+    "anim_attack": { "fps": 24, "loop": false, "impact_frame": 12 },
+    "anim_death": { "fps": 24, "loop": false }
+  }
+}
